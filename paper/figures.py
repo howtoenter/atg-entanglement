@@ -210,7 +210,43 @@ def packing():
     p.save("schedule")
 
 
+def test_curve():
+    from fractions import Fraction
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from witness import pass_rate
+    p = Plot(900, 370, "Three-setting model and two limits on coherent processing")
+    p.text(77, 31, "All five pairs pass", 23, INK, "start", 700)
+
+    def xy(x, y):
+        return 80+226*x, 300-425*(y-.42)
+
+    for v in (.5, 2/3, .8, 1):
+        y = xy(0, v)[1]
+        solid = v in (.5, 2/3)
+        p.line(80, y, 758, y, RUST if solid else LIGHT, 1.6, "5 5" if solid else "")
+        p.text(66, y+6, "2/3" if v == 2/3 else f"{v:.1f}", 19, GREY, "end")
+    for u in range(4):
+        x = xy(u, 0)[0]
+        p.line(x, 52, x, 300, LIGHT, 1)
+        p.text(x, 326, str(u)+"%", 20, GREY)
+    p.poly([xy(.05*i, float(pass_rate(Fraction(i, 2000), "three"))) for i in range(61)], GREEN, 4)
+    p.poly([(80, 52), (80, 300), (758, 300)], INK, 1.5)
+    p.text(420, 359, "Error probability per location", 22, INK)
+    pt = xy(1, float(pass_rate(Fraction(1, 100), "three")))
+    p.disk(*pt, 7.6, fill=GREEN)
+    p.text(pt[0]+15, pt[1]-10, "76.40%", 20, GREEN, "start", 700)
+    for x, v, lab, tag in ((1.5149, 2/3, "1.51%", "2 labs"), (2.6243, .5, "2.62%", "1 lab")):
+        x, y = xy(x, v)
+        p.disk(x, y, 7, fill=RUST)
+        p.text(x+13, y-9, lab, 19, RUST, "start")
+        p.text(787, y+6, tag, 20, RUST, "start")
+    p.save("test")
+
+
 if __name__ == "__main__":
+    test_curve()
     packing()
     regions()
     separation()

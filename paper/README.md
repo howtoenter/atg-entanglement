@@ -2,7 +2,7 @@
 
 | Manuscript | Source | Main dependency |
 | --- | --- | --- |
-| [Optimal Bell-pair distillation from differently assigned cluster states](activation.pdf) | [Typst](activation.typ) | The yield formula uses a finite phase identity and Cauchy–Schwarz. The separate simplex result uses semidefinite duality, complex interpolation and spectral extension. |
+| [Optimal Bell-pair distillation from differently assigned cluster states](activation.pdf) | [Typst](activation.typ) and [Section 7](witness.typ) | The yield formula uses a finite phase identity and Cauchy–Schwarz. The separate simplex result uses semidefinite duality, complex interpolation and spectral extension. The experimental section provides a record-dependent bound, a test and an explicit Pauli model. |
 | [Simultaneous EPR extraction under LOCC from four-party states](locc.pdf) | [Typst](locc.typ) | The elementary probability converse and the small circuit can be read directly. Other results use semidefinite duality, Grothendieck's inequality, unitary scaling and, for the two spectral points, an extension theorem. |
 | [Full-rate extraction from weighted shared indices by exact local maps](extraction.pdf) | [Typst](extraction.typ) | The finite construction and the three-copy obstruction have direct proofs. The shorter spectral explanation uses arithmetic tensor geometry. |
 | [A fidelity bound for stabilizer states from arithmetic tensor geometry](main.pdf) | [Typst](main.typ) | This uses recent preprint results. Section 3 specifies the imported spectral input and the changes to the argument. |

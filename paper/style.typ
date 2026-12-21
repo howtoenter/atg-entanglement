@@ -10,7 +10,7 @@
   #text(weight: "bold", fill: teal)[#name.] #body
 ]
 #let proof(body) = [#emph[Proof.] #body #box[$square.stroked$]]
-#let paper(short, title, body) = {
+#let paper(short, title, body, version: "1.0") = {
   set document(title: title, date: datetime(year: 2026, month: 12, day: 21))
   set page(paper: "a4",
     margin: (x: 28mm, top: 24mm, bottom: 24mm),
@@ -26,7 +26,7 @@
       #set text(size: 8.5pt, fill: gray)
       #line(length: 100%,stroke: .4pt + gray.lighten(50%))
       #v(-4pt)
-      21 December 2026   #h(.6em) · #h(.6em) Version 1.0
+      21 December 2026   #h(.6em) · #h(.6em) Version #version
       #h(1fr)
       #text(fill: ink, weight: "semibold", counter(page).display("1")) / #counter(page).final().first()
     ])

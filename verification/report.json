@@ -210,6 +210,142 @@
     "reader_incidences": 248576,
     "multiplicity_vectors": 15625
   },
+  "noise": {
+    "patterns_by_number_aligned": [
+      67,
+      419,
+      139
+    ],
+    "individual_faults": 278,
+    "joint_fault_samples": 192,
+    "distribution_entries": 5120,
+    "binomial_tails": 2108,
+    "one_percent_fidelity": [
+      "0.799604956570",
+      "0.799604956571"
+    ],
+    "one_percent_uniform": [
+      "0.775766949833",
+      "0.775766949834"
+    ],
+    "one_percent_hashing": {
+      "link_order": [
+        "AB",
+        "CD",
+        "AC",
+        "BD",
+        "BC"
+      ],
+      "joint_entropy_bits": [
+        "1.92590492571",
+        "1.92590492618"
+      ],
+      "conditional_entropy_bits": [
+        [
+          "0.575127534674",
+          "0.575127535078"
+        ],
+        [
+          "0.436645621720",
+          "0.436645622551"
+        ],
+        [
+          "0.385414901646",
+          "0.385414902528"
+        ],
+        [
+          "0.293884998472",
+          "0.293884999375"
+        ],
+        [
+          "0.234831867469",
+          "0.234831868374"
+        ]
+      ],
+      "separate_hashing_yield_lower": "2.34085125429",
+      "sequential_hashing_yield_lower": "3.07409507382",
+      "scope": "Asymptotic Bell pairs per block before output measurement, assuming independent blocks and ideal subsequent distillation."
+    },
+    "one_percent_two": [
+      "0.779917311928",
+      "0.779917311929"
+    ],
+    "one_percent_three": [
+      "0.764036149670",
+      "0.764036149671"
+    ],
+    "sample_plans": [
+      {
+        "passes": 40,
+        "trials": 60,
+        "null": "1/2",
+        "size_upper": "0.00674464686560",
+        "power_lower": "0.969304039823"
+      },
+      {
+        "passes": 289,
+        "trials": 400,
+        "null": "2/3",
+        "size_upper": "0.00951735087470",
+        "power_lower": "0.976501001857"
+      }
+    ],
+    "design": {
+      "degree": 36,
+      "layouts": 243,
+      "dual_polynomial_comparisons": 486,
+      "noise_interval": [
+        "0",
+        "1/36"
+      ],
+      "marginal_cap_interval": [
+        "1/3",
+        "1"
+      ]
+    },
+    "thresholds": {
+      "three": {
+        "1/2": [
+          "0.0262426664121",
+          "0.0262426665286"
+        ],
+        "2/3": [
+          "0.0151488543488",
+          "0.0151488544653"
+        ]
+      },
+      "two": {
+        "5/8": [
+          "0.0190744071733",
+          "0.0190744072898"
+        ],
+        "3/4": [
+          "0.0115904206177",
+          "0.0115904207342"
+        ]
+      },
+      "uniform": {
+        "5/8": [
+          "0.0187700263923",
+          "0.0187700265088"
+        ],
+        "3/4": [
+          "0.0113540168385",
+          "0.0113540169551"
+        ]
+      },
+      "fidelity": {
+        "1/4": [
+          "0.0617484139511",
+          "0.0617484140676"
+        ],
+        "1/2": [
+          "0.0309239522321",
+          "0.0309239523486"
+        ]
+      }
+    }
+  },
   "allocations": {
     "directional_budgets": 57967,
     "of_which_deterministic": 8281

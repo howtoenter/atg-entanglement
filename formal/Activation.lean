@@ -108,6 +108,46 @@ theorem mixed_bound [DecidableEq I] [Nonempty I]
       sum_le_sum fun t _ => one_slice hw (h t)
     _ = _ := by simp
 
+/-- The record-wise variant has a different choice of aligned sources
+on each record. The right hand side can always be written as the sum
+of the diagonal entries indexed by the same original input words. -/
+theorem record_bound [DecidableEq I] [Nonempty I]
+    {W : I → I → ℂ} (hw : Columns W)
+    (a b : T → Z → I → ℂ) (g : T → I → I → ℝ)
+    (hg : ∀ t x y, mass (fun z => a t z x) * mass (fun z => b t z y) ≤ g t x y)
+    {c : T → ℂ} (hc : mass c = 1) :
+    (Fintype.card I : ℝ) * ‖pair c (fun t =>
+        overlap W (a t) (b t) / (Fintype.card I : ℂ))‖^2 ≤ ∑ t, ∑ x, ∑ y, g t x y := by
+  apply le_trans (mul_le_mul_of_nonneg_left (pair_bound _ _) (Nat.cast_nonneg _))
+  rw [hc, one_mul, mass, mul_sum]
+  apply sum_le_sum
+  intro t _
+  simp only [norm_div, Complex.norm_natCast, div_pow]
+  calc
+    _ = ‖overlap W (a t) (b t)‖^2 / (Fintype.card I : ℝ) := by field_simp
+    _ ≤ _ := by
+      rw [div_le_iff₀' (by positivity)]
+      unfold overlap
+      apply le_trans (pair_bound _ _)
+      rw [columns_mass hw, mul_left_comm]
+      apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
+      simp only [sum_mass, sum_mul]
+      simp only [mul_sum]
+      exact sum_le_sum fun x _ => sum_le_sum fun y _ => hg t x y
+
+/-- Each record can be bounded with a different permutation of the
+input words. This step uses only their common set and completeness. -/
+theorem adaptive_sum {Ω : Type} [Fintype Ω] (g : L → Ω → ℝ)
+    (w : L → ℝ) (e : L → Equiv.Perm Ω)
+    (h : ∀ l, w l ≤ ∑ x, g l (e l x)) (diag : ∀ x, ∑ l, g l x ≤ 1) :
+    ∑ l, w l ≤ (Fintype.card Ω : ℝ) := by
+  calc
+    _ ≤ ∑ l, ∑ x, g l (e l x) := sum_le_sum fun l _ => h l
+    _ = ∑ l, ∑ x, g l x := sum_congr rfl fun l _ => Equiv.sum_comp (e l) (g l)
+    _ = ∑ x, ∑ l, g l x := sum_comm
+    _ ≤ ∑ _ : Ω, (1 : ℝ) := sum_le_sum fun x _ => diag x
+    _ = _ := by simp
+
 section Phase
 
 variable {R : Type} [CommRing R] [DecidableEq I]
@@ -132,4 +172,6 @@ end Phase
 #print axioms local_mass
 #print axioms mixed_bound
 #print axioms phase
+#print axioms record_bound
+#print axioms adaptive_sum
 end ClusterPacking

@@ -1,5 +1,5 @@
 #import "style.typ": *
-#show: paper.with([Bell-pair distillation from cluster states], "Optimal Bell-pair distillation from differently assigned cluster states")
+#show: paper.with([Bell-pair distillation from cluster states], "Optimal Bell-pair distillation from differently assigned cluster states", version: "1.1")
 #set par(leading: .83em, spacing: .96em)
 #let gm = $Gamma$
 #let diag = math.op("diag")
@@ -23,7 +23,9 @@
   scalar exponent and all weighted shared-label values, the three
   cluster values in logarithmic coordinates fill a tetrahedron.
   Its vertices come from matrix norms and its interior from complex
-  interpolation.
+  interpolation. A test with three local settings witnesses joint
+  processing in the five-pair example. We optimize it in an explicit
+  Pauli model and give a noise-dependent distillation rate.
 ]
 
 = The assignment matters
@@ -741,6 +743,9 @@ has only been shown here under the phase and incidence assumptions
 of Lemma 2.
 
 #pagebreak()
+#include "witness.typ"
+
+#pagebreak()
 = Scope and reproducibility
 
 The total number of pairs in Theorem 1 is optimized over the
@@ -748,7 +753,8 @@ receiver graph. With three equal assignments one can deterministically
 get three Bell pairs. The probability of obtaining four on a
 specified two-link graph is a separate question, studied in \[L\].
 With three different assignments one can deterministically get five.
-All counts refer to ideal states and ideal local operations.
+Theorems 1 and 3 are ideal statements. Section 7 studies noise
+in the five-pair protocol under separately stated assumptions.
 
 The examples give a finite violation of additivity of the *regularized
 total EPR yield* in the sense of total rates discussed by Fortescue and
@@ -776,7 +782,9 @@ for the LOCC order, keeping the squared-sum instrument inequality.
   Fourier correction, the local norm estimate for a pair of
   laboratories given the injective crossing description, and the
   estimate @converse from the contracted diagonal inequality and
-  column orthogonality. It does not formalize the general elimination
+  column orthogonality. It also checks the single-record estimate and
+  the summation with different permutations of input words in
+  Theorem 8. It does not formalize the general elimination
   argument, the operational model, complex interpolation or spectral
   extension.
 
@@ -847,4 +855,25 @@ priority verification.
   #link("https://github.com/howtoenter/atg-entanglement/blob/main/paper/locc.pdf")[*Simultaneous EPR extraction under LOCC from four-party states.*]
   Companion research note, 21 December 2026. See Theorems 1, 4,
   7, 10 and 11 for the results on prescribed links.
+]
+
+#result[\[TG\]][
+  Géza Tóth and Otfried Gühne.
+  #link("https://arxiv.org/abs/quant-ph/0501020")[*Entanglement detection in the stabilizer formalism.*]
+]
+
+#result[\[DHZ\]][
+  Ninnat Dangniam, Yun-Guang Han and Huangjun Zhu.
+  #link("https://arxiv.org/abs/2007.09713")[*Optimal verification of stabilizer states.*]
+]
+
+#result[\[BDSW\]][
+  Charles H. Bennett, David P. DiVincenzo, John A. Smolin and
+  William K. Wootters.
+  #link("https://arxiv.org/abs/quant-ph/9604024")[*Mixed state entanglement and quantum error correction.*]
+]
+
+#result[\[HDM\]][
+  Erik Hostens, Jeroen Dehaene and Bart De Moor.
+  #link("https://arxiv.org/abs/quant-ph/0510096")[*Hashing protocol for distilling multipartite CSS states.*]
 ]

@@ -12,7 +12,7 @@ In the [distillation paper](paper/activation.pdf) the optimal deterministic tota
 
 This probability is optimal if classical messages between the two links are restricted to one fixed direction, including if neither direction is used. The final acceptance test takes place after the quantum outputs have been fixed. Unrestricted interactive LOCC remains open.
 
-These are AI-generated research drafts with reproducible checks, dated 21 December 2026. They have not undergone independent human peer review. The circuits have been checked in ideal simulation only. The literature comparison is version-specific and no priority claim is made.
+These are AI-generated research drafts with reproducible checks, dated 21 December 2026. They have not undergone independent human peer review. Both circuits were checked in ideal simulation. We also evaluated a specified noise model for the five-pair circuit. No hardware data are claimed. The literature comparison is version-specific and no priority claim is made.
 
 ## What the papers establish
 
@@ -34,6 +34,20 @@ python packing.py 5 3 2 --summary
 The arguments count the assignments AB|CD, AC|BD and AD|BC. The [example circuit](circuits/five_pairs.qasm) keeps AB, AC, BC, BD and CD. In the second example ten inputs yield fifteen pairs. Read a column as one group processed together.
 
 ![Groups of sizes three, three, two, one and one give 5, 5, 3, 1 and 1 Bell pairs](paper/figures/schedule.svg)
+
+### Test the role of joint processing
+
+The [measurement guide](circuits/README.md) includes OpenQASM generation, scoring from a CSV and exact binomial calculations. With a trusted input and readout model, three randomized Pauli settings test whether more than two laboratories need to process different sources together. The relevant pass ceiling is 2/3. The protocol allows arbitrary classical communication and counts every trial.
+
+![Three-setting pass probability in the example Pauli model, crossing two thirds near 1.51 percent error per location](paper/figures/test.svg)
+
+At 1% independent errors per modeled location the predicted pass probability is 76.40%. In a separate use of the output, prior to measurement, the model permits an asymptotic rate above 3.074 Bell pairs per group of three inputs, assuming ideal further distillation. These are theoretical predictions. [Section 7](paper/activation.pdf) gives assumptions, calculations and the proof of optimality for the choice of settings within the stated class.
+
+```sh
+python witness.py --noise 1/100
+python witness.py --thresholds
+python experiment.py --settings three --circuits measurement_files
+```
 
 ### The role of arithmetic tensor geometry
 
@@ -68,6 +82,7 @@ python verification/cluster.py
 - The [deterministic circuit test](verification/activation.py) checks all 4,096 basis coordinates after classical correction. Four records each have probability 1/4 and each supplies five pairs. It also checks the phase identity in 140,683 cases, including composite alphabets, and tests the scheduler on 15,625 triples.
 - For the **identically assigned** inputs the [circuit check](verification/circuit.py) simulates the supplied OpenQASM gates using exact eighth-root arithmetic, checks the locality after the barrier and inspects all 4,096 basis coordinates. The [direct calculation](verification/cluster.py) checks all 16 records. Each of the eight accepted records has probability 1/32.
 - For a second implementation, install `qiskit[qasm3-import]==2.6.3` and run `python verification/qiskit_check.py` and `python verification/qiskit_five.py`. The former compares the statevector with the exact calculation. The latter simulates each measurement outcome and the conditional gates for all seven nonempty group types in the compiler.
+- The [witness tests](verification/noise.py) check 625 local partitions, 278 single faults, 192 compound examples, five complete error distributions, 2,108 binomial tails and the measurement scorer. The [setting certificate](verification/design.py) checks 486 polynomial inequalities in integers.
 - The [algebraic check](verification/exact.py) contracts small maps and exhausts the 966 partitions used in the three-copy obstruction. The [communication check](verification/budgets.py) compares the formula to independent discrete optimization on 57,967 inputs.
 - The [geometry tests](verification/geometry.py) include 33,864 cut-rank comparisons, explicit Pauli projectors and finite sweeps. Some planar geometry checks use floating point. Exact checks and numerical comparisons are identified in the code.
 - [Six Lean files](formal/README.md) cover selected finite statements. The limiting arguments and the use of preprint theorems are written proofs.

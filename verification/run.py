@@ -21,6 +21,7 @@ from cluster import verify_cluster
 from exact import verify_all
 from geometry import verify_geometry
 from quantum import verify_quantum
+from noise import verify_noise
 from extraction import CZ, contract_rows, require
 
 
@@ -46,6 +47,7 @@ def main():
     result = {"suite": "full" if args.full else "quick", "exported_map": exported_maps(),
               "extraction": verify_all(args.full), "quantum": verify_quantum(args.full), "cluster": verify_cluster(),
               "circuit": verify_circuit(), "activation": verify_activation(args.full),
+              "noise": verify_noise(args.full),
               "allocations": compare(6 if args.full else 4),
               "geometry": verify_geometry(args.full)}
     if args.reference:

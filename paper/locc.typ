@@ -868,8 +868,8 @@ A phase choice means unit-modulus numbers indexed by the local alphabet.
   arrays supported on a single pair. The added objective terms are
   nonnegative. Define
   $
-   a'_l(x) = sqrt(nu_x) overline(u_(l x)), quad
-   b'_l(y) = sqrt(nu_y) v_(l y).
+   a'_(l)(x) = sqrt(nu_x) overline(u_(l x)), quad
+   b'_(l)(y) = sqrt(nu_y) v_(l y).
   $
   Normalize these vectors to unit vectors $a_l,b_l$ and assign weight
   $lambda_l=norm(a'_l)^2 norm(b'_l)^2$, omitting zero weights.
