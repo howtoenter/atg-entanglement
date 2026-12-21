@@ -2,20 +2,38 @@
 
 [中文说明](README.zh-CN.md) · [Papers and sources](paper/README.md) · [Lean checks](formal/README.md) · [Full test report](verification/report.json)
 
-**Can four separate laboratories turn three four-qubit cluster states into four perfect Bell pairs?** In the ideal model they can, with probability **1/4**. The [12-qubit circuit](circuits/cluster.qasm) uses local gates after preparation, then four measurements. Keep runs of even parity. The two links receive two Bell pairs each. No gate depends on a measurement result.
+**Three four-qubit cluster states can give five perfect Bell pairs with certainty.** The assignment of qubits to the four laboratories matters. Give them one cluster of each type as in the diagram. Two measurements and local phase corrections give the same five links on every run.
+
+![Three differently assigned clusters yield five independent Bell pairs, on every link except AD](paper/figures/packing.svg)
+
+In the [distillation paper](paper/activation.pdf) the optimal deterministic total is $2m-M$ pairs for $m$ inputs, where $M$ is the largest of the three multiplicities. The receivers can be chosen freely. Processing the three types separately yields at most $m$ pairs even asymptotically. The proof includes a fidelity bound for all separable protocols, including a choice of output graph based on the measurement record.
+
+**What if all three assignments are identical?** The deterministic limit then drops to three. A different protocol produces four perfect pairs on two prescribed links with probability **1/4**. The [12-qubit circuit](circuits/cluster.qasm) uses local gates after preparation, then four measurements. Keep runs of even parity. The two links receive two Bell pairs each. No gate depends on a measurement result.
 
 This probability is optimal if classical messages between the two links are restricted to one fixed direction, including if neither direction is used. The final acceptance test takes place after the quantum outputs have been fixed. Unrestricted interactive LOCC remains open.
 
-These are AI-generated research drafts with reproducible checks, dated 21 December 2026. They have not undergone independent human peer review. The circuit has been checked in ideal simulation only. The literature comparison is version-specific and no priority claim is made.
+These are AI-generated research drafts with reproducible checks, dated 21 December 2026. They have not undergone independent human peer review. The circuits have been checked in ideal simulation only. The literature comparison is version-specific and no priority claim is made.
 
 ## What the papers establish
 
 | Question | Result in the draft | Where to look |
 | --- | --- | --- |
+| How many Bell pairs are available in total? | Joint processing gives a finite optimum of $2m-M$. A family of many-party examples approaches twice the separate yield. For fixed scalar exponent $1/2\le\alpha<1$ and prescribed weighted-label values, the three cluster coordinates of the LOCC spectrum fill a tetrahedron. | [Distillation, Theorems 1, 3 and 5](paper/activation.pdf) |
 | How much success probability buys two simultaneous entangled links? | For a complex Hadamard source of order $d$, the maximum exact sum rate is $\min(2,1+\gamma)$ in base $d$. The optimal fidelity exponent also has a closed form with limits on messages in each direction. | [LOCC, Theorems 1 and 10–11](paper/locc.pdf) |
 | Do all bipartition spectra determine attainable fidelity? | Two inputs with the same spectra on all seven cuts have different optimum fidelities at every block length. A semidefinite optimization computes the exponential base for arbitrary coefficient matrices. | [LOCC, §§4–8](paper/locc.pdf) |
 | How much can unrestricted local linear maps extract? | The binary rate in [Eto §7.6](https://hexagonmath.org/pdf/2612.04265v2#page=36) equals two for every nonzero rational parameter. For three cluster tensors the largest product of output dimensions is 16, even over the complex numbers. | [Exact local maps, Theorems 1–2 and 6](paper/extraction.pdf) |
 | How well can a coherent sum of networks approximate a stabilizer state? | A sharp fidelity penalty gives a strong converse even when different branches have different bottlenecks. In the five-cycle problem the large-alphabet lower bound improves from 0.4 to about 0.47023. The upper bound approaches 0.49443. | [Stabilizer overlap, Theorems 1, 11 and 12](paper/main.pdf) |
+
+### Compile a deterministic protocol
+
+```sh
+python packing.py 1 1 1 --qasm my_five_pairs.qasm
+python packing.py 5 3 2 --summary
+```
+
+The arguments count the assignments AB|CD, AC|BD and AD|BC. The [example circuit](circuits/five_pairs.qasm) keeps AB, AC, BC, BD and CD. In the second example ten inputs yield fifteen pairs. Read a column as one group processed together.
+
+![Groups of sizes three, three, two, one and one give 5, 5, 3, 1 and 1 Bell pairs](paper/figures/schedule.svg)
 
 ### The role of arithmetic tensor geometry
 
@@ -42,15 +60,17 @@ Use Python 3.10 or later from the repository root. The main suite uses only the 
 ```sh
 python verification/run.py
 python verification/run.py --full --reference
+python verification/activation.py
 python verification/circuit.py
 python verification/cluster.py
 ```
 
-- The [circuit check](verification/circuit.py) simulates the supplied OpenQASM gates using exact eighth-root arithmetic, checks the locality after the barrier and inspects all 4,096 basis coordinates. The [direct calculation](verification/cluster.py) checks all 16 records. Each of the eight accepted records has probability 1/32.
-- For a second implementation, install `qiskit[qasm3-import]==2.6.3` and run `python verification/qiskit_check.py`. This compares Qiskit's simulated statevector to the integer calculation and checks the accepted outputs.
+- The [deterministic circuit test](verification/activation.py) checks all 4,096 basis coordinates after classical correction. Four records each have probability 1/4 and each supplies five pairs. It also checks the phase identity in 140,683 cases, including composite alphabets, and tests the scheduler on 15,625 triples.
+- For the **identically assigned** inputs the [circuit check](verification/circuit.py) simulates the supplied OpenQASM gates using exact eighth-root arithmetic, checks the locality after the barrier and inspects all 4,096 basis coordinates. The [direct calculation](verification/cluster.py) checks all 16 records. Each of the eight accepted records has probability 1/32.
+- For a second implementation, install `qiskit[qasm3-import]==2.6.3` and run `python verification/qiskit_check.py` and `python verification/qiskit_five.py`. The former compares the statevector with the exact calculation. The latter simulates each measurement outcome and the conditional gates for all seven nonempty group types in the compiler.
 - The [algebraic check](verification/exact.py) contracts small maps and exhausts the 966 partitions used in the three-copy obstruction. The [communication check](verification/budgets.py) compares the formula to independent discrete optimization on 57,967 inputs.
 - The [geometry tests](verification/geometry.py) include 33,864 cut-rank comparisons, explicit Pauli projectors and finite sweeps. Some planar geometry checks use floating point. Exact checks and numerical comparisons are identified in the code.
-- [Five Lean files](formal/README.md) cover selected finite statements. The limiting arguments and the use of preprint theorems are written proofs.
+- [Six Lean files](formal/README.md) cover selected finite statements. The limiting arguments and the use of preprint theorems are written proofs.
 
 ## Calculators
 

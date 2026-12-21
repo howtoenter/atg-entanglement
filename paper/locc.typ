@@ -211,7 +211,7 @@ A block of $s^2$ copies has matrix $U/N$ with $U=W^(⊗ s^2)$ a
 complex Hadamard matrix of order $N$. In the integer box
 $ {0,...,D-1}^k$ choose a set $H$ of size $N$ on a common sphere
 centred at zero. For each $h in H$ choose an ordered list $V_h$
-of $N$ distinct vectors $v_h(i)$ from the box on a common level
+of $N$ distinct vectors $v_(h)(i)$ from the box on a common level
 set of $h dot v$. Both choices are possible by the pigeonhole
 principle. Each statistic takes at most
 $
@@ -229,13 +229,13 @@ $h dot g=norm(h)^2$, so $norm(g-h)=0$ by equality of radii.
 == The three local filters
 
 Index the common label by $l in (ZZ slash M ZZ)^k$, and write
-$chi_z(l)=exp(2 pi upright(i) z dot l / M)$, using $upright(i)$
+$chi_(z)(l)=exp(2 pi upright(i) z dot l / M)$, using $upright(i)$
 for the imaginary unit. On the block and $G_L$, let the success
 matrices be
 $
- A &: |h,l⟩ mapsto 1/sqrt(L) sum_i chi_(v_h(i)-h)(l) |h,i⟩ , \
- A' &: |h,l⟩ mapsto 1/sqrt(L) sum_j chi_(-v_h(j))(l) |h,j⟩ , \
- B &: |y,l⟩ mapsto 1/sqrt(L) sum_(g in H) overline(U_(g y)) chi_g(l) |g,y⟩ .
+ A &: |h,l⟩ mapsto 1/sqrt(L) sum_i chi_(v_(h)(i)-h)(l) |h,i⟩ , \
+ A' &: |h,l⟩ mapsto 1/sqrt(L) sum_j chi_(-v_(h)(j))(l) |h,j⟩ , \
+ B &: |y,l⟩ mapsto 1/sqrt(L) sum_(g in H) overline(U_(g y)) chi_(g)(l) |g,y⟩ .
 $ <filters>
 Party $B'$ does nothing. For a fixed $h$, distinct private letters give
 distinct Fourier rows at each of $A,A'$. Different $h$ have disjoint
@@ -248,7 +248,7 @@ Broadcast success or failure. When all three succeed, an output coefficient
 on $|h,i⟩ |h,j⟩ |g,y⟩ |y⟩$ equals
 $
   (U_(h y) overline(U_(g y))) / (N L^2)
-     sum_l chi_(g-h+v_h(i)-v_h(j))(l)
+     sum_l chi_(g-h+v_(h)(i)-v_(h)(j))(l)
   = ([h=g][i=j]) / (N L) .
 $ <output>
 In the denominator $N$ comes from the normalized input block and $L^2$
@@ -582,13 +582,13 @@ on arbitrary other states.
   $f_g,f_1$ of scalar exponent $1/2$. For every rectangular complex
   matrix $C$, including zero, simultaneously
   $
-    f_g(uu(C))=gam(C), quad f_1(uu(C))=sum_(x,y) abs(C_(x y)).
+    f_(g)(uu(C))=gam(C), quad f_(1)(uu(C))=sum_(x,y) abs(C_(x y)).
   $
   The two points agree on every shared label, including with
   nonuniform coefficients, on any subset of the parties. For a
   normalized Hadamard source they differ by
   $
-     f_g(psi_W)=sqrt(d), quad f_1(psi_W)=d .
+     f_(g)(psi_W)=sqrt(d), quad f_(1)(psi_W)=d .
   $
 ]
 
@@ -620,7 +620,7 @@ by side. It contains the scalar states and every $uu(C)$.
 #result[Product estimate][
   For such a support $E$ and arbitrary local vectors $v_j$,
   $
-    sum_(x in E) product_j abs(v_j(x_j)) <= product_j norm(v_j)_2 .
+    sum_(x in E) product_j abs(v_(j)(x_j)) <= product_j norm(v_j)_2 .
   $ <finner>
 ]
 
@@ -682,7 +682,7 @@ to $A$ for a phase correction on $x$. This removes the coefficient
 without measuring either data word. Either reader of each label
 can perform these operations.
 
-Thus $sqrt(d) f_g(G_({A,B},d))>=d$ and similarly on every cross
+Thus $sqrt(d) f_(g)(G_({A,B},d))>=d$ and similarly on every cross
 pair. All remaining subsets of size at least two lie between a pair
 and the full set, giving equality throughout.
 
@@ -706,7 +706,7 @@ an exponent. It converts the two finite optimization problems into
 classical problems about mixtures. Write $u_q,u_m$ for the uniform
 probability vectors. For row and column probability vectors $s,t$ put
 $
-  b_C(s,t)=max_(abs(z_x)=abs(w_y)=1)
+  b_(C)(s,t)=max_(abs(z_x)=abs(w_y)=1)
     abs(sum_(x,y) C_(x y) z_x w_y sqrt(s_x t_y))^2 .
 $
 Assume $norm(C)_"F"=1$. By Cauchy–Schwarz, $0<=b_C<=1$. A row split
@@ -717,7 +717,7 @@ unchanged. A column split has the opposite roles.
   For one copy of $uu(C)$ with target $xx_(q,m)$, the optimal
   deterministic separable fidelity is
   $
-    max sum_l lambda_l b_C(s_l,t_l)
+    max sum_l lambda_l b_(C)(s_l,t_l)
     quad "subject to" quad
     sum_l lambda_l s_l ⊗ t_l = u_q ⊗ u_m ,
   $ <sepvalue>
@@ -737,14 +737,14 @@ unchanged. A column split has the opposite roles.
 #proof[
   For an arbitrary product record $l$ define
   $
-   S_l(x)=norm(A_l e_x)^2 norm(A'_l e_x)^2, quad
-   T_l(y)=norm(B_l e_y)^2 norm(B'_l e_y)^2 .
+   S_(l)(x)=norm(A_l e_x)^2 norm(A'_l e_x)^2, quad
+   T_(l)(y)=norm(B_l e_y)^2 norm(B'_l e_y)^2 .
   $
-  For a channel, $sum_l S_l(x) T_l(y)=1$ entrywise. Write $a_l,c_l$
+  For a channel, $sum_l S_(l)(x) T_(l)(y)=1$ entrywise. Write $a_l,c_l$
   for the sums of the two arrays. Discard zero products and put
   $s_l=S_l/a_l$, $t_l=T_l/c_l$, $lambda_l=a_l c_l/(q m)$.
   They give an admissible mixture. The contribution to the fidelity
-  is at most $lambda_l b_C(s_l,t_l)$ by Section 2. Indeed each
+  is at most $lambda_l b_(C)(s_l,t_l)$ by Section 2. Indeed each
   normalized scalar factor ranges in a complex unit disk, and the
   maximum modulus of a linear expression is attained on the circle,
   one variable at a time. For a trace-nonincreasing operation one may
@@ -754,13 +754,13 @@ unchanged. A column split has the opposite roles.
   #pagebreak()
   Conversely any such mixture is implemented by diagonal product
   Kraus operators at $A,B$. Use entries
-  $sqrt(q m lambda_l s_l(x)) z_(l x)$ and $sqrt(t_l(y)) w_(l y)$
+  $sqrt(q m lambda_l s_(l)(x)) z_(l x)$ and $sqrt(t_(l)(y)) w_(l y)$
   respectively, with the maximizing phases. The mixture constraint
   gives completeness on the entire input since the other two
   parties use identities. Each *product* is a contraction. Individual
   factors can also be rescaled inversely to be contractions. The
   direct overlap calculation attains the proposed value.
-  Compactness of the convex hull of $(s⊗t,b_C(s,t))$ gives attainment.
+  Compactness of the convex hull of $(s⊗t,b_(C)(s,t))$ gives attainment.
   These points lie in an affine space of dimension at most $q m$.
   Carathéodory's theorem gives the stated count.
 
@@ -777,7 +777,7 @@ unchanged. A column split has the opposite roles.
   on $uu(C)$. The leaf estimate is unchanged.
 
   Conversely a split $s=sum_l p_l s_l$ is implemented on $A$ with
-  diagonal entries $sqrt(p_l s_l(x)/s(x))$ on positive coordinates.
+  diagonal entries $sqrt(p_l s_(l)(x)/s(x))$ on positive coordinates.
   On a zero coordinate complete the measurement arbitrarily, since
   no positive-weight child then uses that coordinate. Announce the
   outcome. Use $B$ for column splits and the maximizing diagonal
@@ -801,7 +801,7 @@ from general local quantum operations uses the repeated letters.
 == The exponent requires no messages
 
 The complex Grothendieck inequality \[FLZ, (1)\] gives
-$b_C(u_q,u_m)>=w(C)/(K_G^CC)^2$ with a universal finite constant
+$b_(C)(u_q,u_m)>=w(C)/(K_G^CC)^2$ with a universal finite constant
 $K_G^CC$. Apply this once to an entire tensor power. Even local diagonal
 unitaries with no communication achieve the exponent in Theorem 5.
 The one-message proof there gives its own explicit factor $pi/4$.
@@ -1159,7 +1159,7 @@ $p=r=4$ and $F=1$ to get $P<=7/15$.
 == A two-outcome LOCC protocol
 
 Index the words by $0,...,7$ in binary, using $+$ for bitwise addition
-in $G=bb(F)_2^3$. Write $H_(x y)=chi_x(y)=(-1)^(x dot y)$. The state
+in $G=bb(F)_2^3$. Write $H_(x y)=chi_(x)(y)=(-1)^(x dot y)$. The state
 is $uu(H/8)$. Let $z=exp(pi upright(i)/4)$ and define a grouping
 $b(x)$ and phases $a_x=z^(c(x))$ in word order by
 $
@@ -1183,9 +1183,9 @@ $G$ and accept exactly when the sum is zero, that is, even parity.
 
 Indeed if the two outcomes at each link are equal, the coefficient
 matrix on the repeated words is $L_a H L_a^dagger /32$. If they
-differ at both links, the sum has extra characters $chi_3(x) chi_3(y)$.
-Translate the summation variable $y$ by three. This absorbs $chi_3(x)$.
-We have $a_(y+3)=-chi_3(y) a_y$ and $chi_3(3)=1$, and the translation
+differ at both links, the sum has extra characters $chi_(3)(x) chi_(3)(y)$.
+Translate the summation variable $y$ by three. This absorbs $chi_(3)(x)$.
+We have $a_(y+3)=-chi_(3)(y) a_y$ and $chi_(3)(3)=1$, and the translation
 just permutes the four groups. Thus the result is the same matrix
 up to a minus sign. Each accepted record has probability
 $16 dot 2 /32^2=1/32$. The eight together give $1/4$.
@@ -1194,7 +1194,7 @@ optimality for communication restricted to that direction.
 
 For example the two-outcome measurement can
 be implemented by attaching the phases, relabelling $x$ as the group
-and the bit giving $chi_3(x)$, and measuring this bit in the Hadamard
+and the bit giving $chi_(3)(x)$, and measuring this bit in the Hadamard
 basis. See #raw("circuits/cluster.qasm") for a twelve-qubit circuit.
 
 == A complete separable construction
@@ -1235,7 +1235,7 @@ both letters repeated the averaged effect is identity.
 #pagebreak()
 On the repeated-letter space an orthonormal basis is
 $
-  |s,t⟩_H= 1/8 sum_(x,y) H_(x y) chi_s(x) chi_t(y) |x x y y⟩ .
+  |s,t⟩_H= 1/8 sum_(x,y) H_(x y) chi_(s)(x) chi_(t)(y) |x x y y⟩ .
 $
 The two types of corrected translations act there by the characters
 of $s$ and $t$. Thus the second average diagonalizes the effect in
@@ -1269,7 +1269,7 @@ Elementary changes of basis give the stated two possibilities.
 For an explicit way to reproduce this finite table, on each mode use
 $
   1/64 sum_(i,j) abs(sum_(x in B_i,y in B_j)
-          H_(x y) chi_s(x) chi_t(y) u_x v_y)^2 .
+          H_(x y) chi_(s)(x) chi_(t)(y) u_x v_y)^2 .
 $
 For success take $B_i=b^(-1)(i)$ and $(u,v)=(a,overline(a))$.
 For failures take the single set $G$ and the specified $u,v$.

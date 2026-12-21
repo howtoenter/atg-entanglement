@@ -1,4 +1,4 @@
-"""Run all three suites. Python 3.10+, standard library only.
+"""Run the research note checks. Python 3.10+, standard library only.
 
 Run "python verification/run.py --full --reference" to compare with
 the counts and certified intervals in the checked-in report.
@@ -14,6 +14,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+from activation import verify_activation
 from budgets import compare
 from circuit import verify_circuit
 from cluster import verify_cluster
@@ -44,7 +45,8 @@ def main():
         parser.error("--reference requires --full")
     result = {"suite": "full" if args.full else "quick", "exported_map": exported_maps(),
               "extraction": verify_all(args.full), "quantum": verify_quantum(args.full), "cluster": verify_cluster(),
-              "circuit": verify_circuit(), "allocations": compare(6 if args.full else 4),
+              "circuit": verify_circuit(), "activation": verify_activation(args.full),
+              "allocations": compare(6 if args.full else 4),
               "geometry": verify_geometry(args.full)}
     if args.reference:
         saved = json.loads((HERE/"report.json").read_text(encoding="utf8"))

@@ -34,9 +34,9 @@ $k >= 1$, grouping coincident sites. Write $S = {x_j}$ and let $g$ be a
 standard Gaussian in $RR^k$. Define
 $
   Delta = sqrt(2 pi) EE_g max_j g dot x_j, quad
-  gauss_x (T) = sqrt(2 pi)/2 EE_g integral_RR log r_T({j : g dot x_j > u}) dif u ,
+  gauss_x (T) = sqrt(2 pi)/2 EE_g integral_RR log r_(T)({j : g dot x_j > u}) dif u ,
 $ <gauss>
-where $r_T(A)$ is the matrix rank of a nonzero tensor flattened across
+where $r_(T)(A)$ is the matrix rank of a nonzero tensor flattened across
 $A | A^c$. A trivial cut has rank one. The normalization assigns a segment
 its length and a planar polygon half its perimeter. Write
 $fid(X,T) = abs(⟨X,T⟩)^2 / (norm(X)^2 norm(T)^2)$ for squared fidelity, using
@@ -50,7 +50,7 @@ of composite order.
   an edge $e$ between positions $u_e,v_e$ has dimension $d_e$. Auxiliary sites
   and arbitrary local tensors are allowed. Put
   $b_l = sum_e norm(u_e-v_e) log d_e$. If $Delta>0$, then
-  $ fid(X,T) <= sum_(l=1)^L 2^((b_l - gauss_x(T))/Delta). $ <branches>
+  $ fid(X,T) <= sum_(l=1)^L 2^((b_l - gauss_(x)(T))/Delta). $ <branches>
   The same statement holds for a branch prepared from a pure stabilizer
   resource by local linear maps, with its Gaussian value as $b_l$.
 ]
@@ -58,7 +58,7 @@ of composite order.
 #pagebreak()
 == Interpretation and related results
 
-For $T^(⊗ n)$ the Gaussian value is $n gauss_x(T)$. If the cost of every
+For $T^(⊗ n)$ the Gaussian value is $n gauss_(x)(T)$. If the cost of every
 branch falls short by $n delta$, the fidelity is at most
 $L 2^(-n delta/Delta)$. This remains informative when coefficients
 are unbounded and a sum involves nearly complete cancellation. Normalization
@@ -107,7 +107,7 @@ following strengthening of the network bound.
 #result[Theorem 2 (overlap)][
   For a pure stabilizer state $T$ and any $X$ with $f=fid(X,T)>0$,
   $
-    price(X) + Delta log(1/f) >= gauss_x(T).
+    price(X) + Delta log(1/f) >= gauss_(x)(T).
   $ <overlap>
   This holds in every positive finite Euclidean dimension. The case
   $Delta=0$ is trivial.
@@ -155,7 +155,7 @@ that it equals the spectral value for arbitrary phases.
   groups, there are local basis permutations and splittings into colocated
   ports making $C$ complementary to its annihilator
   $D=C^perp subset.eq hat(A)$. For the unsigned code tensor $T_C$,
-  the flux is $gauss_x(T_C)$.
+  the flux is $gauss_(x)(T_C)$.
 ]
 
 #proof[
@@ -442,7 +442,7 @@ from \[ATG, proof of Theorem 8.1\].
   Only the original sites are involved in the selector.
 
   First keep the individual multiplicities at each centre $o$ fixed.
-  Of the $t$ parallel choices let fractions $p_i(o)$ have type $i$.
+  Of the $t$ parallel choices let fractions $p_(i)(o)$ have type $i$.
   Summing over their distinct orders costs at most the price of a
   common selector on the original sites with $M_o$ letters, where
   $b_o = (log M_o) slash t <= h(p(o)) <= m$. Indeed one can choose
@@ -562,7 +562,7 @@ basis of squared Frobenius norm $abs(A)$, a product of the local bases.
 #result[Proposition 9 (the labelled projector)][
   Up to a unitary at each site, $T⊗overline(T)$ is a unit-modulus
   weighting of the code $C_T$, times $abs(A)^(-1/2)$. With the flag
-  readings of Lemma 3 its flux and price both equal $2 gauss_x(T)$.
+  readings of Lemma 3 its flux and price both equal $2 gauss_(x)(T)$.
 ]
 
 #proof[
@@ -584,11 +584,11 @@ basis of squared Frobenius norm $abs(A)$, a product of the local bases.
   side is equal. The unsigned code has cut rank
   $
     abs(pi_U C_T) abs(pi_(U^c) C_T) / abs(C_T)
-      = abs(A)/(s_U s_(U^c)) = r_T(U)^2 .
+      = abs(A)/(s_U s_(U^c)) = r_(T)(U)^2 .
   $
   Lemma 3 gives the flux. For the price we use Diao's
   \[D, Theorem 4.2\] on both $T$ and $overline(T)$. Each has value
-  $gauss_x(T)$ in each ordinary Euclidean system. Their product
+  $gauss_(x)(T)$ in each ordinary Euclidean system. Their product
   therefore has that value doubled. Equivalently one can use
   \[D, Theorem 3.1\] to identify the product price with that of the
   unsigned code by cancelling the *price* of the returned register.
@@ -729,7 +729,7 @@ Thus the branch price is at most $n L_±(t)$. For arbitrary
 $t_+,t_- >=0$ the exponential sum bound gives
 $
    fid(X_+ + X_-,T^(⊗ n)) <=
-   sum_(sigma in {+,-}) 2^((n (L_sigma(t_sigma)-2s))/Delta) .
+   sum_(sigma in {+,-}) 2^((n (L_(sigma)(t_sigma)-2s))/Delta) .
 $ <finite>
 The derivative at zero is $2(rho_± - lambda_±)$. The squared loads
 sum to $c^2$ and $lambda_+^2$ runs through
@@ -910,7 +910,7 @@ local dimensions, so a rate greater than one is possible.]
   Bound $sum_i z_i (norm(v_i)-1/2)$ at these vertices. For the half
   vector, discrete Fourier expansion on the five-cycle gives
   $
-    4 sin^2(pi/5) sum_i norm(v_i)^2
+    4 sin^2 (pi/5) sum_i norm(v_i)^2
      <= sum_i norm(v_i-v_(i-1))^2 <= 5 ,
   $
   since the mean vanishes and the four nonconstant modes have
@@ -978,7 +978,7 @@ For the upper bound use a regular pentagon of side one. The width
 is $5/2$. The five-cycle graph state has ranks $q$ on singleton
 and $q^2$ on two-party cuts \[D, (F.3)\]. The two largest projections
 are at adjacent sites, and the adjacent vertex sums form a rotated
-pentagon scaled by $tau$. Consequently $gauss_x(Gamma_q)=(5 tau/2) log q$
+pentagon scaled by $tau$. Consequently $gauss_(x)(Gamma_q)=(5 tau/2) log q$
 as in \[D, (F.12)\]. Expanding $n$ copies of the direct sum gives
 $5^n$ branches of cost $2 n log q$. Theorem 1 therefore gives
 $

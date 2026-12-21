@@ -192,6 +192,24 @@
     "flags": 16,
     "success": "1/4"
   },
+  "activation": {
+    "protocol": {
+      "source_gates": 15,
+      "local_gates_before_flags": 9,
+      "conditional_Z": 5,
+      "basis_coordinates": 4096,
+      "records": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "pairs_per_record": 5
+    },
+    "modular_phases": 140683,
+    "reader_incidences": 248576,
+    "multiplicity_vectors": 15625
+  },
   "allocations": {
     "directional_budgets": 57967,
     "of_which_deterministic": 8281

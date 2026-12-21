@@ -57,13 +57,13 @@ $T_kappa=T_(C_kappa)$. Up to basis changes, $CZ$ is a four-qubit cluster state.
 #pagebreak()
 == Rate and the finite question
 
-Write $Delta_S(L)=sum_(l=1)^L ⨂_(v in S) e_l$ with a trivial factor elsewhere.
+Write $Delta_(S)(L)=sum_(l=1)^L ⨂_(v in S) e_l$ with a trivial factor elsewhere.
 It is a common $L$-letter label on $S$. Let $V$ be the full set of parties.
-Tensoring with $Delta_V(J)$ gives a direct sum of $J$ copies. The rate in
+Tensoring with $Delta_(V)(J)$ gives a direct sum of $J$ copies. The rate in
 \[E, §7.6\] is
 $
  r(kappa) = lim_(eta arrow.r 0^+) sup
- { (log (p q))/n : X_(p,q) <= Delta_V(J) ⊗ T_kappa^(⊗ n),
+ { (log (p q))/n : X_(p,q) <= Delta_(V)(J) ⊗ T_kappa^(⊗ n),
    1<=J<=2^(eta n) } ,
 $
 where integers $p,q,n>=1$ vary and logarithms are binary. Flattening at $a$
@@ -141,7 +141,7 @@ The fourth party will be untouched.
   of the field of the tensors.
 ]
 
-Fix a numbering $v_h(i)$ of $V_h$ for each $h$. The private output
+Fix a numbering $v_(h)(i)$ of $V_h$ for each $h$. The private output
 symbol is $i$, so the alphabet is the same for every row. The proof
 only requires a common value of $h dot v$ within one row.
 
@@ -172,7 +172,7 @@ only requires a common value of $h dot v$ within one row.
   Write $d=D-1$. For each of $k$ coordinates we need the local
   exponents
   $
-    a=d-h+v_h(i), quad b=d-v_h(j), quad c=g
+    a=d-h+v_(h)(i), quad b=d-v_(h)(j), quad c=g
   $
   to sum to $2d$, where this line denotes scalar coordinates.
   Their sum lies between $0$ and $4d$. On any $4d+1$ distinct
@@ -195,7 +195,7 @@ Let $C$ be a matrix with $N$ rows, indexed by $H$, and $m$ columns.
 Assume that every entry is nonzero. Write $S={a,a',b}$. The arrays
 give the restriction
 $
-  Delta_S(N) ⊗ X_(N,m) <= Delta_S(L) ⊗ T_C .
+  Delta_(S)(N) ⊗ X_(N,m) <= Delta_(S)(L) ⊗ T_C .
 $ <step>
 Here and below a displayed input is on the *right*. On basis vectors
 use the following maps, linear across all summands.
@@ -225,8 +225,8 @@ This extension requires no simultaneous diagonalization.
 #result[Proposition 5 (repeated steps)][
   Put $R=ceil(L/N)$. The preceding step gives, for every positive integer $t$,
   $
-    X_(N,m)^(⊗ t) ⊗ Delta_S(N)
-       <= T_C^(⊗ t) ⊗ Delta_S(N R^t).
+    X_(N,m)^(⊗ t) ⊗ Delta_(S)(N)
+       <= T_C^(⊗ t) ⊗ Delta_(S)(N R^t).
   $ <repeat>
 ]
 

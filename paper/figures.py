@@ -162,7 +162,56 @@ def cycle_match():
     p.save("control")
 
 
+def packing():
+    p = Plot(1020, 260, "Three cluster assignments on A, B, C, D yield five Bell pairs")
+    matchings = (("AB", "CD"), ("AC", "BD"), ("AD", "BC"))
+    positions = dict(A=(0, 0), B=(119, 0), C=(0, 103), D=(119, 103))
+    for i, (left, title) in enumerate(zip((30, 255, 480, 827),
+                                          ("AB | CD", "AC | BD", "AD | BC", "Five pairs"))):
+        def pt(c):
+            x, y = positions[c]
+            return left+x, 78+y
+        p.text(left+59.5, 32, title, 25, INK if i < 3 else GREEN, weight=700)
+        if i < 3:
+            for j, pair in enumerate(matchings[i]):
+                p.line(*pt(pair[0]), *pt(pair[1]), (GREEN, RUST)[j], 4.2)
+        else:
+            for a, b in ("AB", "AC", "CD", "BD", "BC"):
+                p.line(*pt(a), *pt(b), GREEN, 4.2)
+        for c in "ABCD":
+            x, y = pt(c)
+            p.disk(x, y, 15, INK)
+            p.text(x, y+6.5, c, 19, WHITE, weight=700)
+        p.text(left+59.5, 236, "Coupled" if i < 3 else "Independent", 23, GREY)
+        if i in (0, 1):
+            p.text(left+172, 140, "+", 36, GREY)
+    p.line(652, 129, 772, 129, GREEN, 3)
+    p.poly(((758, 118), (772, 129), (758, 140)), GREEN, 3)
+    p.text(712, 107, "LOCC", 22, GREEN, weight=700)
+    p.text(712, 163, "P = 1", 22, GREEN)
+    p.save("packing")
+
+    p = Plot(900, 286, "Five groups distil fifteen Bell pairs from counts 5, 3, 2")
+    for i, (k, name) in enumerate(zip((5, 3, 2), ("AB | CD", "AC | BD", "AD | BC"))):
+        y = 33+60*i
+        p.text(122, y+8, name, 22, INK, "end", 700)
+        for r in range(5):
+            x = 207+143*r
+            fill = PALE if r < k else "#f2f4f4"
+            p.poly(((x-58,y-22),(x+58,y-22),(x+58,y+22),(x-58,y+22)), "none", 0, fill, True)
+            if r < k:
+                text = " + ".join((matchings[i][1],) if r >= (3, 2, 0)[i] else matchings[i])
+                p.text(x, y+7, text, 21, GREEN, weight=700)
+    p.line(11, 191, 870, 191, GREY, 1.2)
+    p.text(122, 223, "Yield", 23, INK, "end", 700)
+    for i, value in enumerate((5, 5, 3, 1, 1)):
+        p.text(207+143*i, 223, str(value), 24, RUST, weight=700)
+        p.text(207+143*i, 261, "Group "+str(i+1), 19, GREY)
+    p.save("schedule")
+
+
 if __name__ == "__main__":
+    packing()
     regions()
     separation()
     pentagon()
