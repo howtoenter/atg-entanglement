@@ -1,0 +1,59 @@
+"""Run all three suites. Python 3.10+, standard library only.
+
+Run "python verification/run.py --full --reference" to compare with
+the counts and certified intervals in the checked-in report.
+"""
+from __future__ import annotations
+
+import argparse
+from fractions import Fraction
+import json
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+from budgets import compare
+from circuit import verify_circuit
+from cluster import verify_cluster
+from exact import verify_all
+from geometry import verify_geometry
+from quantum import verify_quantum
+from extraction import CZ, contract_rows, require
+
+
+def exported_maps():
+    data = json.loads((HERE.parent/"examples"/"cz-maps.json").read_text(encoding="utf8"))
+    require(tuple(map(tuple, data["matrix"])) == CZ, "exported CZ sign")
+    require(data["diagonal_in"] == 25 and data["diagonal_out"] == 2, "exported sizes")
+    require(data["shape_out"] == [4, 4, 4, 2] and data["site_order"] == ["A", "A'", "B", "B'"],
+            "exported format")
+    maps = [[[(i, Fraction(a, b)) for i, a, b in col] for col in site] for site in data["columns"]]
+    require(list(map(len, maps)) == [50, 50, 50, 2], "exported columns")
+    return contract_rows(CZ, data["diagonal_in"], maps)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--full", action="store_true", help="include larger groups, patches and filters")
+    parser.add_argument("--reference", action="store_true", help="compare full results to report.json")
+    parser.add_argument("--save", type=Path, help="write a JSON report to the chosen path")
+    args = parser.parse_args()
+    if args.reference and not args.full:
+        parser.error("--reference requires --full")
+    result = {"suite": "full" if args.full else "quick", "exported_map": exported_maps(),
+              "extraction": verify_all(args.full), "quantum": verify_quantum(args.full), "cluster": verify_cluster(),
+              "circuit": verify_circuit(), "allocations": compare(6 if args.full else 4),
+              "geometry": verify_geometry(args.full)}
+    if args.reference:
+        saved = json.loads((HERE/"report.json").read_text(encoding="utf8"))
+        require(result == saved, "results differ from report.json")
+    report = json.dumps(result, indent=2, allow_nan=False)
+    if args.save:
+        args.save.write_text(report+"\n", encoding="utf8")
+    print(report)
+
+
+if __name__ == "__main__":
+    main()

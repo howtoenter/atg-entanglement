@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 276" width="900" height="276" role="img"><title>How a shared control is returned and refilled</title>
+<rect width="900" height="276" fill="#ffffff"/>
+<line x1="30.000" y1="59.000" x2="330.000" y2="59.000" stroke="#17333d" stroke-width="2.4"/>
+<polyline fill="none" stroke="#17333d" stroke-width="2" stroke-linejoin="round" points="320.000,54.000 330.000,59.000 320.000,64.000"/>
+<text x="180.00" y="47.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="24" font-weight="700" text-anchor="middle">Coupled pairs</text>
+<line x1="30.000" y1="144.000" x2="330.000" y2="144.000" stroke="#006961" stroke-width="2.4"/>
+<polyline fill="none" stroke="#006961" stroke-width="2" stroke-linejoin="round" points="320.000,139.000 330.000,144.000 320.000,149.000"/>
+<text x="180.00" y="132.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="24" font-weight="700" text-anchor="middle">Common label</text>
+<line x1="551.000" y1="59.000" x2="858.000" y2="59.000" stroke="#17333d" stroke-width="2.4"/>
+<polyline fill="none" stroke="#17333d" stroke-width="2" stroke-linejoin="round" points="848.000,54.000 858.000,59.000 848.000,64.000"/>
+<text x="704.50" y="47.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="24" font-weight="700" text-anchor="middle">Independent pairs</text>
+<line x1="551.000" y1="144.000" x2="858.000" y2="144.000" stroke="#006961" stroke-width="2.4"/>
+<polyline fill="none" stroke="#006961" stroke-width="2" stroke-linejoin="round" points="848.000,139.000 858.000,144.000 848.000,149.000"/>
+<text x="704.50" y="132.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="24" font-weight="700" text-anchor="middle">Returned label</text>
+<polygon fill="#d9eee9" stroke="#006961" stroke-width="1.8" stroke-linejoin="round" points="337.000,26.000 544.000,26.000 544.000,178.000 337.000,178.000"/>
+<text x="441.00" y="93.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="27" font-weight="700" text-anchor="middle">Local maps</text>
+<text x="441.00" y="127.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">one block</text>
+<polyline fill="none" stroke="#51636c" stroke-width="2" stroke-linejoin="round" points="858.000,152.000 858.000,233.000 32.000,233.000 32.000,152.000"/>
+<polyline fill="none" stroke="#51636c" stroke-width="2" stroke-linejoin="round" points="26.000,165.000 32.000,152.000 38.000,165.000"/>
+<text x="444.00" y="220.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="400" text-anchor="middle">Add one fresh label, then trim to the required size</text>
+</svg>

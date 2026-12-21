@@ -1,0 +1,278 @@
+{
+  "suite": "full",
+  "exported_map": {
+    "input_terms": 100,
+    "output_coordinates": 128,
+    "nonzero_output": 8
+  },
+  "extraction": {
+    "small_maps": [
+      {
+        "input_terms": 100,
+        "output_coordinates": 128,
+        "nonzero_output": 8
+      },
+      {
+        "input_terms": 150,
+        "output_coordinates": 288,
+        "nonzero_output": 12
+      },
+      {
+        "input_terms": 100,
+        "output_coordinates": 128,
+        "nonzero_output": 8
+      },
+      {
+        "input_terms": 750,
+        "output_coordinates": 972,
+        "nonzero_output": 18
+      }
+    ],
+    "moments": 255,
+    "slices": [
+      {
+        "q": 2,
+        "k": 2,
+        "D": 2,
+        "readers": 2,
+        "others": 1,
+        "cases": 16
+      },
+      {
+        "q": 3,
+        "k": 3,
+        "D": 2,
+        "readers": 2,
+        "others": 2,
+        "cases": 243
+      },
+      {
+        "q": 2,
+        "k": 3,
+        "D": 2,
+        "readers": 3,
+        "others": 2,
+        "cases": 64
+      },
+      {
+        "q": 3,
+        "k": 4,
+        "D": 2,
+        "readers": 4,
+        "others": 3,
+        "cases": 6561
+      },
+      {
+        "q": 2,
+        "k": 3,
+        "D": 3,
+        "readers": 3,
+        "others": 1,
+        "cases": 32
+      },
+      {
+        "q": 4,
+        "k": 4,
+        "D": 3,
+        "readers": 3,
+        "others": 2,
+        "cases": 4096
+      }
+    ],
+    "budget_checks": 1935,
+    "walsh_output_coefficients": 256,
+    "cube_partitions": {
+      "inconsistent": 936,
+      "zero_coordinate": 30
+    },
+    "two_rounds": {
+      "initial": 338,
+      "refill": 13,
+      "returned": 2,
+      "coordinates": 2048
+    }
+  },
+  "quantum": {
+    "filters": [
+      {
+        "N": 2,
+        "k": 2,
+        "M": 4,
+        "L": 16,
+        "coefficients": 32,
+        "success": "1/128"
+      },
+      {
+        "N": 3,
+        "k": 3,
+        "M": 3,
+        "L": 27,
+        "coefficients": 243,
+        "success": "1/243"
+      },
+      {
+        "N": 4,
+        "k": 4,
+        "M": 4,
+        "L": 256,
+        "coefficients": 1024,
+        "success": "1/16384"
+      }
+    ],
+    "exact_reduced_states": 14,
+    "projector_polynomial_grid": 625,
+    "verified_w_intervals": {
+      "sign": [
+        "0.555555555553",
+        "0.555555555556"
+      ],
+      "phase": [
+        "0.647603013858",
+        "0.647603013862"
+      ],
+      "coupled": [
+        "0.640799303118",
+        "0.640799303123"
+      ],
+      "projector": [
+        "0.500000000000",
+        "0.500000000000"
+      ]
+    },
+    "time_sharing_triples": 15625
+  },
+  "cluster": {
+    "locc": {
+      "records": 16,
+      "accepted": 8,
+      "accepted_diagonal_entries": 128,
+      "success": "1/4"
+    },
+    "separable": {
+      "orbit_sizes": [
+        1,
+        14,
+        21,
+        28
+      ],
+      "means": [
+        [
+          "1/2",
+          "15/14",
+          "41/42",
+          "1"
+        ],
+        [
+          "8",
+          "0",
+          "8/7",
+          "8/7"
+        ],
+        [
+          "25/4",
+          "1/4",
+          "9/4",
+          "1/4"
+        ]
+      ],
+      "weights": [
+        "336/361",
+        "21/361",
+        "4/361"
+      ],
+      "success": "168/361",
+      "separable_upper": "7/15"
+    }
+  },
+  "circuit": {
+    "qubits": 12,
+    "source_gates": 15,
+    "local_gates": 22,
+    "basis_coordinates": 4096,
+    "flags": 16,
+    "success": "1/4"
+  },
+  "allocations": {
+    "directional_budgets": 57967,
+    "of_which_deterministic": 8281
+  },
+  "geometry": {
+    "groups_and_orders": {
+      "4x2": [
+        8,
+        24
+      ],
+      "4x4": [
+        15,
+        90
+      ],
+      "2x2x2": [
+        16,
+        96
+      ],
+      "2x2x2x2": [
+        67,
+        1608
+      ],
+      "4x2x2": [
+        27,
+        324
+      ],
+      "6x4": [
+        16,
+        192
+      ],
+      "2x2x2x2x2": [
+        374,
+        44880
+      ],
+      "8x4": [
+        22,
+        220
+      ],
+      "6x6": [
+        30,
+        360
+      ],
+      "12x2": [
+        16,
+        128
+      ]
+    },
+    "sweep_orders_and_boundary_sizes": [
+      [
+        3,
+        8
+      ],
+      [
+        6,
+        16
+      ],
+      [
+        30,
+        16384
+      ]
+    ],
+    "moments": {
+      "edge_orders": {
+        "2": 8,
+        "3": 48,
+        "4": 384
+      },
+      "complex_open_network_assignments": 384,
+      "orthogonal_cycle_assignments": 64
+    },
+    "cut_rank_comparisons": 33864,
+    "pauli_coefficients": [
+      1024,
+      4096
+    ],
+    "adjacent_bijections_2_by_2_and_2_by_3": [
+      12,
+      144
+    ],
+    "median_polytope_vertices": 12,
+    "binary64_hulls_and_wires": 160,
+    "two_route_budget_checks": 4625
+  }
+}

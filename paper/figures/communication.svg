@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350" role="img"><title>Exact rate region at gamma = 0.4 for three communication regimes</title>
+<rect width="900" height="350" fill="#ffffff"/>
+<text x="153.00" y="25.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">Unrestricted</text>
+<polygon fill="#d9eee9" stroke="none" stroke-width="2" stroke-linejoin="round" points="50.000,254.000 257.000,254.000 257.000,171.200 132.800,47.000 50.000,47.000"/>
+<line x1="50.000" y1="171.200" x2="257.000" y2="171.200" stroke="#51636c" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="132.800" y1="254.000" x2="132.800" y2="47.000" stroke="#51636c" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="132.80" y="276.77" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">0.4</text>
+<text x="29.30" y="177.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">0.4</text>
+<line x1="50.000" y1="47.000" x2="257.000" y2="47.000" stroke="#51636c" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="257.000" y1="254.000" x2="257.000" y2="47.000" stroke="#51636c" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="257.00" y="276.77" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">1</text>
+<text x="29.30" y="52.80" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">1</text>
+<line x1="50.000" y1="254.000" x2="267.350" y2="254.000" stroke="#17333d" stroke-width="2"/>
+<line x1="50.000" y1="254.000" x2="50.000" y2="36.650" stroke="#17333d" stroke-width="2"/>
+<polyline fill="none" stroke="#006961" stroke-width="4" stroke-linejoin="round" points="257.000,254.000 257.000,171.200 132.800,47.000 50.000,47.000"/>
+<text x="38.62" y="272.63" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">0</text>
+<text x="275.63" y="263.31" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">a</text>
+<text x="34.48" y="40.79" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">b</text>
+<circle cx="215.600" cy="129.800" r="7.5" stroke="#ffffff" stroke-width="2" fill="#a44929"/>
+<text x="153.00" y="314.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">a + b ≤ 1.4</text>
+<text x="453.00" y="25.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">Only first to second</text>
+<polygon fill="#d9eee9" stroke="none" stroke-width="2" stroke-linejoin="round" points="350.000,254.000 432.800,254.000 432.800,47.000 432.800,47.000 350.000,47.000"/>
+<line x1="350.000" y1="171.200" x2="557.000" y2="171.200" stroke="#51636c" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="432.800" y1="254.000" x2="432.800" y2="47.000" stroke="#51636c" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="432.80" y="276.77" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">0.4</text>
+<text x="329.30" y="177.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">0.4</text>
+<line x1="350.000" y1="47.000" x2="557.000" y2="47.000" stroke="#51636c" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="557.000" y1="254.000" x2="557.000" y2="47.000" stroke="#51636c" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="557.00" y="276.77" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">1</text>
+<text x="329.30" y="52.80" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">1</text>
+<line x1="350.000" y1="254.000" x2="567.350" y2="254.000" stroke="#17333d" stroke-width="2"/>
+<line x1="350.000" y1="254.000" x2="350.000" y2="36.650" stroke="#17333d" stroke-width="2"/>
+<polyline fill="none" stroke="#006961" stroke-width="4" stroke-linejoin="round" points="432.800,254.000 432.800,47.000 432.800,47.000 350.000,47.000"/>
+<text x="338.62" y="272.63" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">0</text>
+<text x="575.63" y="263.31" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">a</text>
+<text x="334.48" y="40.79" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">b</text>
+<circle cx="515.600" cy="129.800" r="7.5" stroke="#ffffff" stroke-width="2" fill="#a44929"/>
+<text x="453.00" y="314.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">a ≤ 0.4</text>
+<text x="753.00" y="25.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">No crossing messages</text>
+<polygon fill="#d9eee9" stroke="none" stroke-width="2" stroke-linejoin="round" points="650.000,254.000 732.800,254.000 732.800,171.200 732.800,171.200 650.000,171.200"/>
+<line x1="650.000" y1="171.200" x2="857.000" y2="171.200" stroke="#51636c" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="732.800" y1="254.000" x2="732.800" y2="47.000" stroke="#51636c" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="732.80" y="276.77" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">0.4</text>
+<text x="629.30" y="177.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">0.4</text>
+<line x1="650.000" y1="47.000" x2="857.000" y2="47.000" stroke="#51636c" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="857.000" y1="254.000" x2="857.000" y2="47.000" stroke="#51636c" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="857.00" y="276.77" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">1</text>
+<text x="629.30" y="52.80" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">1</text>
+<line x1="650.000" y1="254.000" x2="867.350" y2="254.000" stroke="#17333d" stroke-width="2"/>
+<line x1="650.000" y1="254.000" x2="650.000" y2="36.650" stroke="#17333d" stroke-width="2"/>
+<polyline fill="none" stroke="#006961" stroke-width="4" stroke-linejoin="round" points="732.800,254.000 732.800,171.200 732.800,171.200 650.000,171.200"/>
+<text x="638.62" y="272.63" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">0</text>
+<text x="875.63" y="263.31" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">a</text>
+<text x="634.48" y="40.79" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">b</text>
+<circle cx="815.600" cy="129.800" r="7.5" stroke="#ffffff" stroke-width="2" fill="#a44929"/>
+<text x="753.00" y="314.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">a, b ≤ 0.4</text>
+</svg>

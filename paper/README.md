@@ -1,0 +1,22 @@
+# Research notes
+
+| Manuscript | Source | Main dependency |
+| --- | --- | --- |
+| [Simultaneous EPR extraction under LOCC from four-party states](locc.pdf) | [Typst](locc.typ) | The elementary probability converse and the small circuit can be read directly. Other results use semidefinite duality, Grothendieck's inequality, unitary scaling and, for the two spectral points, an extension theorem. |
+| [Full-rate extraction from weighted shared indices by exact local maps](extraction.pdf) | [Typst](extraction.typ) | The finite construction and the three-copy obstruction have direct proofs. The shorter spectral explanation uses arithmetic tensor geometry. |
+| [A fidelity bound for stabilizer states from arithmetic tensor geometry](main.pdf) | [Typst](main.typ) | This uses recent preprint results. Section 3 specifies the imported spectral input and the changes to the argument. |
+
+All three are AI-generated research drafts, open for independent checking. Each contains its own definitions, version-specific references and a statement of what is machine checked.
+
+## Rebuild
+
+Run these commands from the repository root. The checked-in SVG figures have a standard-library generator. The documents use Libertinus Serif and were built with Typst 0.15.1 via the Python package `typst==0.15.2`.
+
+```sh
+python paper/figures.py
+typst compile paper/locc.typ paper/locc.pdf
+typst compile paper/extraction.typ paper/extraction.pdf
+typst compile paper/main.typ paper/main.pdf
+```
+
+An alternative with the Python binding is `python -c "import typst; typst.compile('paper/locc.typ', output='paper/locc.pdf')"`, and likewise for the other two files. Fonts and compiler versions can affect page breaks.
