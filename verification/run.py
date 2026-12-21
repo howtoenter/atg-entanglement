@@ -31,6 +31,11 @@ from routing_impact import verify_impact
 from audit_tests import verify_audit
 from snapshot_check import synthetic
 from optimal_audit import verify_optimal
+from processing_check import verify_processing
+from source_layer import verify_layer
+from bridge_layouts import check_layouts
+from adaptive_bridge import verify_adaptive
+from pair_measurements import verify_pairs
 from extraction import CZ, contract_rows, require
 
 
@@ -66,6 +71,11 @@ def main():
               "routing_impact": verify_impact(args.full),
               "source_audit": verify_audit(args.full),
               "optimized_audit": verify_optimal(),
+              "bounded_groups": verify_processing(args.full),
+              "source_protection": verify_layer(args.full),
+              "bridge_layouts": check_layouts(),
+              "adaptive_bridge": verify_adaptive(args.full),
+              "pair_measurements": verify_pairs(args.full),
               "snapshot_formula": synthetic()}
     if args.reference:
         saved = json.loads((HERE/"report.json").read_text(encoding="utf8"))

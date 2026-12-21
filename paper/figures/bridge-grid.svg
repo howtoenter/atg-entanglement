@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 410" width="1040" height="410" role="img"><title>Two delivery layouts on a square grid. Edges mark source or local interactions</title>
+<rect width="1040" height="410" fill="#ffffff"/>
+<text x="240.00" y="27.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="26" font-weight="700" text-anchor="middle">4 × 4 patch</text>
+<line x1="193.000" y1="366.000" x2="99.000" y2="366.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="381.000" y1="362.000" x2="287.000" y2="362.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="193.000" y1="174.000" x2="99.000" y2="174.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="381.000" y1="174.000" x2="287.000" y2="174.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="99.000" y1="268.000" x2="193.000" y2="268.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="193.000" y1="80.000" x2="287.000" y2="80.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="287.000" y1="268.000" x2="381.000" y2="268.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="193.000" y1="362.000" x2="287.000" y2="362.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="193.000" y1="174.000" x2="287.000" y2="174.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="193.000" y1="268.000" x2="287.000" y2="268.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="287.000" y1="268.000" x2="193.000" y2="268.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="193.000" y1="268.000" x2="287.000" y2="268.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="193.000" y1="268.000" x2="193.000" y2="362.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="193.000" y1="362.000" x2="193.000" y2="268.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="193.000" y1="268.000" x2="193.000" y2="362.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="99.000" y1="268.000" x2="99.000" y2="174.000" stroke="#006961" stroke-width="4"/>
+<line x1="287.000" y1="268.000" x2="287.000" y2="362.000" stroke="#006961" stroke-width="4"/>
+<line x1="193.000" y1="358.000" x2="99.000" y2="358.000" stroke="#006961" stroke-width="4"/>
+<line x1="99.000" y1="358.000" x2="193.000" y2="358.000" stroke="#006961" stroke-width="4"/>
+<line x1="99.000" y1="268.000" x2="99.000" y2="362.000" stroke="#006961" stroke-width="4"/>
+<line x1="287.000" y1="80.000" x2="287.000" y2="174.000" stroke="#006961" stroke-width="4"/>
+<line x1="287.000" y1="174.000" x2="287.000" y2="80.000" stroke="#006961" stroke-width="4"/>
+<line x1="287.000" y1="268.000" x2="287.000" y2="174.000" stroke="#006961" stroke-width="4"/>
+<line x1="193.000" y1="80.000" x2="193.000" y2="174.000" stroke="#006961" stroke-width="4"/>
+<line x1="193.000" y1="174.000" x2="193.000" y2="80.000" stroke="#006961" stroke-width="4"/>
+<line x1="381.000" y1="362.000" x2="381.000" y2="268.000" stroke="#006961" stroke-width="4"/>
+<line x1="193.000" y1="268.000" x2="193.000" y2="174.000" stroke="#006961" stroke-width="4"/>
+<line x1="381.000" y1="174.000" x2="381.000" y2="268.000" stroke="#006961" stroke-width="4"/>
+<circle cx="193.000" cy="268.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="193.00" y="276.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">A0</text>
+<circle cx="193.000" cy="174.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="193.00" y="182.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">A1</text>
+<circle cx="193.000" cy="80.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="193.00" y="88.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">A2</text>
+<circle cx="99.000" cy="362.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="99.00" y="370.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">B3</text>
+<circle cx="99.000" cy="174.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="99.00" y="182.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">B4</text>
+<circle cx="99.000" cy="268.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="99.00" y="276.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">B5</text>
+<circle cx="193.000" cy="362.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="193.00" y="370.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">B6</text>
+<circle cx="381.000" cy="362.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="381.00" y="370.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">C7</text>
+<circle cx="381.000" cy="174.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="381.00" y="182.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">C8</text>
+<circle cx="381.000" cy="268.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="381.00" y="276.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">C9</text>
+<circle cx="287.000" cy="362.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="287.00" y="370.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">D10</text>
+<circle cx="287.000" cy="174.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="287.00" y="182.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">D11</text>
+<circle cx="287.000" cy="268.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="287.00" y="276.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">D12</text>
+<circle cx="287.000" cy="80.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="287.00" y="88.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">D13</text>
+<text x="754.00" y="27.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="26" font-weight="700" text-anchor="middle">5 × 3 patch</text>
+<line x1="848.000" y1="222.000" x2="848.000" y2="128.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="942.000" y1="316.000" x2="848.000" y2="316.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="660.000" y1="222.000" x2="660.000" y2="128.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="754.000" y1="320.000" x2="660.000" y2="320.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="754.000" y1="128.000" x2="754.000" y2="222.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="566.000" y1="222.000" x2="566.000" y2="316.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="942.000" y1="128.000" x2="942.000" y2="222.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="848.000" y1="222.000" x2="848.000" y2="316.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="660.000" y1="222.000" x2="660.000" y2="316.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="754.000" y1="222.000" x2="754.000" y2="316.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="754.000" y1="316.000" x2="754.000" y2="222.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="754.000" y1="222.000" x2="754.000" y2="316.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="754.000" y1="222.000" x2="848.000" y2="222.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="848.000" y1="222.000" x2="754.000" y2="222.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="754.000" y1="222.000" x2="848.000" y2="222.000" stroke="#a44929" stroke-width="4" stroke-dasharray="8 4"/>
+<line x1="754.000" y1="128.000" x2="660.000" y2="128.000" stroke="#006961" stroke-width="4"/>
+<line x1="754.000" y1="316.000" x2="848.000" y2="316.000" stroke="#006961" stroke-width="4"/>
+<line x1="942.000" y1="128.000" x2="848.000" y2="128.000" stroke="#006961" stroke-width="4"/>
+<line x1="848.000" y1="128.000" x2="942.000" y2="128.000" stroke="#006961" stroke-width="4"/>
+<line x1="754.000" y1="128.000" x2="848.000" y2="128.000" stroke="#006961" stroke-width="4"/>
+<line x1="566.000" y1="316.000" x2="660.000" y2="316.000" stroke="#006961" stroke-width="4"/>
+<line x1="660.000" y1="316.000" x2="566.000" y2="316.000" stroke="#006961" stroke-width="4"/>
+<line x1="754.000" y1="312.000" x2="660.000" y2="312.000" stroke="#006961" stroke-width="4"/>
+<line x1="566.000" y1="222.000" x2="660.000" y2="222.000" stroke="#006961" stroke-width="4"/>
+<line x1="660.000" y1="222.000" x2="566.000" y2="222.000" stroke="#006961" stroke-width="4"/>
+<line x1="942.000" y1="316.000" x2="942.000" y2="222.000" stroke="#006961" stroke-width="4"/>
+<line x1="754.000" y1="222.000" x2="660.000" y2="222.000" stroke="#006961" stroke-width="4"/>
+<line x1="848.000" y1="222.000" x2="942.000" y2="222.000" stroke="#006961" stroke-width="4"/>
+<circle cx="754.000" cy="222.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="754.00" y="230.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">A0</text>
+<circle cx="660.000" cy="222.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="660.00" y="230.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">A1</text>
+<circle cx="566.000" cy="222.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="566.00" y="230.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">A2</text>
+<circle cx="848.000" cy="128.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="848.00" y="136.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">B3</text>
+<circle cx="660.000" cy="128.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="660.00" y="136.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">B4</text>
+<circle cx="754.000" cy="128.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="754.00" y="136.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">B5</text>
+<circle cx="942.000" cy="128.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="942.00" y="136.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">B6</text>
+<circle cx="942.000" cy="316.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="942.00" y="324.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">C7</text>
+<circle cx="848.000" cy="222.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="848.00" y="230.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">C8</text>
+<circle cx="942.000" cy="222.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="942.00" y="230.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">C9</text>
+<circle cx="848.000" cy="316.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="848.00" y="324.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">D10</text>
+<circle cx="660.000" cy="316.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="660.00" y="324.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">D11</text>
+<circle cx="754.000" cy="316.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="754.00" y="324.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">D12</text>
+<circle cx="566.000" cy="316.000" r="27" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="566.00" y="324.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">D13</text>
+</svg>

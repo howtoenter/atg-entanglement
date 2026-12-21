@@ -86,18 +86,18 @@ def verify_layouts():
         for s in a.WEIGHTS:
             require(sum(a.histogram(n, s).values()) == 1 << len(a.layout(n, s)[1]), "all subsets")
         require(a.predict(n, 0, 0, 0)["mean"] == 1, "ideal source")
-        exp = 6 if n == 20 else 2
+        exp = {14: 4, 20: 6}.get(n, 2)
         require(2*((7*a.ceiling(n)-5)/2)**exp >= 1, "rounded outward")
     require(a.predict(6, 0, 0, 0, True)["mean"] == 1, "private source")
 
 
-def convolve_ring(s, key, rates, line=False):
+def convolve_ring(s, key, rates, line=False, n=6, homogeneous=False):
     """Forward Pauli errors with exact integer weights as a check of the Walsh sum."""
     p1, p2, pr = map(Q, rates)
-    axes, checks = a.layout(6, s)
-    ops = a.operations(6, s, key, line)
+    axes, checks = a.layout(n, s)
+    ops = a.operations(n, s, key, line)
     den, dist = 1, {0: 1}
-    for j, (act, wires) in enumerate(ops+tuple(("read", (i,)) for i in range(6))):
+    for j, (act, wires) in enumerate(ops+tuple(("read", (i,)) for i in range(n))):
         total = 1 if act == "read" else 4**len(wires)-1
         rate = pr if act == "read" else p1 if total == 3 else p2
         fault = Counter()
@@ -106,7 +106,7 @@ def convolve_ring(s, key, rates, line=False):
             if act == "read":
                 read = 1 << wires[0]
             else:
-                ps = [0]*6
+                ps = [0]*n
                 for i, q in enumerate(wires):
                     ps[q] = (code >> (2*i)) & 3
                 for op, pair in ops[j+1:]:
@@ -129,6 +129,8 @@ def convolve_ring(s, key, rates, line=False):
                 nxt[x ^ y] += w*v
         dist = nxt
     require(sum(dist.values()) == den, "mass")
+    if homogeneous:
+        return sum(Q(v, den)*(1+2*Q(-1, 2)**x.bit_count())/3 for x, v in dist.items())
     return Q(dist[0], den)
 
 
@@ -167,7 +169,7 @@ def verify_audit(full):
     verify_layouts()
     signals = verify_hidden()
     synthetic = {}
-    for n, private, line in ((6, False, False), (12, False, False), (20, False, False),
+    for n, private, line in ((6, False, False), (12, False, False), (14, False, False), (20, False, False),
                              (6, True, False), (6, False, True), (6, True, True)):
         results = []
         for rates in SCENARIOS:

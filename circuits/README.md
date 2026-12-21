@@ -5,11 +5,12 @@ Start with a design that matches what can actually be trusted. The measurement v
 | Intended question | Inputs and assumptions | Circuit | Study |
 | --- | --- | --- | --- |
 | Did both B and C need joint operations on their ports? | Six delivered qubits in an arbitrary state, with a trusted verifier and no additional quantum side information | [Ring](ring.qasm) or [line](line.qasm) | [Six-port paper](../paper/audit.pdf), §§1–6 |
+| Were four-source groups enough if each record could use a different partition? | Fourteen ports, private control or trusted source and fresh independent settings | [Bridge](bridge.qasm) | [Group size](../paper/blocks.pdf), §§S7–S10 |
 | Was processing in fixed groups of at most four sources enough? | Five independent clusters, trusted preparations or randomly interleaved input checks | [Eight pairs](eight_pairs.qasm) | [Routing](../paper/routing.pdf), §9 |
 | Did more than two laboratories mix their sources? | Three different cluster assignments with a trusted preparation or input checks | [Five pairs](five_pairs.qasm) | [Distillation](../paper/activation.pdf), §7 |
 | Can three identical assignments supply four pairs exactly on some records? | Three identically assigned clusters | [Postselected](cluster.qasm) | [LOCC](../paper/locc.pdf) |
 
-Only the last row uses postselection. The tests in the first three rows count all scheduled trials, including loss and failure. In all designs the processor must lock its output, port assignment and classical frame before the verifier chooses the output basis. A static circuit file does not enforce timing, trusted measurements, isolation or secrecy. A compiler with the entire circuit in view might change the common prefix or reveal later choices.
+Only the last row uses postselection. The tests in the first four rows count all scheduled trials, including loss and failure. In all designs the processor must lock its output, port assignment and classical frame before the verifier chooses the output basis. A static circuit file does not enforce timing, trusted measurements, isolation or secrecy. A compiler with the entire circuit in view might change the common prefix or reveal later choices.
 
 ## Six ports, arbitrary source
 
@@ -64,7 +65,69 @@ python verification/snapshot_check.py qiskit_ibm_runtime-0.53.0-py3-none-any.whl
 
 The wheel is available directly from [PyPI](https://pypi.org/project/qiskit-ibm-runtime/0.53.0/). These [backend snapshots](https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/fake-provider) are historical parameters. No trials on the physical devices are reported.
 
-## Five-source processing
+## Fourteen ports, five sources
+
+The [bridge](bridge.qasm) converts two P clusters and stock BD, AD and BC into two AB pairs, two CD pairs and one AC pair. Qubits 0–2, 3–6, 7–9 and 10–13 belong to A, B, C and D in delivery order. The [letter](../paper/blocks.pdf) explains the filters and score in §§S7–S10. Each trial is one batch. Keep quantum memories from carrying inputs into later trials.
+
+```sh
+python processing.py 2 0 0 --stock BD=1 AD=1 BC=1 --target AB=2 CD=2 AC=1 --limit 5 --qasm bridge_check.qasm
+python audit.py 14 --private --model .0002 .003 .005 --margin .01
+python pair_test.py 14 --model .0002 .003 .005 --margin .01
+python pair_test.py 14 --sample diagnostic.qasm --grid 4x4
+```
+
+The first command emits the deterministic preparation and processing example. The middle commands compare logical, unrouted error models. The last command writes one offline example. Choose `5x3` for the second grid or omit `--grid` for the logical circuit. Never publish a run's control files or submit the complete private circuit to the processor under test.
+
+### Choose the null before taking data
+
+Both 14-wire command lines default to a partition that can depend on the complete measurement record. The restricted processor has product maps by laboratory and by groups of at most four designated sources. Classical coordination, variable output assignments and arbitrary preparation at the input of the private layer are allowed. The processor has no extra shared quantum systems or quantum side information correlated with the inputs.
+
+| Null | Ceiling before margin | Zero margin, 500 | Extra 0.01, 500 | Extra 0.01, 2,000 |
+| --- | --- | --- | --- | --- |
+| Varying groups | 5/6 | 437 | 441 | 1,725 |
+| Fixed partition chosen before measuring inputs, add `--fixed` | 0.804738 rounded up | 424 | 428 | 1,670 |
+
+Each entry is the minimum count for a one-sided 1% test, using either output score below. For the lower fixed threshold one needs evidence that the partition is fixed independently of the current quantum data. The `audit.py` Python functions take `adaptive=True` for the varying-group bridge. The `pair_test.py` functions take `fixed=False`. The CLI explicitly chooses varying groups by default on 14 wires.
+
+1. Fix the sample size, score, alternative, error allowance and treatment of all losses. The 0.01 allowance is illustrative. Justify any additional conditional probability of a false pass. Account for testing several devices or placements.
+2. After relinquishment of the 14 input ports, an independent trusted controller applies a fresh secret uniform 12-bit layer. Keep the choice hidden throughout processing, including pulse timing and compiler logs. The logical circuit uses nine two-qubit gates before the handoff and ten within the laboratories. Each routed circuit has 15 and 13 CZ gates respectively. Use `--trusted` in place of `--private` in `audit.py`, or add `--trusted` to `pair_test.py`, only when the ideal input itself can be trusted.
+3. Lock the endpoints, outputs and correction frame before choosing bases. Four flags go to positions 5, 12, 6 and 13. The common-basis test uses one uniform axis for all pairs. In the independent-basis test draw five independent uniform X, Y or Z letters in order (0,3), (7,10), (1,4), (8,11), (2,9). Both ends of each pair take the same axis.
+4. If bit-flip averaging is used, apply a fresh independent 14-bit mask at readout and undo it once in software. Write the unmasked logical word, bit 13 first, with leading zeros. The grid QASM already permutes the classical destinations into logical order. Record every trial chronologically, including `lost`. Keep the internal raw log and all verifier randomness for audit.
+
+### Two scores with the same ceiling
+
+For **one common basis**, require every corrected parity. Use the header `setting,record` with a single axis per row. For **independent bases**, use `setting,record,coin` with five letters. The verifier draws an independent uniform integer from 0 to 15 on every trial, including losses. For 0, 1, 2, 3, 4 or 5 wrong parities, accept when the coin is strictly below 16, 0, 8, 4, 6 or 5 respectively. These probabilities give the same mean of 1/3 for every orthogonal output. A loss always fails. Example rows show only the format.
+
+```csv
+setting,record,coin
+ZZZZZ,00000000000000,15
+YXYYZ,lost,4
+```
+
+```sh
+python audit.py 14 --private --margin .01 --trials 500 --records common.csv
+python pair_test.py 14 --margin .01 --trials 500 --records independent.csv
+```
+
+The files must cover all 500 scheduled trials for these commands. Neither parser can establish timing or random sampling. Running `audit.py 14` without either `--private` or `--trusted` instead interleaves L and R source inspections with the three output settings, in proportions 2:2:1:1:1. Its ceilings are higher and the table does not apply.
+
+For the private version of the 6, 12 and 20-wire problems use `pair_test.py` with one independent letter per output pair in [audit.layout](../audit.py) order, and a uniform coin from 0 through $2^{m-1}-1$ for $m$ pairs. The key lengths are 3, 10 and 18 bits. The original restricted processor models still apply. In particular the 20-wire test uses fixed groups. This scorer always uses a predetermined sample size.
+
+### Offline reproduction
+
+Use the data wheel above and Qiskit 2.6.3 with OpenQASM 3 support for the optional circuit checks.
+
+```sh
+python verification/bridge_layouts.py qiskit_ibm_runtime-0.53.0-py3-none-any.whl --reference
+python verification/qiskit_grid.py
+python verification/qiskit_audit.py
+python verification/adaptive_bridge.py
+python verification/pair_measurements.py
+```
+
+The [placement archive](../verification/bridge_layouts.json) has counts for the common basis and a nested `homogeneous` record for independent bases. Only 2,102 of 4,000 placements have admissible parameters. In the varying-group test the number with at least 90% predicted power changes from 0 to 8 at 500 trials and from 24 to 65 at 2,000. These placements overlap. The estimates assume a noise law, trusted control, fresh randomness and no penalty for switching bases. No hardware trials have been run.
+
+## Five clusters on twenty ports
 
 ```sh
 python routing.py 2 2 1 --target AB=2 CD=2 AC=2 BD=2 --qasm my_eight.qasm

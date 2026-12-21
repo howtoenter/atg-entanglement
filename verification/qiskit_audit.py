@@ -40,4 +40,9 @@ if __name__ == "__main__":
         for s in a.WEIGHTS:
             for mask in range(1, 64):
                 check(6, s, line=line, mask=mask)
-    print("Passed 92 measurement circuits and 630 extra masks with Qiskit", qiskit.__version__)
+    for n in (12, 14, 20):
+        keys = (1, (1 << (n-2))-1, 0x5296B % (1 << (n-2)))
+        print("Protected", n, {s: [check(n, s, k) for k in keys] for s in "XYZ"}, flush=True)
+    for n, example in ((6, "XY"), (12, "XYXZZ"), (14, "YXZYX"), (20, "ZZXYYZXY")):
+        print("Independent bases", n, example, check(n, example, 7), flush=True)
+    print("Passed 128 measurement circuits and 630 extra masks with Qiskit", qiskit.__version__)

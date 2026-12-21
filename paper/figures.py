@@ -359,7 +359,112 @@ def placement_power():
     p.save("input-power")
 
 
+def bridge_order():
+    p = Plot(1050, 251, "Four laboratories turn two Fourier clusters and three Bell pairs into five specified pairs")
+    ys = (69, 118, 167, 216)
+
+    def register(x, u, v, color=GREEN):
+        p.line(x, ys[u], x, ys[v], color, 4)
+        for j in (u, v):
+            p.disk(x, ys[j], 8.7, color)
+
+    for a, b in ((48, 432), (627, 1014)):
+        for j, y in enumerate(ys):
+            p.line(a, y, b, y, LIGHT, 2)
+            p.text(a-19, y+7, "ABCD"[j], 24, INK, weight=700)
+    for x in (90, 161):
+        p.text(x, 33, "P", 23, RUST, weight=700)
+        register(x, 0, 1, RUST)
+        register(x, 2, 3, RUST)
+        p.line(x, 127, x, 158, RUST, 2.5, "4 3")
+    for x, (i, j) in zip((253, 323, 393), ((1, 3), (0, 3), (1, 2))):
+        p.text(x, 33, "ABCD"[i]+"ABCD"[j], 21, GREEN)
+        register(x, i, j)
+    for x, (i, j) in zip((665, 737, 809, 881, 953), ((0, 1), (0, 1), (0, 2), (2, 3), (2, 3))):
+        p.text(x, 33, "ABCD"[i]+"ABCD"[j], 21, GREEN)
+        register(x, i, j)
+    p.line(462, 141, 564, 141, INK, 2.5)
+    p.poly([(554, 133), (565, 141), (554, 149)], INK, 2.5)
+    p.text(514, 114, "Local gates", 20, INK, weight=700)
+    p.text(514, 181, "One round", 20, GREY)
+    p.save("bridge-order")
+
+
+def bridge_placements():
+    import sys
+    sys.path.insert(0, str(OUT.parents[1]))
+    import bridge_grid as grid
+    p = Plot(1040, 410, "Two delivery layouts on a square grid. Edges mark source or local interactions")
+    for name, x0 in (("4x4", 99), ("5x3", 566)):
+        points = [(x0+94*x, (80 if name == "4x4" else 128)+94*y) for x, y in grid.PATCHES[name]]
+        p.text(x0+(141 if name == "4x4" else 188), 27, name.replace("x", " × ")+" patch", 26,
+               INK, weight=700)
+        stages = ((grid.prepare(name), RUST), (grid.process()[0], GREEN))
+        shared = set.intersection(*({tuple(sorted(q)) for cmd, q in ops if cmd == "cz"}
+                                    for ops, _ in stages))
+        for ops, color in stages:
+            for cmd, q in ops:
+                if cmd != "cz":
+                    continue
+                dx = dy = 0
+                if tuple(sorted(q)) in shared:
+                    move = 4 if color == RUST else -4
+                    if points[q[0]][0] == points[q[1]][0]:
+                        dx = move
+                    else:
+                        dy = move
+                xy = [(points[j][0]+dx, points[j][1]+dy) for j in q]
+                p.line(*xy[0], *xy[1], color, 4, "8 4" if color == RUST else "")
+        for j, (x, y) in enumerate(points):
+            p.disk(x, y, 27, PALE, GREEN)
+            p.text(x, y+8, "AAABBBBCCCDDDD"[j]+str(j), 23, INK, weight=700)
+    p.save("bridge-grid")
+
+
+def bridge_power():
+    import sys
+    from fractions import Fraction as Q
+    sys.path.insert(0, str(OUT.parents[1]))
+    import audit
+    import pair_test
+    from witness import tail
+
+    p = Plot(1040, 455, "Modeled power for varying groups, 441 or more successes in 500 trials")
+    p.text(8, 28, "Power at 500 trials", 26, INK, "start", 700)
+    for x, hue, label in [(353, RUST, "Common basis"), (654, GREEN, "Independent bases")]:
+        p.line(x, 21, x+52, 21, hue, 5)
+        p.text(x+67, 29, label, 24, hue, "start", 700)
+
+    def xy(x, y):
+        return 89+x*0.129, 363-294*y
+
+    for t in (0, .25, .5, .75, 1):
+        p.line(*xy(0, t), *xy(7000, t), LIGHT, 1.9)
+        p.text(74, xy(0, t)[1]+7, f"{100*t:.0f}%", 21, GREY, "end")
+    for x in range(0, 7001, 1000):
+        v, y = xy(x, 0)
+        p.line(v, 69, v, y, LIGHT, 1.8)
+        p.text(v, y+30, f"{x/10000:.1f}%", 21, GREY)
+    p.line(*xy(0, .9), *xy(7000, .9), GREY, 2, "6 6")
+    p.text(1001, xy(0, .9)[1]+7, "90%", 20, GREY, "start")
+    p.line(*xy(3000, 0), *xy(3000, 1), GREY, 2, "5 5")
+    for method, hue in ((0, RUST), (1, GREEN)):
+        curve = []
+        for ppm in range(0, 7001, 50):
+            rates = (".0002", Q(ppm, 10**6), ".005")
+            prob = pair_test.predict(14, *rates) if method else audit.predict(14, *rates, private=True)["mean"]
+            power = tail(441, 500, Q(int(prob*10**6), 10**6))
+            curve.append(xy(ppm, float(power)))
+        p.poly(curve, hue, 4.6)
+        p.disk(*curve[60], 8, hue)
+    p.text(538, 440, "Two-qubit Pauli fault probability per gate", 24, INK)
+    p.save("bridge-power")
+
+
 if __name__ == "__main__":
+    bridge_power()
+    bridge_order()
+    bridge_placements()
     placement_power()
     ring_audit()
     eight_links()

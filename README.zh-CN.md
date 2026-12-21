@@ -4,7 +4,24 @@
 
 [研究价值和边界](paper/impact.zh-CN.md) · [逐项文献对照](paper/priority.md) · [实验操作说明](circuits/README.md)
 
-本仓库包含六篇由 AI 生成的研究稿，日期为 2026 年 12 月 21 日。尚未经过独立同行评审，未确认首创性。实验部分提供精确计算、理想模拟和基于历史校准数据的噪声预测，没有运行真实量子硬件。
+本仓库包含七篇由 AI 生成的研究稿，更新于 2026 年 12 月 22 日。尚未经过独立同行评审，未确认首创性。实验部分提供精确计算、理想模拟和基于历史校准数据的噪声预测，没有运行真实量子硬件。
+
+## 同时处理几份纠缠资源才够？
+
+[新稿《四方贝尔路由中五个源就够了》](paper/blocks.pdf)的正文为四页，后附证明和实验设计。这里每个源是一份独立的傅里叶簇态、贝尔对或共享 GHZ 态。分组大小统计联合处理时涉及的源数。即使每次只用两个比特的门，通过量子存储先后连接起来的多个源仍可能属于同一组。
+
+![两份簇态与三条既有链路供应五对贝尔对](paper/figures/bridge-order.svg)
+
+上图要求 AB 和 CD 各两对，AC 一对。[14 比特电路](circuits/bridge.qasm)在理想条件下可以确定性交付。若每组至多四个源，即使允许根据中间测量记录改分组，长期可靠吞吐量也恰好是十批九单。所有库存与订单中，每组五个源总能达到不限制分组的最优速率。只用簇态时，每组四个源的最坏吞吐量是不限分组时的 15/16。
+
+```sh
+python processing.py 2 0 0 --stock BD=1 AD=1 BC=1 --target AB=2 CD=2 AC=1 --limit 4
+python processing.py 2 0 0 --stock BD=1 AD=1 BC=1 --target AB=2 CD=2 AC=1 --limit 5
+python audit.py 14 --adaptive --private --model .0002 .003 .005 --margin .01
+python pair_test.py 14 --model .0002 .003 .005 --margin .01
+```
+
+前两条命令分别复算 9/10 与 1。[计算器](processing.py)对只有簇态与贝尔对的库存给出各组大小的精确速率，对尚未完全解决的相干 GHZ 情形会区分上下界。后两条比较统一测量基与各对独立测量基。按给出的逻辑误差参数，在有保密控制、允许改分组和预留一个百分点额外误差的条件下，达到 90% 预测检出率的首个固定轮数从 627 减到 350。详见[实验条件](circuits/README.md)与[历史布局数据](verification/bridge_layouts.json)。
 
 ## 能否把纠缠送到指定客户手里？
 
@@ -131,7 +148,9 @@ python verification/cluster.py
 
 四对贝尔对的概率性电路检查使用八次单位根的精确算术，检查 4,096 个基态坐标及 16 种测量记录。八个被接受的记录各有 1/32 的概率。安装 `qiskit[qasm3-import]==2.6.3` 后，可另行运行 `python verification/qiskit_check.py` 对比态矢量。另用 `python verification/qiskit_routing.py` 和 `python verification/qiskit_audit.py` 检查路由与实验电路。安装 SciPy 1.18.1 后，`python verification/scipy_routing.py` 可用 4,400 个线性规划交叉核验精确有理数计算。
 
-14 份 Lean 文件证明了[清单](formal/README.md)中的具体命题，包括有限多项式插值。它们只覆盖部分证明，量子操作的建模、部分矩阵估计、催化极限和实验假设仍需独立复核。
+[分组验证](verification/processing_check.py)检查了 323 种基本操作及有限反例清单。另有 [Normaliz 独立重建](verification/normaliz_check.py)、[单批估计检查](verification/adaptive_bridge.py)和[计分器验证](verification/pair_measurements.py)。两套最近邻网格可用 `python verification/qiskit_grid.py` 检查。
+
+19 份 Lean 文件证明了[清单](formal/README.md)中的具体命题，包括有限多项式插值。它们只覆盖部分证明，量子操作的建模、部分矩阵估计、催化极限和实验假设仍需独立复核。
 
 | 命令 | 用途 |
 | --- | --- |

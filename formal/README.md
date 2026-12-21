@@ -18,6 +18,11 @@ The files use Lean 4.28.0. They encode selected finite mathematical statements. 
 | [Spin](Spin.lean) | `groupedLaw`, `odd`, `overlap`, `auditBound`, `threeBits` | Determinant covariance, vanishing and overlap implications of the spin form, a scalar block bound and the seven parity equations. |
 | [Channel](Channel.lean) | `unflipped`, `phase`, `traceBound`, `eigenvalue`, `rigid` | Moment, row-sum, eigenvalue and equality steps of the channel cost bound. The decoder identities, the product form and the Choi–Gram relation remain written arguments or separate tests. |
 | [Optimized](Optimized.lean) | `alternatives`, `cover`, `compress`, `resolvent`, `optimum` | Arithmetic of the seven alternatives, the three-subspace bound, the weighted sum and the best source weight. |
+| [Blocks](Blocks.lean) | `controls`, `combine`, `split`, `sumRecords`, `extend`, `supportLines` | Charge an excess to a probability or fidelity loss and sum over varying partitions. The compactness and support dimension bounds are inputs. |
+| [Pencils](Pencils.lean) | `collide`, `few`, `regular`, `propagate`, `cover` | Incidence arguments in §S5 after reduction to sets of lines. The reduction from qubit matrices remains a written proof. |
+| [SourceLayer](SourceLayer.lean) | `plane`, `projector`, `trace`, `spectral`, `rankBound` | Plane intersection, parity, trace, spectral and rank implications of the channel theorem. The mean-zero and Choi identifications are external. |
+| [Adaptive](Adaptive.lean) | `pair`, `assignment`, `mixture`, `ordered`, `weights`, `record`, `aggregate`, `score` | Paired projections, weights and record sum in the single-batch test. The simultaneous matrix reductions, split classification and quantum interpretation are external. |
+| [PairTest](PairTest.lean) | `interval`, `productInterval`, `valid`, `unbias`, `accept`, `settings` | Probability range of the product rule and scalar consequences of the verification effect and correlation rank. The tensor product identity and rank estimates remain written proofs. |
 
 The interpretation of coefficient identities as protocols, asymptotic limits, classification of three-copy maps, matrix optimization, comparison of spectra and the general stabilizer theorem are mathematical arguments in the [papers](../paper/README.md). None of these files asserts that an entire manuscript has been formalized.
 
@@ -29,7 +34,7 @@ Run from the repository root. With [elan](https://github.com/leanprover/elan) on
 python formal/check.py --std
 ```
 
-Sweep, Allocation and Labels need only the standard library. For all fourteen, use [Mathlib v4.28.0](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365) with its dependencies and compiled modules. A full cache works. To fetch just the required modules in a fresh sibling directory, use the following commands in a POSIX shell.
+Sweep, Allocation, Labels and Pencils need only the standard library. For all nineteen, use [Mathlib v4.28.0](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365) with its dependencies and compiled modules. A full cache works. To fetch just the required modules in a fresh sibling directory, use the following commands in a POSIX shell.
 
 ```sh
 git clone --depth 1 --branch v4.28.0 https://github.com/leanprover-community/mathlib4.git ../mathlib4

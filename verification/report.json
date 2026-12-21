@@ -767,6 +767,11 @@
         918098375,
         850370675
       ],
+      "14": [
+        954433361,
+        907216089,
+        830975631
+      ],
       "20": [
         928959193,
         861270350,
@@ -903,6 +908,396 @@
       56
     ],
     "critical": 462
+  },
+  "bounded_groups": {
+    "recipe_sizes": [
+      56,
+      114,
+      120,
+      6,
+      27
+    ],
+    "columns_and_rays": {
+      "1": [
+        56,
+        56
+      ],
+      "2": [
+        170,
+        170
+      ],
+      "3": [
+        290,
+        272
+      ],
+      "4": [
+        296,
+        272
+      ],
+      "5": [
+        323,
+        299
+      ]
+    },
+    "obstruction_orbits": {
+      "2": {
+        "conditional rank": 1,
+        "one full site": 7,
+        "two full sites": 14,
+        "wire rank": 2
+      },
+      "3": {
+        "Fourier rank": 2,
+        "conditional rank": 19,
+        "one full site": 38,
+        "qubit pencils": 1,
+        "restricted Fourier matrix": 2,
+        "reverse cut": 1,
+        "two full sites": 111,
+        "wire rank": 2
+      },
+      "4": {
+        "Fourier rank": 20,
+        "charged to GHZ": 77,
+        "conditional rank": 208,
+        "one full site": 450,
+        "qubit pencils": 1,
+        "restricted Fourier matrix": 14,
+        "reverse cut": 1,
+        "two full sites": 879,
+        "wire rank": 10
+      }
+    },
+    "mixed_and_cluster_guarantees": [
+      [
+        "0",
+        "3/5"
+      ],
+      [
+        "0",
+        "3/4"
+      ],
+      [
+        "9/10",
+        "15/16"
+      ],
+      [
+        "9/10",
+        "15/16"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "fixed_group_bounds": {
+      "total": 19,
+      "ignore BD": 17,
+      "cut": 31,
+      "mixed": 2
+    },
+    "generator_schedules": 309,
+    "random_periods": 40
+  },
+  "source_protection": {
+    "bridge": {
+      "interleaved": [
+        954433361,
+        907216089,
+        830975631
+      ],
+      "trusted": [
+        944518687,
+        893855649,
+        811339177
+      ],
+      "private": [
+        943783918,
+        892474499,
+        808246277
+      ]
+    },
+    "private": {
+      "12": {
+        "supports": 192,
+        "keys": 1024,
+        "mean_scaled": [
+          951251463,
+          906687640,
+          832543230
+        ],
+        "power_ppm_with_margin": [
+          [
+            500,
+            363,
+            999999
+          ],
+          [
+            500,
+            363,
+            999999
+          ],
+          [
+            500,
+            363,
+            999999
+          ]
+        ]
+      },
+      "14": {
+        "supports": 256,
+        "keys": 4096,
+        "mean_scaled": [
+          943783918,
+          892474499,
+          808246277
+        ],
+        "power_ppm_with_margin": [
+          [
+            500,
+            428,
+            999999
+          ],
+          [
+            500,
+            428,
+            995366
+          ],
+          [
+            500,
+            428,
+            3106
+          ]
+        ]
+      },
+      "20": {
+        "supports": 12288,
+        "keys": 262144,
+        "mean_scaled": [
+          909528993,
+          835249126,
+          716956608
+        ],
+        "power_ppm_with_margin": [
+          [
+            500,
+            454,
+            586075
+          ],
+          [
+            500,
+            454,
+            1
+          ],
+          [
+            500,
+            454,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "bridge_layouts": {
+    "4x4": {
+      "cz_per_stage": [
+        15,
+        13
+      ],
+      "edges": 20,
+      "self_embeddings": 2,
+      "synthetic_ppb": [
+        735695929,
+        728990543,
+        789460970
+      ],
+      "homogeneous_ppb": 796929369
+    },
+    "5x3": {
+      "cz_per_stage": [
+        15,
+        13
+      ],
+      "edges": 20,
+      "self_embeddings": 1,
+      "synthetic_ppb": [
+        736128428,
+        726395210,
+        781058096
+      ],
+      "homogeneous_ppb": 794664974
+    }
+  },
+  "adaptive_bridge": {
+    "splits": {
+      "internal_labelled": 480,
+      "passed_cuts": 21,
+      "types": 6
+    },
+    "assignment_vertices": [
+      600,
+      36
+    ],
+    "filter_samples_per_case": 128,
+    "limiting_fidelities": [
+      "5/8",
+      "25/34",
+      "6145/8194",
+      "402653185/536870914"
+    ],
+    "critical": {
+      "private_500": 441,
+      "private_2000": 1725,
+      "trusted_500": 437,
+      "interleaved_500": 495
+    },
+    "private_500_power_ppm_floor": [
+      999999,
+      797956,
+      6
+    ]
+  },
+  "pair_measurements": {
+    "words": {
+      "equal": 94,
+      "strict": 930
+    },
+    "coin_wins": 39,
+    "power_design": {
+      "varying_common": {
+        "two_gate_ppm_max": 2551,
+        "first_trials": 627,
+        "required": 550
+      },
+      "varying_independent": {
+        "two_gate_ppm_max": 3900,
+        "first_trials": 350,
+        "required": 311
+      },
+      "fixed_common": {
+        "two_gate_ppm_max": 4390,
+        "first_trials": 276,
+        "required": 240
+      },
+      "fixed_independent": {
+        "two_gate_ppm_max": 6453,
+        "first_trials": 186,
+        "required": 164
+      }
+    },
+    "6": {
+      "private_ppb_floor": [
+        982180213,
+        963114673,
+        931085402
+      ],
+      "private_500": [
+        [
+          500,
+          363,
+          999999
+        ],
+        [
+          500,
+          363,
+          999999
+        ],
+        [
+          500,
+          363,
+          999999
+        ]
+      ]
+    },
+    "12": {
+      "private_ppb_floor": [
+        957025037,
+        915980768,
+        849770176
+      ],
+      "private_500": [
+        [
+          500,
+          363,
+          999999
+        ],
+        [
+          500,
+          363,
+          999999
+        ],
+        [
+          500,
+          363,
+          999999
+        ]
+      ]
+    },
+    "14": {
+      "private_ppb_floor": [
+        952493802,
+        907286575,
+        835151169
+      ],
+      "private_500": [
+        [
+          500,
+          441,
+          999999
+        ],
+        [
+          500,
+          441,
+          975557
+        ],
+        [
+          500,
+          441,
+          2073
+        ]
+      ],
+      "fixed_500": [
+        [
+          500,
+          428,
+          999999
+        ],
+        [
+          500,
+          428,
+          999919
+        ],
+        [
+          500,
+          428,
+          114554
+        ]
+      ]
+    },
+    "20": {
+      "private_ppb_floor": [
+        922342145,
+        856133330,
+        755805120
+      ],
+      "private_500": [
+        [
+          500,
+          454,
+          897752
+        ],
+        [
+          500,
+          454,
+          319
+        ],
+        [
+          500,
+          454,
+          0
+        ]
+      ]
+    }
   },
   "snapshot_formula": {
     "model_ppb_floor": [

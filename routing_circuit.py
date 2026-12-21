@@ -242,12 +242,12 @@ class _Block:
             self.cx(q[d], t[d])
             self.cx(w[d], t[d])
             self.h(w[b], w[d])
+            # Charge p*t and y*u on the old letters. After the additions
+            # these phases would each require two controlled signs.
+            self.cz(p[a], t[a])
+            self.cz(y[c], u[c])
             self.cx(x[a], t[a])
             self.cx(q[c], u[c])
-            self.cz(p[a], t[a])
-            self.cz(p[a], x[a])
-            self.cz(y[c], u[c])
-            self.cz(y[c], q[c])
             ka, kc, left, right = t[a], u[c], x[a], q[c]
             self.keep(x, y, p, q)
         else:
