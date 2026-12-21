@@ -47,7 +47,7 @@
 #block(width:100%, inset:(y:8pt), above: 10pt, below: 8pt,
   stroke:(top:.65pt+teal,bottom:.65pt+teal))[
   #set text(size:10.9pt)
-  How many independent sources must a quantum network process together to route entanglement at full rate? For four laboratories supplied with Fourier clusters, Bell pairs and shared GHZ states, five always suffice and four can cost exactly one order in ten. With clusters alone the sharp loss falls to one order in sixteen. We determine every rate at every group size for cluster and Bell inputs. The converse permits a different partition for each measurement record, and suppresses success times fidelity exponentially above capacity. A fourteen-qubit instance attains the largest loss. A private layer of single-qubit gates lets a verifier test even record-dependent grouping.
+  How many independent sources must a quantum network process together to route entanglement at full rate? For four laboratories supplied with Fourier clusters, Bell pairs and shared GHZ states, five always suffice and four can cost exactly one order in ten. With clusters alone the sharp loss falls to one order in sixteen. We determine the rate for every inventory and group size in every common dimension. Three sources always match four. The converse permits a different partition for each measurement record, and suppresses success times fidelity exponentially above capacity. A fourteen-qubit instance attains the largest loss. A private layer of single-qubit gates lets a verifier test even record-dependent grouping.
 ]
 #image("figures/bridge-order.svg", width:100%,alt:"Five sources on the left, two P clusters with a phase and three ordinary links BD AD BC. The five independent outputs are two AB, one AC and two CD pairs.")
 #cap[*Figure 1.* Each column is a source or a delivered pair. A dashed segment couples two repeated letters by a phase. The three green input links let the laboratories erase both phases and still keep an extra link. The order on the right requires joint processing of all five sources for full throughput.]
@@ -106,7 +106,7 @@ Here a group count is distinct from the number of qubits at one laboratory. In F
 == Computing the rate
 A price is a nonnegative cost per source and a value per requested link. Write $C$ and $W$ for the respective totals on one batch and one order. Take the smallest $C/W$ over the rows with $W>0$.
 
-#result[Theorem 2][For clusters and Bell stock this rule gives $R_k$ for every $k$. With coherent GHZ stock it is exact at $k=1,2$ and $k>=5$, and at $k=3$ for qubits or in the absence of four-reader GHZ factors. All these formulas have exponential strong converses. In the remaining cases the rule is achievable, with explicit upper bounds in Sec. S1.]
+#result[Theorem 2][For every inventory, order and group size, this minimum equals $R_k$. It is attained by deterministic LOCC with a finite period. A fixed rate excess makes $p F$ exponentially small. In particular $R_3=R_4$ even if shared GHZ labels can be used coherently.]
 
 For $k=1$ the tests reduce to matching each request to a compatible single source. Otherwise begin with the 96 unrestricted prices of the companion routing theorem \[4\]. Add 67 rows at $k=2$, or just 15 at $k=3,4$. The latter prices have a simple form. Charge each cluster three and each shared GHZ label two.
 
@@ -116,7 +116,7 @@ For $k=1$ the tests reduce to matching each request to a compatible single sourc
 These rules distinguish a bounded processor from a general one even when all cut capacities are known. With clusters alone, writing $Y$ for total order size, $m$ for total cluster supply and $E_i$ for the order on matching $i$, just three extra inequalities suffice at sizes three and four,
 $ 2Y-E_i <= 3m . $
 
-One consequence is a plateau. In this model a fourth input brings no asymptotic improvement anywhere on the cluster and Bell region. A fifth input can still change the answer.
+A second consequence concerns GHZ states. One may assign each to a single link before processing, or discard it, without losing throughput. Each still counts as one source.
 
 == An instance without stock
 Take two $P$, two $Q$ and one $R$. Order two pairs on each of $A B,C D,A C,B D$. With matching $R$ discounted the value is 16 and the cost is 15. Five inputs together achieve the whole order \[4\]. The general lower bound in Theorem 1 then pins down the rate for both smaller sizes to $15/16$. In particular relaxing a preassigned partition to a choice made on each record leaves this gap intact.
@@ -153,22 +153,22 @@ The outputs sum to 18 pairs on each of $A B,C D$ and nine on $A C$. The fifth so
 
 #colbreak()
 = From filters to a rate
-Why can a general quantum operation not do better? Consider one group and a price. First rule out a single exact, nonzero product-filter output worth more than its cost. Schmidt ranks alone leave cases undecided. When a laboratory needs all its local rank, its filter is invertible. Undo it. The Fourier phases then constrain how many independent letters can survive at another laboratory. Sections S3–S5 develop the rank tests, including a separate qubit argument for coherent GHZ inputs.
+A rare measurement outcome might deliver pairs worth more than the sources in its group. It suffices to charge that outcome to a single comparison state chosen *before* the partition is known. The comparison must work also on groups with no excess. This last condition is essential when different groups share one record.
 
-Approximation presents a different obstacle. A sequence of filters might approach perfect fidelity as its success probability tends to zero. We give the transfer argument because it applies to other finite source lists as well.
+Write $e$ for the excess in one group, $p$ for its record weight, $q$ for its squared target overlap including that weight, and $b$ for its record weight on the comparison state. We prove on every exact hit that
+$ d^e p <= b . $
+Sometimes $b=p$ suffices. The two extra price families at sizes three and four use different states, both products over elementary sources. One leaves two kinds of links intact while completely mixing the ends of a third. Sections S3–S5d establish the comparison by rank, Fourier and determinant arguments.
 
-Let $e$ be the excess value in a group, $p$ the weight of its record, $q$ the squared target overlap including that weight and $t=tr(K^dagger K)$ the squared Frobenius norm of the product map. For any $eta>0$ there is a finite $L$ such that
-$ e<=L log_d(p/q)+eta log_d(t/p). $
-For bounded outputs normalize $t=1$. Either $p$ is small enough for the last term to pay the excess, or compactness keeps the conditional fidelity away from one. For large orders a local rank bound suffices.
+== Very unlikely outcomes
+Put $t=tr(K^dagger K)$ for a group map. For any $eta>0$ there is a finite $L$ giving
+$ d^e q^L <= b p^(L-1-eta) t^eta . $
+For bounded outputs, normalize $t=1$. Either $p$ is small enough for the last factor relative to $p^eta$ to pay the excess, or compactness transfers the exact comparison to near hits. Large orders have a rank deficit.
 
-Combine these inequalities separately on each record. A pair with ends in different groups costs a factor $1/d$ in squared overlap. The Frobenius norms multiply for every partition. On $N$ batches of input dimension $D$ each, the global record weights satisfy
-$ sum_l p_l<=1, quad sum_l t_l<=D^N . $
-For a violation $epsilon N$ choose $2 eta (1+log_d D)=epsilon$. Either the loss in fidelity is exponential or the probability is at most $(d D)^(-N)t_l$. Consequently
-$ p F <= d^(-epsilon N/(2 L))+d^(-N) . $
-There is no prefactor counting partitions. The constant from compactness need not give a useful small-sample estimate. We next derive a separate finite test.
-
-== Why the probability term matters
-Near a filter of zero success probability the normalized output need not vary continuously. The second logarithm handles precisely these records. It uses a single comparison state, the maximally mixed input, independent of how the instrument divides up the sources.
+For every partition the $b$ weights multiply to the weight of that record on the *same* global input. Each pair between groups loses $1/d$ in squared overlap. With $L$ large enough this pays its price. On $N$ batches of dimension $D$ each,
+$ sum_l b_l<=1, quad sum_l p_l<=1, quad sum_l t_l<=D^N . $
+For total excess $epsilon N$, Hölder gives
+$ p F <= d^(-(epsilon-eta log_d D)N/L) . $
+Choose $eta$ small. No factor counts the partitions. The argument allows rare successes even when normalized outputs cease to be continuous at zero probability. For a useful small-sample test we next derive a separate bound.
 ]
 
 #pagebreak()
@@ -178,10 +178,11 @@ A five-source experiment can fit into fewer qubits than the cluster-only example
 
 On the zero record $z=x+t=v+s$ is now shared by $A,C$. The phase becomes $u t+y s$, removable at those sites. Other outcomes contribute known shifts and local phases (Sec. S7). Thus the five letters $x,u,y,v,z$ give exactly the target. The qubit circuit has nine two-qubit gates in preparation and ten in processing.
 
-#result[Theorem 3][For the full order in Fig. 1 with groups of at most four, fixed partitions give $p F<=d^(-N/2)$ on $N$ batches. On one qubit batch even record-dependent partitions give $p F<=p/2+1/4$.]
+#result[Theorem 3][For Fig. 1, groups of at most four and $M$ orders on $N$ batches, even record-dependent partitions satisfy
+$ p F<=d^(9N/2-5M) sqrt(p) . $
+For even $N$ the smaller of one and the prefactor is attained deterministically with groups of size two. The exponent is sharp for every rate.]
 
-After locking outputs and flags, choose a common basis $X,Y$ or $Z$ uniformly. Require all five corrected parities. Every wrong Bell word fails at least two settings. The pass ceilings for fixed and varying groups are
-$ (1+sqrt(2))/3, quad 5/6 . $
+After locking outputs and flags, choose a common basis $X,Y$ or $Z$ uniformly. Require all five corrected parities. Every wrong Bell word fails at least two settings. On one batch the pass ceiling is $(1+sqrt(2))/3$. On two batches tested together it is exactly $2/3$.
 
 == If the source is untrusted
 A trusted controller can first randomize the delivered state using twelve secret bits. Every possible input is then a mixture of states that could be prepared from the stated sources using separate operations on each source. The ideal input is unchanged. The processor has no correlated quantum side information.
@@ -192,11 +193,11 @@ The cost refers to simulating the sources for every downstream use. A test of ju
 
 #colbreak()
 = Feasibility and limits
-Predeclare 500 trials and add 0.01 to the null pass ceiling. At a one-sided level of 1%, fixed groups require 428 passes for rejection, varying groups 441. Losses count as failures.
+For one batch per trial, predeclare 500 trials and allow an extra 0.01 on the pass ceiling. At a one-sided level of 1%, 428 passes reject the null even for groups that vary by record. Losses count as failures.
 
-A stronger design draws an independent basis for each pair. Given $j$ wrong parities, pass with probability $(1+2(-1/2)^j)/3$. This equals one on the target and averages to $1/3$ on every orthogonal state. At the middle noise level in S9 this raises power against varying groups from 79.8% to 97.6%.
+A second design draws an independent basis for each pair. Given $j$ wrong parities, pass with probability $(1+2(-1/2)^j)/3$. This equals one on the target and averages to $1/3$ on every orthogonal state. At the middle noise level in S9 this cuts the first trial count reaching 90% predicted power from 276 to 186.
 
-Two routed circuits use 28 controlled-$Z$ gates each. Of 4,000 placements on eight archived graphs, 2,102 have usable parameters. The count reaching 90% predicted power against varying groups rises from zero to eight. These are independent-noise predictions. No hardware trials were run.
+Two routed circuits use 28 controlled-$Z$ gates each. Of 4,000 placements on eight archived graphs, 2,102 have usable parameters. The count reaching 90% predicted power at 500 trials rises from 15 to 61. These are independent-noise predictions. No hardware trials were run.
 
 #block(above:9pt, inset:(top:7pt),stroke:(top:.5pt+gray.lighten(50%)))[
 #set text(size:9.5pt)
@@ -256,7 +257,7 @@ Each cell $J$ contains at most $k$ independently supplied factors. It takes the 
 
 The grouping may depend on the entire record. A protocol that first measures each input locally, chooses groups from the results and then processes each group obeys this relaxation. Passing a quantum register into successively larger joint operations can violate it even when every gate has just two inputs.
 
-#sub[*Reading the results.* Section S2 constructs the achievable rates. Sections S3–S5 exclude exact violations on individual records of the new tests. Section S6 turns those exclusions into exponential bounds. Section S7 proves both finite bounds. Sections S8–S10 cover preparation, testing and implementation.]
+#sub[*Reading the results.* Section S2 constructs the achievable rates. Sections S3–S5d prove the single-group comparisons. Section S6 gives the exponential bound. Section S7 proves both finite bounds. Sections S8–S10 cover preparation, testing and implementation.]
 
 #pagebreak()
 == All row specifications
@@ -292,13 +293,16 @@ For the applicable size add only the corresponding column below. The stock weigh
  [333],[111222],[111222],[],[],[],[],
  [432],[221211],[221211],[],[],[],[])
 ]
-For $k=3$ with $d>2$ define an outer estimate by adding $g_(A B C D)/2$ to the cost of the 112222 family alone. For $k=4$ add $sum_T g_T$ to each of the 15 extra costs. Leave all other prices unchanged. Write $u_k$ for the resulting minimum, setting $u_k=r_k$ in all other cases. Then
-$ r_k<=R_k<=u_k<=R_infinity=r_5 . $
-The bounds can agree even on a stock for which we lack a general equality theorem. If GHZ factors are first assigned to individual links without any joint interaction, the lower formula is exact. Each assigned label still counts as one input.
+Write $r_k$ for the minimum. We prove $R_k=r_k$ throughout. Two examples where the new prices are active even with coherent GHZ inputs are
+$
+ 2P+B D+A D+B C+G_(A B C) &-> (3,2,1,0,0,0), \
+ 2P+2Q+R+G_(A B C D) &-> (3,2,2,2,0,0) .
+$
+Here an edge in the supply means one stock pair. At sizes three and four the respective rates are $11/12$ by the path price and $17/18$ by the matching price, with high links first. Both unrestricted rates are one. Section S2 gives constructions for arbitrary orders.
 
 #pagebreak()
 = S2. Constructions and the finite certificate
-For nonnegative rational data define the cone $cal(C)_k$ by $W<=C$ in the original list for $k$. It contains the schedules below. We prove equality by finite enumeration and then compare rates. We use two results of \[4\] as inputs. Its Theorem 1 gives the unrestricted outer region and exponential converse for the 96 rows. The protocols in its Sections 3–4 implement the following integer columns in every dimension, including composite $d$. The order of columns here makes every stock cost visible.
+For nonnegative rational data define the cone $cal(C)_k$ by $W<=C$ in the original list for $k$. It contains the schedules below. We prove equality by finite enumeration and then compare rates. We use two results of \[4\] as inputs. Its Theorem 1 gives the unrestricted outer region and exponential converse for the 96 rows. The protocols in its Sections 4–6 implement the following integer columns in every dimension, including composite $d$. The order of columns here makes every stock cost visible.
 
 #block[
 #set text(size:10.3pt)
@@ -366,7 +370,7 @@ $
 where $i$ is any perfect matching and $J$ is any subset of that matching. Add nonnegative cluster counts. In the nine-dimensional signed cone, Normaliz returns 156 primitive rays and a Hilbert basis of size 183. Add the 18 direct GHZ delivery rays with their five new supply coordinates. Dualization recovers 96 prices plus eight nonnegative supply conditions. Restoring separate nonnegative $y,b$ gives a Hilbert basis of size 326. Removing the three square atoms yields exactly our 323 columns. Dualizing the five truncated lists gives the facet counts on the preceding page. This independently checks the polyhedral calculations given the starting inequalities. Correct physical modeling remains a mathematical question.
 
 == Comparing the rates
-For each nonzero output column of $cal(C)_5$, compute its feasible fraction in $cal(C)_k$ using the rows in S1. The minimum over columns gives a universal guarantee by linearity. Restrict to zero $b,g$ for the cluster-only guarantee, since a nonnegative combination with zero stock uses only such columns. For general inputs when the outer and inner lists differ, this argument still gives the same guarantee via the inner region.
+For each nonzero output column of $cal(C)_5$, compute its feasible fraction in $cal(C)_k$ using the rows in S1. The minimum over columns gives a universal guarantee by linearity. Restrict to zero $b,g$ for the cluster-only guarantee, since a nonnegative combination with zero stock uses only such columns. The construction already suffices for the guarantee on arbitrary stock.
 
 #smalltab[
 #table(columns:(.7fr,1fr,1fr,1fr,1fr),align:center,
@@ -380,7 +384,7 @@ Use exactly the inventory and order of the named column. Its unrestricted rate i
 
 #pagebreak()
 = S3. The single-group problem
-To prove an additional row it suffices to forbid an *exact* internal delivery of greater value by a single nonzero product filter on any allowed group. Section S6 proves the passage to approximate instruments. The unrestricted rows use the global converse of \[4\] directly. They need not individually be obstructions to stochastic filters.
+One way to prove a new price is to forbid any *exact* internal delivery of greater value by a nonzero product filter. This suffices through size two. A more general argument puts a probability cost on exact hits and will handle all coherent GHZ inventories at sizes three and four. Section S6 proves the passage to approximate instruments. The unrestricted prices use the global converse of \[4\] directly.
 
 For one group let $Y=sum_e y_e$ count its internal pairs. The base-$d$ logarithm of the input Schmidt rank at a single site is the number of factors at that site. On a balanced cut $i$ it is $2m-n_i$ plus one per stock or GHZ factor intersecting both sides. Fourier orthogonality on a cluster's own matching and the distinct indices on either other cut give these ranks. Every target cut counts crossing pairs. None of the seven ranks can increase. In particular, for group size $k$, the sum over sites gives $2 Y<=4k$.
 
@@ -412,12 +416,12 @@ On the target side it is the product of a nonzero vector on $C_A,D_A$ depending 
 
 #pagebreak()
 == A finite list to check
-The calculation below fixes exactly which applications of the lemmas are required. It is useful to include the tests that fail to settle a case, since otherwise the extent of the GHZ limitation is easy to miss.
+We first check where rank arguments alone settle the question. A second enumeration in S5b keeps a comparison state fixed and also treats zero and negative excess.
 
 + For $k=2,3,4$, enumerate all multisets of one through $k$ factors on the fourteen input types. For each, enumerate all six-vectors of orders of total one through $2k$.
-+ Retain a case only if it satisfies all seven rank bounds and violates some *additional* row for that $k$ before any GHZ surcharge. Keep the lexicographically largest supply $(n,b,g)$ under site permutations, then the largest $y$ under the stabilizer of that supply.
++ Retain a case only if it satisfies all seven rank bounds and violates some *additional* row for that $k$. Keep the lexicographically largest supply $(n,b,g)$ under site permutations, then the largest $y$ under the stabilizer of that supply.
 + Try the two-full-site test and then the one-full-site test, stopping at the first obstruction. For a group with GHZ factors, next use the conditional equality test. For groups without GHZ factors use S4. Two special four-reader cases use S5.
-+ For each remaining case check every additional outer row in S1. This last step certifies upper bounds with the indicated surcharge. It makes no assertion about the feasibility of an individual surviving case.
++ Retain the rest for the comparison argument. The qubit-pencil entry also needs that argument for $d>2$.
 
 #smalltab[
 #table(columns:(2.25fr,1fr,1fr,1fr),align:(left,center,center,center),
@@ -430,10 +434,10 @@ The calculation below fixes exactly which applications of the lemmas are require
  [Restricted Fourier rank],[0],[2],[14],
  [Reverse cut],[0],[1],[1],
  [Qubit matrix pencils],[0],[1],[1],
- [Charged to GHZ stock],[0],[0],[77],
+ [Requiring comparison],[0],[0],[77],
  [*Total orbits*],[*24*],[*176*],[*1,660*])
 ]
-In the qubit-pencil row the obstruction itself applies only at $d=2$. At other dimensions the stated surcharge covers it. At $k=4$ all 77 residual orbits involve GHZ inputs. The enumeration is reproducible in the functions #text(font:"Libertinus Serif")[#emph[forbidden]] and #emph[obstruction] of #source("verification/processing_check.py")[the exact verifier]. Its role is to check the hypotheses of the analytic lemmas on finite integer data. It does not search over continuous filters.
+The qubit-pencil entry is a stronger obstruction specific to $d=2$. At $k=4$ all 77 entries in the next row involve GHZ inputs. The functions #emph[forbidden] and #emph[obstruction] in #source("verification/processing_check.py")[the exact verifier] check the hypotheses of the analytic lemmas on finite integer data. The proof does not discretize complex filters.
 
 #pagebreak()
 = S4. Phase constraints without GHZ stock
@@ -508,7 +512,7 @@ Take three $P$ factors and request two $A B$, two $C D$ and one $A C$. The four 
 Relabel the two full sites $A,C$ as the first two sites. The block parameters are now $p=0$, $h=1$ and $q=3$ up to interchange of the other two sites. The restricted Fourier argument rules out even one exact nonzero product branch. By itself this conclusion would not exclude high-fidelity approximations. That implication uses S6.
 
 #pagebreak()
-= S5. The two remaining triples
+= S5. Two triples and a stronger qubit result
 In both cases one $P$ and two four-reader GHZ factors are used. Combine the two GHZ indices into one label $t$ with $d^2$ values. The target is either two pairs each on $A B,C D$, or one each on $A B,C D,A C,B D$. Both targets are products of links across $A D|B C$.
 
 == Reversing a saturated cut
@@ -555,51 +559,340 @@ When either of two different indices is of the first kind, its corresponding cro
 
 If distinct $i,j$ are both of the first kind, the $C_i$ and $A_j$ singleton sets coincide. At any third index $k$ the $A_k$ set meets $C_i$ and the $C_k$ set meets $A_j$. Thus $A_k$ and $C_k$ have a common point. This is impossible. The same reasoning applies to the second kind. At most two indices exist, contradicting $d^2=4$.
 
-#sub[The combinatorial implications are checked in #source("formal/Pencils.lean")[Pencils.lean]. The reduction to incidence conditions uses two-by-two matrices. For higher dimensions this proof leaves the square unresolved. Its only excess on the size-three rows is one on the matching-discount price 222211, covered by the two half charges in S1.]
+#sub[The combinatorial implications are checked in #source("formal/Pencils.lean")[Pencils.lean]. The reduction to incidence conditions uses two-by-two matrices. For higher dimensions we will bound the square’s weight instead. The matching comparison already pays its excess of one. The capacity theorem is independent of the pencil argument.]
+
+#pagebreak()
+= S5a. Two input states for the fifteen prices
+We now prove the comparison used in the letter. Fix one of the two rows
+$
+ (w,s)=(222211,222222) quad "or" quad (222111,222111).
+$
+These represent the matching and path families up to relabeling. Both charge three per cluster and two per GHZ factor. Let $p,q,r$ count the clusters $P,Q,R$, $m=p+q+r$, $B_0$ count stocked pairs and $G$ count GHZ factors. Write $a=b_(A D)$, $c=b_(B C)$ and $f=q+b_(B D)$. The excess is $e=w dot y-3m-s dot b-2G$.
+
+Let $p_*$ be the weight of a product filter $K$ on the pure group input, $q_*$ its unnormalized squared overlap with the target, and $b_*=tr(K tau K^dagger)$ its weight on a comparison state $tau$. Choose the state as a product over elementary factors, before knowing the orders or groups.
+
+#result[Comparison lemma][For every group of at most four sources and every order, $q_*=p_*$ implies $d^e p_*<=b_*$. In both families $b_*>=d^(-12)p_*$ holds even without exactness.]
+
+For the matching family replace every shared computational letter by a uniform classical word, repeated identically at its readers. In particular both cluster letters are dephased. For the path family make only the following changes to this prescription.
+
++ Leave the $A D$ and $B C$ stock pairs in their original pure states.
++ For each $B D$ stock use two *independent* maximally mixed ends.
++ On each $Q$ cluster keep the common classical $A C$ word, but give $B,D$ independent maximally mixed ends, independent also of the $A C$ word.
+
+Every pure source lies in the support of its replacement, whose nonzero eigenvalues are all equal and at least $d^(-3)$. This proves the unconditional part of the lemma. In S5a–d a word is a full tuple of the indicated letters.
+
+#pagebreak()
+== The estimates before imposing exactness
+We will use the bounds $d^D q_*<=b_*$ with the following exponents. Put $D_0=Y-2m-B_0-G$ and $x_+=max(x,0)$. Then
+$
+ D_"matching" &= D_0+max(p,q,r), \
+ D_"path" &= D_0+r+(a-y_(A D))_+ +(c-y_(B C))_+ .
+$
+For the path, when $min(a,c)=0$, also use $D_0+p$, taking the larger bound. The exponent can have either sign.
+
+The matching estimate is the word argument of \[4, Sec. 7\]. Choose the split with largest count $h$ among $p,q,r$. Expand all other letters into $T=d^(2(m-h)+B_0+G)$ equally weighted words. For each fixed word the remaining coefficient matrix on the two sides is $F/N$, where $N=d^h$ and $F^dagger F=N I$. An internal target index is summed bilinearly at its two readers. By Cauchy–Schwarz the squared norm of the resulting array on crossing indices is at most the product of the two squared column norms. For each crossing word apply the operator bound for $F$, then Cauchy–Schwarz on the crossing words. With $A_u,B_v$ the products of column norms on the two sides, the squared overlap times $d^Y$ is at most
+$
+ N^(-1) sum_(u,v) A_u^2 B_v^2 .
+$
+This is $N$ times the corresponding test weight. Summing the original normalized superposition by Cauchy–Schwarz costs $T$ relative to the uniform test, which proves the estimate. Crucially, all three choices of split use the very same test.
+
+== Path expansion
+Expand the classical words except those of the cluster type on the split in use. The actual input at fixed $A C$ word $k$ from $Q$ contains normalized $B D$ pairs twisted by $chi(k dot ell_0)$, where $ell_0$ is the part of the $B D$ word $ell$ coming from $Q$. Absorb the twist at $B$. The independent mixed ends are invariant. Set $H=d^f$.
+
+#pagebreak()
+== Path estimate on the $R$ split
+Here $N=d^r$. The number of expanded words is
+$ T=d^(2p+q+B_0-a-c-b_(B D)+G) . $
+At each fixed word, write $U_(z ell)$ for the joint $A,D$ column after application of the filters to their normalized retained $A D$ pairs. Likewise $V_(w ell)$ is the $B,C$ column using the $B C$ pairs. The $R$ letters $z,w$ index a Fourier matrix of order $N$. The remaining normalized coefficient is $chi(z dot w)/(N sqrt(H))$.
+
+Contract the internal target pairs without their normalizations. At $A,D$ the squared norm can increase by at most $d^min(a,y_(A D))$. Indeed the contraction sums diagonal entries of the coefficient matrix on the internal registers, separately on each slice of the crossing outputs. Each matrix has rank at most $d^a$ from the retained stock and size $d^(y_(A D))$. Bound its trace by its nuclear norm and then by the Frobenius norm times the square root of the smaller rank bound. The same proof works at $B,C$.
+
+Use the Fourier operator bound and Cauchy–Schwarz over both the crossing outputs and $ell$. With $u=min(a,y_(A D))+min(c,y_(B C))$ we obtain, at this fixed word,
+$
+ d^Y q_* &<= d^u/(N H)
+    sum_(z,ell) norm(U_(z ell))^2 sum_(w,h) norm(V_(w h))^2 \
+ &= d^u N H b_* .
+$
+In the last equality the two ends have independent indices $ell,h$, as required by the test. Summing the expanded words costs the factor $T$. The total multiplier is $d^u N H T$, giving precisely $D_"path"$.
+
+#sub[The distinction between a duplicated classical word and independent maximally mixed ends is needed twice. It makes the two sums above a product, and it gives the Gram matrices in S5d.]
+
+#pagebreak()
+== Path estimate on the $P$ split
+Suppose $c=0$. The reflection exchanging $A,C$ and $B,D$ gives the case $a=0$. Now $N=d^p$, $L=d^a$ and $T=d^(2r+q+B_0-a-b_(B D)+G)$. At a fixed expanded word the amplitude, apart from Bell target normalizations, is
+$
+ 1/(N sqrt(L H)) sum_(u,v,h,ell) chi(u dot v)
+   "contract"(A_(u h),B_(u ell),C_v,D_(v h ell)) .
+$
+Here $h$ runs over the retained $A D$ word. The contraction identifies every target letter at its two ends. The test weight at this word is
+$
+ b_* = 1/(N^2 L H^2) sum_(u,v,ell,s)
+ norm(sum_h A_(u h) tensor B_(u ell) tensor C_v tensor D_(v h s))^2 .
+$
+
+Let $A_u$ be the matrix with columns $A_(u h)$. By an invertible change on $h$ with the inverse transpose at $D$ we can arrange
+$
+ sum_(u,ell) norm(B_(u ell))^2 A_u^dagger A_u = I_L .
+$
+The two displayed contractions are unchanged. For singular Gram matrices one may append zero output coordinates at $A$, perturb the columns to full rank there and then pass to the limit. Use a zero extension of the target on any extra coordinates. If all $B$ columns vanish the assertion is immediate.
+
+Contract the pairs internal to each side separately at fixed $h,ell$. Use the Fourier bound in $u,v$ and Cauchy–Schwarz over $h,ell$ and the crossing outputs. The two squared norm sums are bounded by $L$ and $Z=sum_(v,h,ell) norm(C_v)^2 norm(D_(v h ell))^2$. The latter is exactly the numerator of the test after the change of basis. Therefore
+$
+ d^Y q_* <= (N L Z)/(N^2 L H) = N L H b_* .
+$
+Restoring $T$ gives $D_0+p$. All the estimates in S5a hold for arbitrary complex product filters.
+
+#pagebreak()
+= S5b. Checking the exceptional orders
+When $e<=D$ the comparison follows immediately. For the other cases we need two consequences of saturating a balanced cut. Suppose that the input and output Schmidt ranks coincide there. Write the input coefficient matrix on its two local word bases as a nonsingular square matrix $H$. These bases exist in a simple form.
+
++ Crossing shared labels and letters of clusters of the other two matchings occur on both sides. They give a diagonal matrix of nonzero phases.
++ Each cluster of this matching has one repeated letter on each side. Its matrix is Fourier. Internal stocked pairs are fixed vectors inside the basis columns.
+
+Each output support is spanned by the images of the corresponding input columns. This follows by equality of ranks. Every such image is nonzero, and its rank across the two sites on that side is bounded by the size of their internal stock. Yet every nonzero vector in the target support contains all internal target pairs. Thus on *each* side the internal demand cannot exceed the internal stock. Call this the column test.
+
+== Reversing the cut
+When there are no internal target pairs, write $T=U H V^top$ as in S5. Both $U,V$ are square and invertible. The identity $V^top T^(-1) U=H^(-1)$ now has an operational reading. Start with the target pairs and append the internal stocked pairs. Use the transposed local filters, contracting the internal stock inputs just as in the forward columns. Pin the GHZ letters consistently on the two sides and fix both letters of every cluster of this matching. Its inverse Fourier entry is nonzero. What remains, up to scalar, is exactly
+
++ the conjugate clusters on the other two matchings,
++ all the original crossing stock pairs.
+
+Indeed $T$ is a permutation up to scale and the two-site columns only contain the internal entanglement just appended. No entangled projection across laboratories has been introduced. None of the seven ranks of this recovered tensor may exceed the starting ranks. This is the reverse rank test.
+
+#pagebreak()
+== Enumeration with a fixed price
+The #source("verification/price_tests.py")[second verifier] uses the stabilizer of the price, of order eight or two, instead of all site permutations. Enumerate all 14-coordinate supplies of sizes one through four and all six-coordinate orders of total *zero* through twice that size. Retain those meeting all seven rank constraints. Within each orbit retain the lexicographically greatest supply, then greatest order. For each price the table counts orbits by sign of $e$.
+
+#smalltab[
+#table(columns:(1.52fr,1fr,.72fr,.72fr,1.1fr,.81fr,.75fr),align:(left,center,center,center,center,center,center),
+ table.cell(fill:soft)[],table.cell(colspan:3,align:center,fill:soft)[*Matching*],table.cell(colspan:3,align:center,fill:soft)[*Path*],
+ top([First test],[$-$],[$0$],[$+$],[$-$],[$0$],[$+$]),
+ [Word estimate],[43,132],[3,097],[1,579],[163,147],[9,375],[2,134],
+ [No GHZ, S3–4],[0],[0],[37],[0],[0],[120],
+ [One full site],[0],[0],[26],[45],[140],[283],
+ [Two full sites],[0],[0],[26],[1],[19],[92],
+ [Conditional],[0],[0],[21],[0],[0],[17],
+ [Column rank],[0],[0],[0],[4],[5],[4],
+ [Reverse rank],[0],[0],[10],[0],[6],[27],
+ [*S5c–d*],[*0*],[*0*],[*2*],[*0*],[*10*],[*4*])
+]
+The totals are 47,930 and 175,433. After testing $e<=D$ first, use S3–4 for positive excess without GHZ inputs. Otherwise at each ordered pair of sites in lexicographic order try single, double and conditional saturation in turn, then on each balanced cut in order try the column and reverse tests. The resulting sixteen cases all have $e-D=1$.
+
+#result[Why test the cases of zero excess?][A weighted comparison can charge one cell's positive excess to a probability ratio. A second cell can contribute to that same ratio with the opposite sign. Declaring all zero-excess cells harmless without checking their weights would miss precisely this possibility. The enumeration also checks negative excess because the test need not dominate the original input with constant one.]
+
+#pagebreak()
+= S5c. The six positive cases and four zero cases
+In this section omit nonzero overall scalars. Use the letters $i,j$ for $P$, $k,ell_0$ for $Q$, and $z,w$ for $R$, in the matching order of S1. Write $G$ for one factor on $A B C$ or $A B C D$. A six-digit string gives the internal demand.
+
+== The two matching cases
+Both have $P+Q+R+G$ and order 212100. The $A D|B C$ cut is saturated. Let $t$ be the GHZ letter. Use the inverse identity in S5b but keep the $R$ letters free. The $A$ filter is invertible. At fixed $t,z$, the $D$ columns indexed by $(j,ell_0)$ also form a basis since otherwise $U$ would have a kernel. Write $alpha_(t z)(i,k)$ for the corresponding members of the full dual basis at $A$ and $delta_(t z)(j,ell_0)$ for the dual basis at $D$ for this $t,z$. Duality here is bilinear.
+
+For brevity write $ell=ell_0$. From $V^top=H^(-1) U^(-1) T$, after identification along the four target edge types,
+$
+ B_(t w)(i,ell) tensor C_(t w)(j,k)
+  = chi(-i j-k ell) sum_z chi(-z w)
+    alpha_(t z)(i,k) tensor delta_(t z)(j,ell).
+$
+A subscript at an absent GHZ reader is simply ignored. To see the duals explicitly, the $A D$ columns at fixed $t,z$ are all products of the indicated $A$ and $D$ basis members. The $A$ dual kills every other block. The $D$ dual then extracts $j,ell$.
+
+Fix $t,w,i,k$ and treat $ell,j$ as two inputs. Slice the two $A$ output registers, the $A B$ and $A C$ bundles of dimension $d^2$ each, by all coordinate functionals. On the left the slice span is $X_i tensor Y_k$. Here $X_i$ consists of maps from $ell$ to the $B D$ register, obtained by spanning the slices of $B$, and $Y_k$ similarly maps $j$ to the $C D$ register.
+
+#pagebreak()
+== Invariance of the slice spaces
+On the right the $alpha$ vectors indexed by $z$ are independent. Thus, with $Z_s$ the diagonal matrix of entries $chi(-s u)$ on letter $u$, the span identity is
+$
+ X_i tensor Y_k = cal(H) (Z_k tensor Z_i), quad
+ cal(H)=Span_z {delta_(t z)} .
+$
+Each $delta_(t z)$ here is the invertible matrix from $(ell,j)$ to the two $D$ registers. In particular $cal(H)$ has dimension at most $d$ and contains an invertible matrix.
+
+Set $i=k=0$, then vary $i$ with $k=0$. Taking all linear slices on the first factor proves $Y_0=Y_0 Z_i$ for every $i$. Likewise $X_0=X_0 Z_k$. The diagonal Fourier matrices span all coordinate projections. Neither space has a common kernel since $X_0 tensor Y_0$ contains an invertible operator. Hence each space has a nonzero element supported on each individual column, giving dimension at least $d$. Their product has dimension at least $d^2>d$, a contradiction.
+
+== Four path cases of positive excess
+The two choices of $G$ give four cases in
+$
+ P+Q+A D+G &-> 212000 , \
+ P+B D+A D+G &-> 211000 .
+$
+Both $A,C$ are full, sharing $t$ and the optional $k$. The number of shared letters equals the $A C$ demand. By the direct-sum argument of S4 each block therefore has virtual dimension one. Fix the block and write $x$ for the $A D$ stock. The $B D$ letter $ell$ comes from $Q$ or stock, using $k=0$ in the stock case. We obtain
+$
+ chi(i j) sum_ell chi(k ell) B_(i ell) tensor D_(j x ell)
+   = L_(i x) tensor R_j .
+$
+Here $L$ and $R$ are bases of the $A B$ and $C D$ outputs. For fixed $i$, the $d$ vectors $B_(i ell)$ span the $d$ independent $L_(i x)$. Write the latter in that basis with coefficients $X_(i x ell)$. Then $chi(k ell) D_(j x ell)=chi(-i j)X_(i x ell)R_j$. Taking $j=0$ makes $X$ independent of $i$, impossible at $j=1$.
+
+#pagebreak()
+== The ten path cases with zero excess
+The remaining orders have no GHZ factors. They are listed here in full. In the table $n$ counts $P,Q,R$ and $b$ counts the stock links in S1 order.
+
+#smalltab[
+#table(columns:(.6fr,1fr,1fr,1fr,1.8fr),align:(center,center,center,center,left),
+ top([$n$],[$b$],[$y$],[Full sites],[Argument]),
+ [121],[000000],[321000],[$A$],[Fourier blocks],
+ [121],[000000],[222000],[$A,C$],[Fourier blocks],
+ [111],[000100],[221000],[$A,C$],[Fourier blocks],
+ [120],[000010],[221000],[$C$],[Short span],
+ [120],[000010],[212000],[$A,C$],[Dual Gram],
+ [110],[000110],[211000],[$A,C$],[Dual Gram],
+ [100],[000210],[210000],[$A,C$],[Dual Gram],
+ [110],[000011],[111011],[$A,C$],[Block determinant],
+ [100],[000111],[110011],[$A,C$],[Block determinant],
+ [200],[000011],[111011],[$A,C$],[Phase masks])
+]
+
+For rows 2, 3 and 5–9 undo $A,C$. As before, each common $k$ has a one-dimensional virtual space because $y_(A C)=q$. In rows 1 and 4 undo only the indicated full site. At fixed $k$ the other site has conditional equality as in S3. In row 1, $C$ has two remaining letters and two $C D$ pairs. In row 4, $A$ has two remaining letters and two $A B$ pairs. Thus that site's image at fixed $k$ fills its two-pair space times a fixed line on its $A C$ register.
+
+Consequently in each of these nine rows we can use independent lists $L^k,R^k$ of slices onto the remaining outputs from $A,C$ respectively. At a site full before conditioning this follows by independence of its undone rows, whose shared virtual coordinate is a fixed line at $k$. At a conditionally full site use the dual of the just-described basis. We suppress $k$ when it is fixed.
+
+#pagebreak()
+== Fourier blocks
+For the first three rows, combine all $B D$ letters into $ell$ of length $f=2$, keeping its $Q$ part $ell_0$. The slice equation is
+$
+ sum_ell chi(k dot ell_0) B_(i w ell) tensor D_(j z ell)
+  = chi(-i j-z w) L_(i z) tensor R_(j w).
+$
+Flatten with rows $(i,w,B)$ and columns $(j,z,D)$. The left side has rank at most $d^2$. On each row group at fixed $i,w$ take the coordinates on $B$ dual to the independent $L_(i z)$ as $z$ varies. On the columns at fixed $j,z$ use the analogous dual to $R_(j w)$. The resulting matrix has $d^2$ separate diagonal blocks indexed by $(w,z)$, each a Fourier matrix in $(i,j)$ up to a nonzero scalar. This demands rank $d^3$.
+
+== A minimal factorization and the short span
+In rows 4–7 write $x$ for the retained $A D$ letter. Now
+$
+ sum_ell chi(k dot ell_0) B_(i ell) tensor D_(j x ell)
+  = chi(-i j) L^k_(i x) tensor R^k_j . $ <two-letters>
+Flatten on $(i,B)$ against $(j,x,D)$. Taking dual coordinates on $B$ at each $i$ and on $D$ at each $j$ gives the Fourier matrix tensored with the identity on $x$. Thus the factorization through $d^2$ values of $ell$ has minimal size. Its two families span exactly the column and row spaces of the displayed matrix. In particular each $D_(j x ell)$ lies on the line of $R^k_j$, and for each $j$ those vectors together span that line. They are independent of $k$, so the line is also independent of $k$.
+
+In row 4 this is impossible. All $d^3$ undone $C$ rows would lie in the $A C$ register of dimension $d$ times the span of just $d$ vectors $R_j$ on the $C D$ register. This gives at most $d^2$ dimensions. For rows 5–7 we instead use the factorization to bound the weight.
+
+#pagebreak()
+= S5d. Comparing weights at equality
+We must prove $b_*>=p_*$ in rows 5–10 of the path table. Row 10 has a short argument. Dephasing the two $P$ factors averages independent phase masks applied entirely on the two full sites $A,C$. On the filtered output these become local matrices similar to unitaries, each with determinant of modulus one. They cannot reduce the norm of a Bell target. Indeed for the product of their positive squared magnitudes, the logarithm of its expectation is at least the expectation of its logarithm, by scalar Jensen in an eigenbasis. The latter is zero by the maximally mixed site marginals and the determinants. Average over the masks.
+
+== Coordinates for rows 5–9
+For these five rows put $J=d^q$. Use raw sums over input words with unit-modulus phases. Absorb a scalar into the filters so the exact output on that sum is the raw Bell target. Multiply *both* actual and comparison weights by the number of input words, the squared norm of the input sum. Denote the new weights by $P_0,B_0'$. The comparison weight is a sum over the $J$ shared $k$ values. In each summand replace the coherent $ell$ in the original amplitude by *independent* indices at $B,D$ and divide the resulting sum of squares by $d^f$. This factor is the ratio of the original $d^f$ possibilities to the new $d^(2f)$. Keep the other low-price stock pairs coherent.
+
+Use hats for bilinear dual bases, so the dual matrix of $M$ is $M^(-top)$. Suppress $k$ within a summand. In the original, non-undone $A,C$ columns the virtual factors are $u_k,v_k$, dual bases on $A C$, and their remaining factors are the duals of $L^k,R^k$. This follows by inverting the direct-sum bases in S4, with one virtual coordinate per block. In particular $norm(u_k) norm(v_k)>=1$.
+
+For any sublist $M$ of basis columns and the corresponding dual sublist $hat(M)$, the Gram matrix of $hat(M)$ dominates $(M^dagger M)^(-top)$. Project the conjugates of the dual columns orthogonally onto the span of $M$. The projected columns are $M(M^dagger M)^(-1)$. Removing the projection can only increase the Gram matrix.
+
+#pagebreak()
+== Rows 5–7. Dual Gram matrices
+Here the target is a product of $q$ pairs on $A C$, two on $A B$ and one on $C D$. Thus $P_0=J d^3$. Write $A_(i x)=u_k tensor hat(L)_(i x)$ and $C_j=v_k tensor hat(R)_j$ at the fixed $k$. Put $L_i$ for the $d$ columns indexed by $x$ and $Y_i=L_i^dagger L_i$.
+
+The minimal factorization on the preceding pages gives a nonsingular matrix $U$ with rows $(i,x)$, columns $ell$, and $W=U^(-top)$ such that
+$
+ B_(i ell) &= sum_x L_(i x) U_((i,x),ell), \
+ chi(k dot ell_0) D_(j x ell) &= R_j sum_h chi(-h j) W_((h,x),ell).
+$
+Indeed these formulas use one change of basis on the middle dimension of a full-rank factorization and its inverse. Let $U_i,W_i$ be block rows and $X_i=U_i U_i^dagger$. The comparison summand is
+$
+ B_k = d^(-2) sum_(i,j,ell,s) norm(C_j)^2 norm(B_(i ell))^2
+             norm(sum_x A_(i x) tensor D_(j x s))^2 .
+$
+Drop the factors $norm(u_k)^2 norm(v_k)^2$ and $norm(R_j)^2 norm(hat(R)_j)^2$, each at least one. The sum over $ell$ gives $tr(Y_i X_i)$. In the remaining squared norm the twist is scalar. Fourier orthogonality in $j$ gives $d$ times the sum of squares over $h$. Hence
+$
+ B_k &>= 1/d sum_(i,h) tr(Y_i X_i) tr(hat(L)_i^dagger hat(L)_i W_h W_h^dagger) \
+ &>= 1/d sum_(i,h) tr(Y_i X_i) tr(Y_i^(-1) X_h^(-1)) >= d^3 .
+$
+The second line uses the dual Gram bound on $L$ and on the transposed rows of $U$, then transposes both matrices inside the trace. Each product of traces is at least $d^2 (det X_i slash det X_h)^(1/d)$ by arithmetic–geometric mean on the positive eigenvalues. The ratios have geometric mean one over $i,h$. Summing over $k$ proves the comparison.
+
+#pagebreak()
+== Rows 8–9. One retained link on each side
+Now $f=1$, $P_0=J d^4$. Denote the $A D,B C$ stock letters by $x,y$ respectively. On the output use registers $U,V,X,Y$ for $A B,C D,A D,B C$. Absorb $chi(k dot ell_0)$ into $D$ at this fixed $k$. After undoing $A,C$,
+$
+ sum_ell B_(i y ell) tensor D_(j x ell)
+    = chi(-i j) L_(i x) tensor R_(j y) .
+$
+Here $L$ is a basis on $U tensor X$ and $R$ on $V tensor Y$. Grouping the output as $B=(U,Y)$ and $D=(V,X)$ is understood. The flattening on $(i,y,U,Y)$ against $(j,x,V,X)$ has rank at most $d$.
+
+For each $i$ regard all $L_(i x)$ as a matrix with rows $U$ and columns $(x,X)$. Contract $V$ and $(y,Y)$ with fixed generic functionals, preserving a nonzero scalar for each $R_j$. This is a row and a column operation on the indicated flattening. The rows at each $i$ are now the rows of that matrix tensored with the Fourier row $i$ times a common nonsingular diagonal. The spans for different $i$ are independent. Hence the sum of the $d$ nonzero ranks is at most $d$. Each is one, and the analogous conclusion holds for $R$. Write
+$
+ L_(i x)=rho_i tensor alpha_i[dot,x], quad
+ R_(j y)=sigma_j tensor gamma_j[dot,y].
+$
+The bracket denotes a column. By the basis property $rho,sigma$ are bases and all $alpha_i,gamma_j$ are invertible $d$-square matrices. Since the flattening reaches rank $d$, its factorization is minimal. As in the previous case,
+$
+ B_(i y ell)=rho_i tensor b_(i ell)[dot,y], quad
+ D_(j x ell)=sigma_j tensor h_(j ell)[dot,x].
+$
+Cancellation leaves a matrix identity
+$
+ sum_ell b_(i ell) tensor h_(j ell) = F_(i j) gamma_j tensor alpha_i ,
+ quad F_(i j)=chi(-i j) .
+$
+
+#pagebreak()
+== Determinants in two orders
+Let $cal(B)$ have $(i,ell)$ block $b_(i ell)^top$, and $cal(E)$ have $(ell,j)$ block $h_(j ell)$. Define
+$
+ X_i=sum_ell b_(i ell)^dagger b_(i ell), quad
+ Y_j=sum_ell h_(j ell)^dagger h_(j ell).
+$
+Consider the $d^3$-square matrix with entries
+$
+ M_((i,s,y),(j,x,t))=F_(i j) alpha_i[s,x] gamma_j^top[y,t].
+$
+It acts first by $gamma_j^top$ on $t$, then by $F$ on $j$, then by $alpha_i$ on $x$. By the matrix identity it also acts by $cal(E)$ on $(j,x)$ followed by $cal(B)$ on $(ell,t)$, leaving the other coordinate unchanged at each step. Taking absolute determinants and then the $d$th root gives
+$
+ abs(det cal(B) det cal(E))^2 =
+ d^(d^2) product_i abs(det alpha_i)^2 product_j abs(det gamma_j)^2 .
+$
+The #source("formal/BlockDet.lean")[Lean proof] checks both factorizations and the determinant identity before absolute values. Apply the block Hadamard inequality to the row Gram matrix of $cal(B)$, whose diagonal blocks are $X_i^top$, and the column Gram matrix of $cal(E)$, whose diagonal blocks are $Y_j$. Thus $product_i det X_i product_j det Y_j$ is at least the right side. Equivalently, orthogonally removing earlier blocks cannot increase a block's Gram determinant.
+
+For the mixed ends sum independently over $ell,s$. Contracting the coherent $A D,B C$ letters with the dual columns introduces the inverses of $alpha_i,gamma_j$. Dropping the virtual and $rho,sigma$ norm products as before gives, with Frobenius norms,
+$
+ B_k >= 1/d sum_(i,j)
+   (sum_ell norm(b_(i ell) gamma_j^(-1))^2)
+   (sum_s norm(h_(j s) alpha_i^(-1))^2) .
+$
+These two traces have product at least
+$ d^2 ((det X_i det Y_j)/(abs(det gamma_j)^2 abs(det alpha_i)^2))^(1/d) . $
+By the determinant bound the geometric mean of the powered ratios over $i,j$ is at least $d$. Hence $B_k>=d^4$. This proves $B_0'>=P_0$ and completes the comparison lemma.
 
 #pagebreak()
 = S6. An exponential converse with varying groups
-We give the transfer lemma in a form independent of the preceding enumeration. Fix the alphabet dimension $d$, a finite input list of bounded local ranks, a maximum group size and one price with nonnegative values. Suppose no nonzero product filter on any permitted group produces an exact internal target of positive excess $e=W-C$. We use the four-site single-rank bound below. More generally any uniform linear rank deficit for sufficiently large orders suffices.
+Fix $d$, the size limit and a price with largest link value $w_*$. Let $psi$ be the normalized pure input of a group. For a product filter $K$ set
+$
+ p=norm(K psi)^2, quad q=abs(⟨Phi_y|K|psi⟩)^2, quad
+ b=tr(K tau K^dagger), quad t=tr(K^dagger K).
+$
+Take the fixed sourcewise product state $tau$ of S5a at sizes three and four. At sizes one and two take the original state, so $b=p$. For the additional rows we have proved
+$
+ b>=d^(-12)p, quad q=p ==> d^e p<=b, quad e=W-C.
+$
+For a nonempty group $t>=d p$. In fact some site has largest squared Schmidt coefficient at most $1/d$. The positive product operator $K^dagger K/t$ is a mixture of product projectors when $t>0$, so its expectation is at most $1/d$.
 
-For the input $psi$ of a single group and its local product map $K$ let
-$
-  p=norm(K psi)^2, quad q=abs(⟨Phi_y| K |psi⟩)^2,
-  quad t=tr(K^dagger K).
-$
-Then $0<=q<=p<=t$. For each $eta>0$ there is one finite $L>eta$, at least the largest link value $w_*$, such that every group satisfies
-$
- q<= d^(-e/L) p^(1-eta/L) t^(eta/L) .
-$
-This includes arbitrarily many requested outputs, and is trivial for $q=0$ or $e<=0$.
+#result[Transfer lemma][For any $eta>0$ there is one finite $L>1+eta$, at least $w_*$, such that every such group and order satisfy
+$ d^e q^L <= b p^(L-1-eta) t^eta . $]
 
-#proof[
-For positive $q$ write $u=log_d(p/q)$ and $v=log_d(t/p)$. We need $e<=L u+eta v$. If $Y$ pairs are requested, some site has degree at least $Y/2$. A normalized vector of Schmidt rank at most $d^k$ there has squared overlap at most $d^(k-Y/2)$, by projection of the flat target onto that site's support. Thus for $Y>=4k$ take $L>=4w_*$.
+#proof[For positive $q$ the claim is
+$ e <= log_d(b/p)+L log_d(p/q)+eta log_d(t/p) . $
+If $Y>=4k$ some site needs degree at least $Y/2$ but has input log rank at most $k$. Projection onto its available support gives $q/p<=d^(k-Y/2)$. Taking $L>=4(w_*+12)$ suffices since $e<=w_* Y$. Empty groups need only this rank argument with available rank one for positive orders. For an empty order and group the bound is immediate.
 
-Only finitely many inputs and target shapes remain. Normalize $t=1$. The set of product maps of this norm is compact, for example by normalizing every local factor to unit Frobenius norm and taking the continuous tensor product. On $p>=d^(-e/eta)$ the conditional fidelity $q/p$ is continuous and strictly below one by hypothesis. On each nonempty such set it has a maximum below one, giving a positive lower bound on $u$ whenever $q>0$. Take $L$ large enough for all these sets. Below that probability threshold $eta v$ alone exceeds $e$.
-]
+On the remaining finite list normalize $t=1$. The set of product maps is compact by taking the continuous tensor product of the unit Frobenius spheres at the sites. For $eta log_d(1/p)>e+12$ the claim already holds. On the compact remainder $p$ is bounded away from zero. The closed set where $log_d(b/p)+eta log_d(1/p)<=e$ contains no exact hit, by $1/p>=d$. There $q/p$ has maximum strictly below one if the set is nonempty. Thus $L$ can be chosen uniformly. The strict margin here allows equality in the comparison lemma.]
 
 #pagebreak()
-== Extra ports and summation
-If a group also supplies exterior ports, let $q$ now mean the squared norm after projection only on its internal target. Slice the exterior in a product basis. Each slice is again a local product map. Its $q,p,t$ sum separately to those for the unsliced map. Hölder's inequality therefore gives the same bound with the internal $e$. This refinement removes any dependence of the compactness argument on the number of exterior ports.
+#sub[*Formal version.* For $eta=1/m$ with $m$ a positive integer, #source("formal/Reference.lean")[Reference.lean] takes $t=1$, $B=(b/d^e)^m$ and $c=d^(-m(12+e))$. It proves $q^(m+1+n)<=B p^n$ for all sufficiently large integers $n$, i.e. $L=(m+1+n)/m$. The compact set, continuity and input inequalities are hypotheses.]
 
-For a full record $l$ let $r$ count pairs connecting distinct cells. Their contraction costs at least $r$ in negative log squared overlap,
+== Extra ports and summation
+If a group supplies exterior ports, let $q$ now mean the squared norm after projection only on its internal target. Slice the exterior in a product basis. Each slice is again a local product map. Its $q,b,p,t$ sum separately to those for the unsliced map. Take the $L$th root of the transfer bound. The exponents on $b,p,t$ are nonnegative and sum to one. Hölder's inequality therefore gives the same bound with the internal $e$.
+
+For a full record $l$ let $r$ count pairs connecting distinct cells. We have
 $
- p_l=product_J p_J, quad t_l=product_J t_J, quad
- q_l<=d^(-r) product_J q_J .
+ p_l=product_J p_J, quad b_l=product_J b_J, quad
+ t_l=product_J t_J, quad q_l<=d^(-r) product_J q_J .
 $
 Indeed after all internal projections the residual tensor at each vertex of the group graph has squared norm $q_J$. Each repeated index appears at two different vertices. Take absolute values and apply Cauchy–Schwarz to its two incident tensors holding the other indices fixed. Replace the tensors by their partial Euclidean norms. Iteration leaves the product of their norms. The normalized Bell factors give the displayed power.
 
-Let the total excess be at least $epsilon N$. Its exterior part is at most $r w_*$. Since $L>=w_*$ the record bound gives
+Let the total excess be at least $epsilon N$. Its exterior part is at most $r w_*$. Since $L>=w_*$ we obtain
 $
- q_l <= d^(-epsilon N/L) p_l^(1-eta/L) t_l^(eta/L).
+ q_l <= d^(-epsilon N/L) b_l^(1/L) p_l^(1-(1+eta)/L) t_l^(eta/L).
 $
-Summing by Hölder once more and using completeness on the actual and maximally mixed inputs yields
+Regardless of the partitions the $b_l$ refer to one and the same global input. Thus completeness gives $sum_l b_l<=1$ as well as $sum_l p_l<=1$ and $sum_l t_l<=D^N$, where $D$ is the Hilbert-space dimension of one batch. Summing by Hölder again yields
 $
- p F=sum_l q_l <= d^(-(epsilon-eta log_d D) N/L),
+ p F=sum_l q_l <= d^(-(epsilon-eta log_d D) N/L).
 $
-where $D$ is the Hilbert-space dimension of one batch. The letter gives a slightly weaker alternative. With $2 eta (1+log_d D)=epsilon$, split off records with $p_l<=(d D)^(-N)t_l$. Their total contribution is at most $d^(-N)$ and every other record loses a factor $d^(-epsilon N/(2L))$. Both arguments also apply to countable instruments by finite subsums.
+This holds for countable instruments by finite subsums. Choose $eta$ small enough to keep the exponent positive.
 
-This proves all additional *outer* rows. The unrestricted rows already have the global exponential converse of \[4\]. At any fixed rate above the minimum one row has a positive linear excess. Together with S2 this proves Theorems 1–2. When the two lists differ the argument applies above $u_k$ only. No specific optimal exponent for the new rows is claimed.
+All additional rows now have the exponential converse. The unrestricted rows have it by \[4\]. At any fixed rate above the minimum at least one row has a positive linear excess. Together with S2 this proves Theorems 1–2. This argument makes no optimality claim for the exponents of the extra prices.
 
 #pagebreak()
 = S7. The finite bridge experiment
@@ -618,29 +911,120 @@ After the broadcast one can remove both offsets and all linear phases locally. T
 
 #sub[*The qubit instance.* The file #source("circuits/bridge.qasm")[bridge.qasm] reserves the three $A$ ports, four $B$, three $C$ and four $D$ ports in that order. The first two flags are the frequency outcomes. The next two are $delta,beta$. It uses two layers of two-qubit gates for preparation and two more for local processing when the required connections are available. These depths exclude one-qubit gates, measurement, communication and calibration overhead.]
 
-== A finite bound for a fixed partition
-For a cell let $n$ count its $P$ factors, $b,a,c$ its $B D,A D,B C$ stock, and $Y$ its internal requests on $A B,C D,A C$. Its size is at most four. Put $B_J=(3n+b+a+c)/2$. We will bound the internal squared overlap, including probability, by $d^(B_J-Y)$ times a geometric mean of tests independent of the output order.
+== An exact exponent with record-dependent groups
+For the inventory of Fig. 1, $N$ batches and $M$ orders, let $V_(N,M)$ be the supremum of $p F$ over the S1 class at a group limit $2<=k<=4$. We prove
+$
+ d^(-max(0,5M-floor(9N/2))) <= V_(N,M)
+   <= d^(-max(0,5M-9N/2)) .
+$
+The bounds agree for even $N$ and whenever $10M<=9N$. For $k=3,4$ the upper bound is also attained for all $N$ in square dimensions. Thus for $M/N -> R$ the exact exponent $-log_d(V_(N,M))/N$ tends to $max(0,5R-9/2)$.
 
 #pagebreak()
-== Four tests cover every cell
-A test for a record with local product map $K$ is $b_K(tau)=tr(K tau K^dagger)$ for a fixed density matrix on the cell. We use the one-record bounds of \[4, Sec. 7\] with their probability factors retained. The necessary choices are as follows.
+== One comparison state for every partition
+Write $n,b,a,c$ for the counts in a cell of $P,B D,A D,B C$, and $Y$ for its total internal demand on $A B,C D,A C$. Use a comparison state $tau$ which is maximally mixed on *all individual ports* of the $P$ and $B D$ factors and pure on the retained $A D,B C$ pairs. In particular different cells always receive restrictions of the same product state.
 
-+ If $n>=b+a+c$, use the total-output bound on matching $P$. Its word test gives $q<=d^(n+b+a+c-Y)b_K(tau)$, and $n+b+a+c<=B_J$.
-+ If $b>=n+a+c$, ignore the $B D$ link on matching $Q$. Its bound on the marked requests has exponent $2n+a+c-Y<=B_J-Y$. One can merge $B,D$ for this estimate, keep their own stock pure and use the uniform product-word test on the remaining inputs.
-+ If $a+c>=n+b$, all requested links cross $A D|B C$. The input log rank is $2n+b<=B_J$, so the actual input is a suitable test.
-+ Otherwise all three numbers $n,b,a+c$ are positive and satisfy strict triangle inequalities. Their sum is at most four, hence all three equal one. With $a=1$ use cluster costs 333 and weights 222112, and with $c=1$ use 222121. These are permutations of row 7 in \[4\]. Both price the marked outputs at $2Y$ against cost five. Their one-record bounds use two tests with equal exponents. Thus the exponent of $d$ is $5/2-Y=B_J-Y$.
-
-In the first case the test is the uniform mixture of computational words of all input labels. In the last case the bounds are the degree at $C$ plus the single-link estimate at $A B$, or degree at $A$ plus the estimate at $C D$. The positive-power test uses the actual input. The other uses maximally mixed registers at the two endpoints tensored with the reduced state at the other two sites.
-
-For exterior ports slice and sum by Hölder as in S6. For each complete record multiply the cell bounds and pay $d^(-1)$ per cross-cell pair. The tests can be written as a square root of two products, repeating a test if necessary. The fixed partition makes both products tests on fixed global states. Each sums to at most one, so Cauchy–Schwarz gives
+Write $p_0$ for the record weight on the actual normalized input, $t_0$ on $tau$, and $q_0$ for the squared overlap with the normalized target, including probability. For every cell and product filter we claim
 $
- p F <= d^(sum_J B_J-5N)=d^(-N/2) .
+ d^(2Y) q_0^2 <= d^(3n+b+a+c) p_0 t_0 .
 $
-This proves the fixed-partition assertion of Theorem 3. If the groups depend on the measurement record, those comparison states can change as well. We give a separate proof for a single batch.
+The product on the right permits a probability bound simultaneously with an overlap bound.
+
+#result[When $n+b<=a+c$][Group the sites as $A D|B C$. Disregarding the locally held pure stock, the input is maximally entangled of rank $S=d^(2n+b)$, and the comparison state is maximally mixed on each side. All $Y$ target pairs cross. The usual rank estimate gives $d^Y q_0<=S p_0$. For the two effective matrices $U,V$ on the crossing registers, including the action on the retained pure pairs, the unnormalized target contraction is a sum over equal indices on both sides. Absorb all Fourier phases into one matrix. Cauchy–Schwarz gives
+$
+ d^Y q_0<=norm(U)^2 norm(V)^2/S=S t_0 .
+$
+These are Frobenius norms. Multiply the bounds and use $2(2n+b)<=3n+b+a+c$.]
+
+The remaining case has $n+b>a+c$. Since the cell has size at most four, at least one of $a,c$ is zero. Reflect the network by exchanging $A,C$ and $B,D$ if needed, so $c=0$. The next argument works for any counts with this one-sided stock condition.
 
 #pagebreak()
+== Normalizations with one retained link type
+Write $I=d^n$, $H=d^a$, $J=d^b$. Use $i,j$ for the two $P$ words and $h,t$ for the $A D,B D$ words. The target coordinates on $A B,C D,A C$ are $x,y,z$, each grouping all pairs of that type. Let $A,B,C,D$ denote the local matrices, displaying input and output indices separately. Drop all normalization constants to form the output vector
+$
+ O=sum_(i,j,h,t) chi(i dot j) A_(i h) tensor B_(i t) tensor C_j tensor D_(j h t).
+$
+Let $Z$ be its contraction with the raw target, using $x,y,z$ at their two readers. Define the matrix
+$
+ U_((i,x,z),(j,t,y))=sum_h A_(i h)[x,z] D_(j h t)[y].
+$
+We have
+$
+ p_0 = norm(O)^2/(I^2 H J), quad
+ q_0 = abs(Z)^2/(d^Y I^2 H J), quad
+ t_0 = (norm(U)^2 norm(B)^2 norm(C)^2)/(I^4 H J^2) .
+$
+For $t_0$ the $A D$ pair is still normalized, while the two copies of each other letter now range independently. The desired estimate becomes
+$
+ abs(Z)^4 <= I H norm(O)^2 norm(U)^2 norm(B)^2 norm(C)^2 .
+$
+
+Take a singular value factorization of $U$ through its at most $H$ nonzero singular values. Split their square roots equally between the two sides and pad with zero columns. This replaces $A,D$ in the displayed formula for $U$ without changing $O,Z$ or $t_0$. With the new matrices
+$
+ norm(A) norm(D) = sum_i sigma_i(U) <= sqrt(H) norm(U).
+$
+The change need not define a physical instrument. It is a factorization of one matrix in a one-record inequality. The distinction matters since a bound with the original separate Frobenius norms could depend on the partition.
+
+#pagebreak()
+== Filtering both output spaces
+Suppose the local matrices are nonzero. Write $G_B=B B^dagger/norm(B)^2$ and $G_C=C C^dagger/norm(C)^2$. In the contraction for $Z$, multiply each of $B,C$ on its output by its corresponding $G^(s/2)$. Use powers on the support and zero elsewhere. At $s=0$ the amplitude is unchanged. The two boundary bounds below hold also under arbitrary phases on the nonzero eigenvalues.
+
+At real part $+1$ move both filters to the raw target. The outputs at $B,C$ jointly contain exactly one end of every requested pair. The resulting target norm squared is $tr(G_B) tr(G_C)=1$. This bounds the amplitude by $norm(O)$.
+
+At real part $-1$ the filtered maps $B',C'$ have operator norms at most $norm(B),norm(C)$ respectively, by singular value decomposition. Write
+$
+ X_(i h t)[z] &= sum_x A_(i h)[x,z] B'_(i t)[x], \
+ Y_(j h t)[z] &= sum_y C'_j[y,z] D_(j h t)[y].
+$
+At each $i$ the transpose of the block of $B'$ indexed by $t$ has the same operator norm as that block, bounded by $norm(B)$. At each $j$ reshape the *single column* $C'_j$ as a matrix from $y$ to $z$. Its operator norm is at most its Frobenius norm, at most $norm(C)$. Here we need $c=0$. Therefore
+$
+ norm(X)<=norm(A) norm(B), quad norm(Y)<=norm(C) norm(D).
+$
+The contraction sums $chi(i dot j) X_(i h t)[z] Y_(j h t)[z]$. By the Fourier operator norm and Cauchy–Schwarz over $h,t,z$ its modulus is at most
+$
+ sqrt(I) norm(X) norm(Y) <= sqrt(I H) norm(U) norm(B) norm(C) .
+$
+Apply the finite interpolation lemma of \[4, Sec. 7\] with two points, or the three-lines theorem. The squared amplitude at zero is bounded by the product of the two boundary bounds. This proves the claim. A zero map is immediate.
+
+#pagebreak()
+== From cells to arbitrary batches
+Exterior ports are sliced and summed by Cauchy–Schwarz as in S6. Each external pair loses $1/d$ in squared overlap, precisely its required factor. On record $l$, multiply the cell bounds and restore all $5M$ requested pairs. The exponent in the product is $3(2N)+3N=9N$. We obtain
+$
+ d^(10M) q_l^2 <= d^(9N) p_l t_l .
+$
+Here $t_l$ is the weight on *one* state, independent of how the record groups its inputs. Cauchy–Schwarz and completeness give the strengthened bound
+$
+ p F <= d^(9N/2-5M) sqrt(p) .
+$
+One may also choose the internal allocations on each record. The fixed total order is the only quantity used in the last step. The #source("formal/BridgeMoment.lean")[formal checks] include the Fourier contraction, normalization and summation. The #source("verification/bridge_moment.py")[finite verifier] checks all 69 nonempty inventory types up to size four. It includes sample integer filters in dimensions two, three and four.
+
+== Attaining the exponent
+Use the following two-source constructions from S2. Each ordered triple counts $A B,C D,A C$.
+#smalltab[
+#table(columns:(auto,1fr,1fr,.25fr,auto,1fr,1fr),align:center,
+ top([Name],[Supply],[Output],[],[Name],[Supply],[Output]),
+ [$S$],[$B D+A D$],[100],[],[$T$],[$B D+B C$],[010],
+ [$X$],[$P+A D$],[101],[],[$Y$],[$P+B C$],[011],
+ [$U$],[$P+B C$],[110],[],[$V$],[$P+B D$],[110],
+ [$W$],[$P+A D$],[110],[],[],[],[])
+]
+On two batches, $T X Y V W$, $S X Y U V$ and $S Y U V W$ supply the full order less any chosen one of $A B,C D,A C$, respectively. On one batch $Y V$, $X U$ or $U V$ does the same with one unused stock pair. A string of names means independent uses. In particular, two batches can lose exactly one pair and still use groups of size two.
+
+#pagebreak()
+== Integer rounding and square dimensions
+Take $floor(N/2)$ double batches and a single batch if needed. Relative to $N$ complete orders each part misses exactly one pair, freely chosen among the three edge types. First place these losses on unneeded pairs. If any losses remain, put them on requested slots and pad each missing pair with $|0 0⟩$. For $M>N$ pad the extra orders too. There are precisely $max(0,5M-floor(9N/2))$ padded pairs, each contributing $1/d$ to squared fidelity. This proves the lower bound even for fixed partitions.
+
+For $d=h^2$ and $k>=3$, one can implement a half-pair loss on a single batch. Use $P+B C$ for $C D,A C$. In the other group $P+A D+B D$, write the $A B$ label $i$ of the cluster as two base-$h$ digits. Split each stock pair into two rank-$h$ Bell pairs by local relabeling.
+
++ Use one rank-$h$ link from each site $A,B$ to copy one digit of $i$ coherently to $D$. To copy a digit $u$, subtract it from the local half of a Bell pair and measure the difference $s$. Subtract $s$ from the remote half, leaving $u$ there. The outcome is uniform and does not reveal $u$.
++ At $D$ the two digits and the $C D$ label $j$ are available. Apply the diagonal phase $chi(-i j)$, measure the digits in Fourier bases and correct their linear phases on the original digits. The full $A B,C D$ pairs remain. This requires no factorization of the cyclic character.
++ Swap the two unused rank-$h$ links into one more $A B$ pair. Embed it in the first $h$ levels of a requested pair, contributing squared fidelity $h/d=1/sqrt(d)$.
+
+When $N$ is odd and $10M>9N$, the $5 max(N-M,0)$ unneeded positions fit within the $floor(N/2)$ double-batch losses. Thus the half-pair can always be used on the remaining single batch. This attains the upper bound. The odd-batch value in nonsquare dimension is left open.
+
+#pagebreak()
+= S7b. A bound using only cluster dephasing
 == A single qubit batch with a different partition on each record
-For Fig. 1 the following proof replaces the whole family of comparison states by *one*. It uses $d=2$ and $N=1$. Write $p_l$ for the probability of a refined record and $q_l$ for its squared overlap including probability. As reference $tau$ take the mixture obtained by dephasing just the two clusters in their computational bases, keeping all three Bell links pure. Write $b_l=b_(K_l)(tau)$. We prove
+This separate calculation illustrates why normalized branch fidelity alone cannot yield Theorem 3. It uses $d=2$ and $N=1$. Its final instrument bound is weaker, but the individual branch estimate in case II has a matching limiting family. Write $p_l$ for the probability of a refined record and $q_l$ for its squared overlap including probability. As reference $tau$ take the mixture obtained by dephasing just the two clusters in their computational bases, keeping all three Bell links pure. Write $b_l=b_(K_l)(tau)$. We prove
 $
   q_l <= p_l/2+b_l/4 .
 $
@@ -763,7 +1147,7 @@ $
  16 q=abs(sum_(i,j,h,a) H_(i j) X_i[h,a] Z_j[h,a])^2
  <= 4 (sum_i norm(X_i)^2)(sum_j norm(Z_j)^2) <= 8 b .
 $
-The first sum is bounded by the trace of the identity above, the second by $b$. Extend by continuity. The other part has $p=b$, so the full record has $q<=b/2$. Average with $q<=p$ to finish Theorem 3.
+The first sum is bounded by the trace of the identity above, the second by $b$. Extend by continuity. The other part has $p=b$, so the full record has $q<=b/2$. Average with $q<=p$ to finish the alternative estimate.
 
 == How tight is the local estimate?
 In II take $A_0=(e_0,e_1)$, $B_0=(e_1,e_0)$, $A_1=B_1=(0,t e_2)$ and $C=I$. Set $D_j[s,a,r]$ to zero for $s!=j$. For $s=j$ set the two off-diagonal entries to $1+t^4$, the 11 entry to $(-1)^j t^2$ and the 00 entry to zero. Then $p=b$ and $q/p=3/4-1/(4(1+t^4))$. Rescale filters to contractions. The local ratio can approach $3/4$, which does not establish a matching instrument. See #source("verification/adaptive_bridge.py")[finite checks].
@@ -843,7 +1227,7 @@ This is a trusted-control test of operations. It has the following explicit null
 
 Write $M_i$ for the pass projectors. They are simultaneously diagonal in the tensor Bell basis. Any wrong Bell word fails at least two global settings, so
 $ M_X+M_Y+M_Z <= I+2|Phi⟩⟨Phi| . $
-Theorems 3 and 4 give the ceiling $(1+2 F_0)/3$ with $F_0=1/sqrt(2)$ for fixed groups or $3/4$ for varying groups. Indeed for each pure component compose its deterministic preparation on separate sources with the processor. This preserves either factorization on the ideal state. The comparison is linear in the input, including losses.
+Theorems 3 and 4 give the ceiling $(1+2 F_0)/3$ with $F_0=1/sqrt(2)$ under either grouping assumption. Indeed for each pure component compose its deterministic preparation on separate sources with the processor. This preserves either factorization on the ideal state. The comparison is linear in the input, including losses.
 
 == Timing matters
 Full circuit simulation checks the intended measurements but cannot establish these causal conditions. In particular a physical Pauli correction must be hidden even in pulse timing and compiler logs. Nor can all the settings be announced to the processor before its output frame is locked. The fourteen-bit records in #source("audit.py")[audit.py] include four flags used for the frame. Keeping them in the raw record permits an independent recalculation of every corrected sign.
@@ -853,25 +1237,25 @@ Full circuit simulation checks the intended measurements but cannot establish th
 Choose the two input checks $L,R$ with two tickets each and the three output settings with one ticket each. The choice between input inspection and processing is delayed until after delivery. In $L$ check the left pair of each cluster in $X$ and the right pair in $Z$, testing the corresponding two generators of S8. Exchange the bases in $R$. For the additional Bell pairs use $X$ throughout or $Z$ throughout. These commuting input projectors obey $P_L+P_R<=I+P$ where $P=|psi⟩⟨psi|$.
 
 Let $E$ be the processor's input effect for successful delivery and projection on the whole desired output. Thus $0<=E<=I$ and $⟨psi|E|psi⟩<=F_0$. The summed output effects are at most $I+2 E$. Finally $norm(P+E)_op<=1+sqrt(F_0)$. For instance use the block Gram matrix of the row operator $(P,sqrt(E))$ with diagonal blocks bounded by the identity and off-diagonal norm at most $sqrt(F_0)$. This gives a mean no larger than
-$ (5+2 sqrt(F_0))/7 <= 0.954542 quad "(fixed)" quad "or" quad 0.961722 quad "(varying)" . $
+$ (5+2 sqrt(F_0))/7 <= 0.954542 . $
 
 == Statistical rule
 Predeclare the trial count, mode, margin and data handling. Let $q_0$ be a rounded upper ceiling plus an allowance for any additional conditional pass probability under the null. The probability of at least $s$ successes in $n$ trials is bounded by
 $ sum_(i=s)^n binom(n,i) q_0^i (1-q_0)^(n-i) . $
 Couple each conditional Bernoulli draw with a fresh uniform variable and use the larger threshold $q_0$ for the comparison draw. Independence of actual null trials is unnecessary. An honest power calculation below uses independent identically distributed trials.
 
-At the 1% level on 500 trials a trusted source with zero margin requires 424 passes for fixed groups or 437 for varying groups. In private mode add 0.01 as an illustration. The respective ceilings $0.814738$ and $253/300$ require 428 and 441. Justify the actual margin separately. Arbitrary key leakage is outside this model. Account for any selection among multiple live tests.
+At the 1% level on 500 trials a trusted source with zero margin requires 424 passes. With the private layer, adding 0.01 as an illustration gives a ceiling of 0.814738 and requires 428 passes. The interleaved input checks need 492 at the same margin. Justify the actual margin separately. Arbitrary key leakage is outside this model. Account for any selection among multiple live tests.
 
 #pagebreak()
 == Predicted power under a specified logical noise model
-After each one- or two-qubit gate before basis selection place a uniform nonidentity Pauli with probabilities $p_1,p_2$ respectively. In the logical private layer combine coincident Paulis and count every nonidentity operation as one gate. Give each readout an independent symmetric flip of probability $r$, including the flags and effects of the final basis rotations. The first three columns below give single-trial pass probabilities to six decimals. The last two give private power at 500 trials, rounding both pass rate and power down to six decimals.
+After each one- or two-qubit gate before basis selection place a uniform nonidentity Pauli with probabilities $p_1,p_2$ respectively. In the logical private layer combine coincident Paulis and count every nonidentity operation as one gate. Give each readout an independent symmetric flip of probability $r$, including the flags and effects of the final basis rotations. The first three columns below give single-trial pass probabilities to six decimals. The last two give private power for the common basis and for the independent bases below at 500 trials, rounding both pass rate and power down to six decimals.
 
 #smalltab[
-#table(columns:(1.65fr,1fr,1fr,1fr,1fr,1fr),align:center,
- top([$(p_1,p_2,r)$],[Inputs],[Trusted],[Private],[Fixed],[Varying]),
+#table(columns:(1.65fr,1fr,1fr,1fr,1fr,1.28fr),align:center,
+ top([$(p_1,p_2,r)$],[Inputs],[Trusted],[Private],[Common],[Independent]),
  [$(.0001,.002,.002)$],[.954433],[.944519],[.943784],[.999999],[.999999],
- [$(.0002,.003,.005)$],[.907216],[.893856],[.892474],[.995366],[.797956],
- [$(.0005,.005,.010)$],[.830976],[.811339],[.808246],[.003106],[.000006])
+ [$(.0002,.003,.005)$],[.907216],[.893856],[.892474],[.995366],[.999919],
+ [$(.0005,.005,.010)$],[.830976],[.811339],[.808246],[.003106],[.114554])
 ]
 The input-check design never reaches its null ceiling in these scenarios. A drop in private pass probability of about eight percentage points from the middle to the last row almost eliminates power at this sample size. Assumptions about the source and trusted control change between the three columns.
 
@@ -929,21 +1313,33 @@ Starting with $t_0=1$, each new equation has a nonzero last coefficient. The imp
 #pagebreak()
 == Logical sensitivity and test duration
 #image("figures/bridge-power.svg", width:100%,alt:"Probability of rejecting the varying-group null in 500 trials as two-qubit gate noise increases. The independent-basis curve stays above the common-basis curve.")
-#cap[*Figure S1.* Varying groups, private control, independent logical faults with $p_1=0.0002$, $r=0.005$ and varying $p_2$. The points mark $p_2=0.003$. The two curves share the same 441-pass threshold. The cost of switching settings or generating fresh randomness is excluded.]
+#cap[*Figure S1.* Varying groups, private control, independent logical faults with $p_1=0.0002$, $r=0.005$ and varying $p_2$. The points mark $p_2=0.005$. The two curves share the same 428-pass threshold. The cost of switching settings or generating fresh randomness is excluded.]
 
-In the three scenarios above, the independent-basis private pass probabilities are 0.952494, 0.907287 and 0.835151. For varying groups the corresponding 500-trial powers rounded down are 0.999999, 0.975557 and 0.002073. The two designs can be compared on a common noise scale by expanding $P$ in all $4^5$ signed Bell stabilizers and using the same backward propagation as before.
+In the three scenarios above, the independent-basis private pass probabilities are 0.952494, 0.907287 and 0.835151. The last column of the preceding noise table uses these probabilities. The two designs can be compared on a common noise scale by expanding $P$ in all $4^5$ signed Bell stabilizers and using the same backward propagation as before.
 
 #smalltab[
-#table(columns:(1fr,1.35fr,1.2fr,1fr,1.25fr),align:center,
- top([Groups],[Bases],[Trials],[Critical],[Max. $p_2$]),
- [Fixed],[Common],[276],[240],[0.004390],
- [Fixed],[Independent],[186],[164],[0.006453],
- [Varying],[Common],[627],[550],[0.002551],
- [Varying],[Independent],[350],[311],[0.003900])
+#table(columns:(1.4fr,1.2fr,1fr,1.25fr,1.25fr),align:center,
+ top([Bases],[Trials],[Critical],[Max. $p_2$],[Power at $p_2=.005$]),
+ [Common],[276],[240],[0.004390],[0.772315],
+ [Independent],[186],[164],[0.006453],[0.988031])
 ]
-#cap[*Table S1.* The first trial count reaching 90% predicted power at the middle scenario, with its critical count. The final column holds the count at 500 instead and gives the largest two-qubit fault probability on a millionth grid retaining that power under Fig. S1.]
+#cap[*Table S1.* The first trial count reaching 90% predicted power at the middle scenario, with its critical count. The last two columns hold the count at 500 and give the largest two-qubit fault probability on a millionth grid retaining that power, then power at the marked points of Fig. S1.]
 
-Scan integer trial counts at one-sided level 1%, rounding the modeled pass probability down to a millionth. Power can dip as the critical count changes. Predeclare the count before collecting data. For the last column the Pauli factors are nonnegative and nonincreasing over the tested range $0<=p_2<=0.05$, so bisection and an adjacent-value check suffice. See #source("verification/pair_measurements.py")[verification code].
+Scan integer trial counts at one-sided level 1%, rounding the modeled pass probability down to a millionth. Power can dip as the critical count changes. Predeclare the count before collecting data. For the noise threshold the Pauli factors are nonnegative and nonincreasing over the tested range $0<=p_2<=0.05$, so bisection and an adjacent-value check suffice. See #source("verification/pair_measurements.py")[verification code].
+
+#pagebreak()
+== Joint trials and a sharp null
+A single joint trial can instead include $s$ batches of Fig. 1. Accept only after locking all $5s$ output pairs, flags and labels. The null allows joint processing across these batches, including arbitrary choices of up to four inputs per cell on each record. Theorem 3 gives $F_0=2^(-s/2)$ for the probability-weighted squared overlap. The independent-basis rule with one coin for *all* pairs has pass ceiling
+$
+ (1+2^(1-s/2))/3 .
+$
+For even $s$ this ceiling is sharp. Achieve the S7 loss on each double batch, filling its one missing slot with $|0 0⟩$. The entire tensor product has squared fidelity $2^(-s/2)$ and Theorem 5 gives equality. At $s=2$ even the common-basis score attains the same bound. All nine ideal pairs pass, and the single padded pair passes in $Z$ with certainty and in either other basis with probability one half.
+
+For an arbitrary joint input the private version uses $14s-2$ hidden bits in *one* application of S8. Leave just the first batch's $B D$ link untouched and dephase every other source in its stabilizer basis. Applying the twelve-bit prescription separately to every batch would leave several links unprotected against correlations. The proof does not justify that substitution. The same restrictions on side information, timing and fresh choices apply to the entire block. Predeclare a margin for a whole trial.
+
+#result[Two batches][With 28 qubits, 26 hidden bits and a margin of 0.01 the ceiling is $203/300$. At level 1% one needs 187 passes in 250 joint trials. In the middle logical scenario, including the two additional masked ports, predicted acceptance is 0.827319 and power exceeds 99.94%. With the same 500 input batches used singly the prediction exceeds 99.99%. Joint trials offer a sharp benchmark for cross-batch processing. In this comparison single trials use fewer simultaneous qubits and have higher power.]
+
+The #source("bridge_blocks.py")[joint scorer] implements the rule. The #source("verification/qiskit_blocks.py")[offline check] imports 87 diagnostic circuits on 14, 28 and 42 qubits and verifies all corrected output parities by stabilizer simulation. No joint layout or device performance is inferred from those simulations.
 
 #pagebreak()
 = S10. Two routed circuits
@@ -970,7 +1366,7 @@ Independent symmetric errors on output data bits can be folded into local depola
 
 #pagebreak()
 == How many placements have useful power?
-Round each mean pass probability down to a millionth before calculating power. With 500 trials the first such value reaching 90% power at the critical count 428 is 0.874158. The separate 2,000-trial design requires 1,670 passes and reaches the same power at 0.845153. Table S2 uses the common-basis private test against fixed groups on the two circuits.
+Round each mean pass probability down to a millionth before calculating power. With 500 trials the first such value reaching 90% power at the critical count 428 is 0.874158. The separate 2,000-trial design requires 1,670 passes and reaches the same power at 0.845153. Table S2 uses the common-basis private test, allowing all record-dependent partitions.
 
 #smalltab[
 #table(columns:(1.1fr,.8fr,.77fr,.7fr,.7fr,.7fr,.75fr,1fr),
@@ -992,9 +1388,7 @@ For example, the best Phoenix $4 times 4$ placement in delivery order is
 $
   (105,104,103,116,114,115,106,86,84,85,96,94,95,93) .
 $
-Its predicted power exceeds 99.5% for fixed groups and is about 79.4% for varying groups. Placements overlap and cannot be treated as independent samples.
-
-For varying groups the minimum pass probabilities at 90% power are 0.898468 for 441 out of 500 and 0.871867 for 1,725 out of 2,000. No placement qualifies at 500. At 2,000, Chicago contributes 8 and 3 placements in table order, Phoenix 6 and 7. These 24 predictions apply to separate trials with fresh sources and private choices.
+Its predicted power exceeds 99.5% even for varying groups. Placements overlap and cannot be treated as independent samples. The threshold applies to one preselected layout with fresh sources and private choices in every trial. Using live results to select among these layouts would require a different statistical analysis.
 
 Both the per-setting Walsh calculation and a forward convolution are evaluated on the best placement of every nonempty row. The independent OpenQASM simulation checks all nine selected key, basis and mask combinations per patch, with 512 supported words each. It also compares the prepared state and compares the post-delivery Clifford on *every input* up to the documented output permutation. See #source("verification/bridge_layouts.json")[placement data] and #source("verification/qiskit_grid.py")[Qiskit checks].
 
@@ -1003,28 +1397,28 @@ Both the per-setting Walsh calculation and a forward convolution are evaluated o
 Repeat the study using the homogeneous test. The source, private layer, processing gates and null thresholds are identical. Only the final basis choices and classical score change. In the model after bit-flip averaging, a change in the basis choice distribution is precisely the change of verification effect in S9. Every valid layout passes the numerical check that the new probability is at least the old one.
 
 #smalltab[
-#table(columns:(1fr,.9fr,1fr,1fr,1fr,1fr,1fr),align:center,
- top([Snapshot],[Grid],[F 500],[F 2,000],[V 500],[V 2,000],[Best]),
- [Berlin],[$4 times 4$],[0],[0],[0],[0],[.773017],
- [],[$5 times 3$],[0],[0],[0],[0],[.805504],
- [Chicago],[$4 times 4$],[15],[47],[1],[15],[.901981],
- [],[$5 times 3$],[9],[37],[0],[10],[.892955],
- [Miami],[$4 times 4$],[0],[0],[0],[0],[.761142],
- [],[$5 times 3$],[0],[0],[0],[0],[.774912],
- [Phoenix],[$4 times 4$],[15],[87],[3],[17],[.909302],
- [],[$5 times 3$],[22],[83],[4],[23],[.906898],
- [*Total*],[],[61],[254],[8],[65],[],
- [Common],[],[15],[75],[0],[24],[])
+#table(columns:(1fr,.9fr,1fr,1fr,1fr,1fr),align:center,
+ top([Snapshot],[Grid],[500],[+10%],[2,000],[Best]),
+ [Berlin],[$4 times 4$],[0],[0],[0],[.773017],
+ [],[$5 times 3$],[0],[0],[0],[.805504],
+ [Chicago],[$4 times 4$],[15],[11],[47],[.901981],
+ [],[$5 times 3$],[9],[6],[37],[.892955],
+ [Miami],[$4 times 4$],[0],[0],[0],[.761142],
+ [],[$5 times 3$],[0],[0],[0],[.774912],
+ [Phoenix],[$4 times 4$],[15],[8],[87],[.909302],
+ [],[$5 times 3$],[22],[14],[83],[.906898],
+ [*Total*],[],[61],[39],[254],[],
+ [Common],[],[15],[5],[75],[])
 ]
-#cap[*Table S3.* Counts reaching 90% predicted power. F and V denote fixed and varying groups. Common gives the totals with one common axis for comparison. Best gives the highest single-trial pass estimate for independent bases.]
+#cap[*Table S3.* Counts reaching 90% predicted power under the same perturbation and trial budgets as Table S2. Common gives the totals with one common axis for comparison. Best gives the highest single-trial pass estimate for independent bases.]
 
-At 500 trials the 10% stress test retains 39 qualifying layouts against fixed groups and two against varying groups. On the Phoenix layout above the power against varying groups rises from 0.7940 to 0.9835. For each row winner the 1,024-term expansion is also checked by direct forward convolution over all 243 basis choices. A separate Qiskit run for every choice in both patches verifies the ideal signs on 248,832 supported output words.
+At 500 trials the 10% stress test retains 39 qualifying layouts with independent bases against five with the common basis. On the Phoenix layout above, power rises from 0.995170 to 0.999959. For each row winner the 1,024-term expansion is also checked by direct forward convolution over all 243 basis choices. A separate Qiskit run for every choice in both patches verifies the ideal signs on 248,832 supported output words.
 
 The inverse Hamming weights are related to randomized overlap estimators such as #arc("1909.01282")[Elben et al.] For general homogeneous local verification see #arc("2208.01083")[Liu et al.] Here the normalization implements a binary test with the same conditional null bound on each trial. The model omits time for basis selection and the possibility of correlated errors in those controls.
 
 #pagebreak()
 = S11. Dependencies and independent review
-#result[Physical inputs][The letter uses the unrestricted price theorem and protocol library of \[4\]. The fixed-partition calculation uses the individual-record estimates of that paper, including the interpolation argument related to Zhao's work cited in \[4\]. S2 rechecks the geometry without using the original integer-generation proof. The restricted converse on *additional* rows in S3–S6 does not invoke spectral extension or an optimization over stabilizer operations.]
+#result[Physical inputs][The letter uses the unrestricted price theorem and protocol library of \[4\]. The finite upper bound in S7 also has a direct proof using two-point interpolation and the source amplitudes alone. Its lower bounds use only the swaps, moves and phase cancellations from S2. A smaller group limit is imposed on entire input factors. All size claims use exactly the grouping convention of S1.]
 
 #result[Related objectives][Pairability \[2,3\] studies the flexibility of a resource for different sets of disjoint clients. Network coding \[5,6\] studies the possibility of conversion on a given graph. Our input restriction is on the size of groups in a product-Kraus description of a protocol. It differs from how many parties are entangled, how many ports can be measured in one gate or how many clients are served.]
 

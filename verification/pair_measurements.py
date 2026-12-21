@@ -64,12 +64,12 @@ def scoring():
             rows.append(["ZZZZZ", format(word, "014b"), str(coin)])
     rows += [["XYYZZ", "lost", "0"]]
     score = t.evaluate(14, rows, len(rows), "0.01")
-    require(score["lost"] == 1 and score["passed"] == 39 and score["null_ceiling"] == "253/300",
+    require(score["lost"] == 1 and score["passed"] == 39 and score["null_ceiling"] == "407369/500000",
             "coin boundaries")
     require(score["failed_parity_histogram"] == [16]*6, "parity failures")
-    for passed in (440, 441):
+    for passed in (427, 428):
         trial = [["ZZZZZ", "0"*14, "15"]]*passed+[["XYYZZ", "lost", "0"]]*(500-passed)
-        require(t.evaluate(14, trial, 500, "0.01")["at_one_percent"] == (passed == 441),
+        require(t.evaluate(14, trial, 500, "0.01")["at_one_percent"] == (passed == 428),
                 "same critical count")
     for data in ([["ZZZZZ", "0"*14, "16"]], [["Z", "0"*14, "0"]], [["ZZZZZ", "lost", ""]],
                  [["ZYXYY", "x"*14, "4"]], [], rows):
@@ -84,7 +84,7 @@ def scoring():
 def sensitivity():
     """Exact 90% power designs for the two private bridge tests."""
     row = {}
-    for name, null, target in (("varying", a.ADAPTIVE_LIMIT, 898468), ("fixed", a.BRIDGE_LIMIT, 874158)):
+    for name, null, target in (("varying", a.ADAPTIVE_LIMIT, 874158), ("fixed", a.BRIDGE_LIMIT, 874158)):
         for homogeneous in (False, True):
             def mean(e):
                 rates = (".0002", Q(e, 10**6), ".005")

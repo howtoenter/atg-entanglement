@@ -1,4 +1,4 @@
-"""Compile the nineteen proof files against a prepared Mathlib checkout.
+"""Compile the twenty-two proof files against a prepared Mathlib checkout.
 
 No network access, package installation or changes to the checkout are
 performed by this script. See README.md for the pinned versions and cache.
@@ -12,7 +12,8 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parent
 STD = ("Sweep", "Allocation", "Labels", "Pencils")
 MATH = ("Extraction", "Endpoint", "Probability", "Activation", "Network", "Prices", "Cone", "Spin", "Channel",
-        "Interpolation", "Optimized", "Blocks", "SourceLayer", "Adaptive", "PairTest")
+        "Interpolation", "Optimized", "Blocks", "SourceLayer", "Adaptive", "PairTest", "BlockDet", "Reference",
+        "BridgeMoment")
 
 
 def main():

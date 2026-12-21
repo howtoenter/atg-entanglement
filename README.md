@@ -12,7 +12,7 @@ Seven AI-generated research manuscripts, updated 22 December 2026. They are open
 
 ![Two Fourier clusters and three Bell links supply five requested pairs](paper/figures/bridge-order.svg)
 
-In the figure, full order means two AB, two CD and one AC link. The [14-qubit circuit](circuits/bridge.qasm) achieves it deterministically. Groups of at most four attain exactly nine orders per ten batches in the reliable limit. This remains true if the grouping can change with the measurement record. With no preexisting links the sharp worst case at four is fifteen orders per sixteen batches. The [calculator](processing.py) gives all rates for cluster and Bell inputs and flags residual bounds for some coherent GHZ inventories.
+In the figure, full order means two AB, two CD and one AC link. The [14-qubit circuit](circuits/bridge.qasm) achieves it deterministically. Groups of at most four attain exactly nine orders per ten batches in the reliable limit. This remains true if the grouping can change with the measurement record. With clusters alone, the sharp worst-case ratio at four is 15/16. The [calculator](processing.py) gives the exact reliable rate for every allowed inventory, including coherent GHZ sources. Groups of three and four always give the same rate.
 
 ```sh
 python processing.py 2 0 0 --stock BD=1 AD=1 BC=1 --target AB=2 CD=2 AC=1 --limit 4
@@ -21,7 +21,14 @@ python audit.py 14 --adaptive --private --model .0002 .003 .005 --margin .01
 python pair_test.py 14 --model .0002 .003 .005 --margin .01
 ```
 
-The last two commands compare a common output basis with independent bases per pair. At these logical fault probabilities, with a private controller and an illustrative margin, the first fixed sample size reaching 90% predicted power drops from 627 to 350 trials against varying groups. This is a model calculation. See the [test protocol](circuits/README.md), [archived layouts](verification/bridge_layouts.json) and [limitations](paper/priority.md).
+The first two commands give 9/10 and 1. The last two compare a common output basis with independent bases per pair. At these logical fault probabilities, with a private controller and an illustrative margin, the first fixed sample size reaching 90% predicted power drops from 276 to 186 trials against varying groups. This is a model calculation. See the [test protocol](circuits/README.md), [archived layouts](verification/bridge_layouts.json) and [limitations](paper/priority.md).
+
+Two more examples reproduce the rate 17/18 for a qutrit inventory with a four-party GHZ state, and a 28-qubit test. With two batches the restricted strategy can deliver nine of ten pairs exactly and pad the last with a product state. Its squared fidelity of 1/2 is optimal even if the grouping changes with the record and mixes sources across batches.
+
+```sh
+python processing.py 2 2 1 --limit 3 --dimension 3 --ghz ABCD=1 --target AB=3 CD=2 AC=2 BD=2
+python bridge_blocks.py 2 --model .0002 .003 .005 --margin .01 --trials 250
+```
 
 ## Can the pairs go to the requested clients?
 
@@ -70,7 +77,7 @@ This probability is optimal if classical messages between the two links are rest
 
 | Question | Result in the draft | Where to look |
 | --- | --- | --- |
-| What does limiting group size cost? | Five sources always suffice. At four, the sharp worst-case loss is 10% in general and 6.25% with clusters alone. A 14-qubit example has separate finite bounds for fixed and varying groups. | [Group size, Theorems 1–5](paper/blocks.pdf) |
+| What does limiting group size cost? | Five sources always suffice. At four, the sharp worst-case loss is 10% in general and 6.25% with clusters alone. For a 14-qubit example the decay exponent is exact at every output rate, even for varying groups. | [Group size, Theorems 1–5](paper/blocks.pdf) |
 | Which links are achievable? | Sharp fidelity exponent and finite attaining schedules. Cuts can overstate throughput by a factor of two. With the best total-yield constraint the worst factor is still 3/2. | [Routing, Theorems 1–3 and 8](paper/routing.pdf) |
 | Can one certify joint processing without trusting the input? | A sharp three-bit intervention cost and an optimal input inspection strategy for the stated six-port test. | [Audit, Theorems 1–5](paper/audit.pdf) |
 | How many Bell pairs are available in total? | Joint processing gives a finite optimum of $2m-M$. A family of many-party examples approaches twice the separate yield. For fixed scalar exponent $1/2\le\alpha<1$ and prescribed weighted-label values, the three cluster coordinates of the LOCC spectrum fill a tetrahedron. | [Distillation, Theorems 1, 3 and 5](paper/activation.pdf) |
@@ -143,8 +150,8 @@ python verification/cluster.py
 - The [integer generator check](verification/routing_pairs.py) tests 32,233 opposite pairs. A [second computation](verification/routing_cone.py) uses 12,901 simplicial cones. The [price check](verification/routing_prices.py) generates the 96 constraints and checks the exceptional reader and repair cases.
 - The [routing simulator](verification/routing_exact.py) checks 3,492 nonzero records across 267 template vectors and 13,133 more in 93 tests involving expanded inputs and padding. The [source-check test](verification/optimal_audit.py) enumerates all 64 stabilizer labels and checks the seven adverse directions.
 - Optional numerical checks use Qiskit 2.6.3 with the QASM importer and SciPy 1.18.1. Run `python verification/qiskit_routing.py`, `python verification/qiskit_audit.py` and `python verification/scipy_routing.py`. The last script compares 4,400 independently formulated linear programs against the rational results.
-- The [group-size calculation](verification/processing_check.py) checks 323 physical columns and the finite obstruction lists. Run [Normaliz](verification/normaliz_check.py) independently from the starting inequalities. The [single-batch tests](verification/adaptive_bridge.py) and [measurement checks](verification/pair_measurements.py) distinguish mathematical inputs from finite tests. Run `python verification/qiskit_grid.py` to simulate both grids.
-- [Nineteen Lean files](formal/README.md) cover selected mathematical statements, including polynomial interpolation. See the file-level descriptions for the many parts that remain written proofs.
+- The [group-size calculation](verification/processing_check.py) checks 323 physical columns and the finite obstruction lists. Run [Normaliz](verification/normaliz_check.py) independently from the starting inequalities. The [price checks](verification/price_tests.py) reduce two finite lists to their analytic cases. See the [bridge estimates](verification/bridge_moment.py), [one-branch examples](verification/adaptive_bridge.py) and [measurement checks](verification/pair_measurements.py). Run `python verification/qiskit_grid.py` for both grids and `python verification/qiskit_blocks.py` for the joint test.
+- [Twenty-two Lean files](formal/README.md) cover selected mathematical statements, including polynomial interpolation. See the file-level descriptions for the many parts that remain written proofs.
 
 ## Calculators
 
@@ -167,6 +174,6 @@ python atg_bound.py --graph examples/pentagon.json
 
 ## Open questions
 
-Can one resolve all single-batch orders without clusters? What is the sharp finite overlap when the group choices depend on the record and can mix many batches? Can all coherent GHZ cases at group sizes three and four be resolved? Can the six-port test be realized with independently controlled timing and characterized imperfections? See the [scope assessment](paper/priority.md).
+Can one resolve all single-batch orders without clusters? What is the sharp bridge overlap for an odd number of batches at nonsquare dimension above the reliable rate? Do the other prices give optimal decay exponents for varying groups? Can the six-port test be realized with independently controlled timing and characterized imperfections? See the [scope assessment](paper/priority.md).
 
 Can interactive LOCC improve on 1/4 for the small circuit task? The draft bounds the optimum for complete separable instruments between $168/361$ and $7/15$. The lower bound uses a separable instrument whose LOCC implementation is unknown. The five-cycle rate and the best finite overhead for removing arbitrary nonzero weights are also open.

@@ -134,7 +134,9 @@ def filters(samples):
 
 def critical_counts():
     q0 = a.ceiling(14, adaptive=True)
-    require((7*q0-5)**2 >= 3 > (7*(q0-Q(1, 10**6))-5)**2, "interleaved ceiling")
+    require((7*q0-5)**4 >= 8 > (7*(q0-Q(1, 10**6))-5)**4, "interleaved ceiling")
+    require((3*a.ADAPTIVE_LIMIT-1)**2 >= 2 > (3*(a.ADAPTIVE_LIMIT-Q(1, 10**6))-1)**2
+            and a.ADAPTIVE_LIMIT == a.BRIDGE_LIMIT, "same rounded adaptive ceiling")
     for n in (6, 12, 20):
         try:
             a.settings(n, adaptive=True)
@@ -142,12 +144,12 @@ def critical_counts():
             continue
         raise AssertionError("adaptive ceiling applied outside the bridge")
     result = {}
-    for mode, trials, threshold in (("private", 500, 441), ("private", 2000, 1725),
-                                    ("trusted", 500, 437), ("interleaved", 500, 495)):
+    for mode, trials, threshold in (("private", 500, 428), ("private", 2000, 1670),
+                                    ("trusted", 500, 424), ("interleaved", 500, 492)):
         margin = Q(0) if mode == "trusted" else Q(1, 100)
         options = dict(private=mode == "private", trusted=mode == "trusted", adaptive=True)
         base = a.settings(14, **options)[1]
-        require(base == (q0 if mode == "interleaved" else Q(5, 6)), "design ceiling")
+        require(base == (q0 if mode == "interleaved" else a.BRIDGE_LIMIT), "design ceiling")
         for wins in (threshold-1, threshold):
             data = [["Z", "0"*14]]*wins+[["X", "lost"]]*(trials-wins)
             row = a.evaluate(14, data, trials, margin=margin, **options)

@@ -18,7 +18,10 @@ The files use Lean 4.28.0. They encode selected finite mathematical statements. 
 | [Spin](Spin.lean) | `groupedLaw`, `odd`, `overlap`, `auditBound`, `threeBits` | Determinant covariance, vanishing and overlap implications of the spin form, a scalar block bound and the seven parity equations. |
 | [Channel](Channel.lean) | `unflipped`, `phase`, `traceBound`, `eigenvalue`, `rigid` | Moment, row-sum, eigenvalue and equality steps of the channel cost bound. The decoder identities, the product form and the Choi–Gram relation remain written arguments or separate tests. |
 | [Optimized](Optimized.lean) | `alternatives`, `cover`, `compress`, `resolvent`, `optimum` | Arithmetic of the seven alternatives, the three-subspace bound, the weighted sum and the best source weight. |
-| [Blocks](Blocks.lean) | `controls`, `combine`, `split`, `sumRecords`, `extend`, `supportLines` | Charge an excess to a probability or fidelity loss and sum over varying partitions. The compactness and support dimension bounds are inputs. |
+| [BridgeMoment](BridgeMoment.lean) | `columns`, `fourier`, `raw`, `normalized`, `summed` | Negative-power column and Fourier bounds, the raw power accounting, normalization and the final record sum for S7. Local operator bounds, interpolation and the singular-value factorization are hypotheses. |
+| [BlockDet](BlockDet.lean) | `factor`, `identity` | The two matrix factorizations and the determinant identity of S5d over an arbitrary commutative ring, before taking absolute values. The tensor reduction and Gram inequalities remain written arguments. |
+| [Reference](Reference.lean) | `uniform` | Compactness for the weighted comparison of S6, including vanishing success probabilities. With normalized maps and reciprocal integer slack, the eventual bound follows from continuity, support and an inequality on exact hits. |
+| [Blocks](Blocks.lean) | `controls`, `combine`, `split`, `sumRecords`, `extend`, `supportLines` | Scalar steps for the special case where the reference is the actual input. The compactness and support dimension bounds are inputs. |
 | [Pencils](Pencils.lean) | `collide`, `few`, `regular`, `propagate`, `cover` | Incidence arguments in §S5 after reduction to sets of lines. The reduction from qubit matrices remains a written proof. |
 | [SourceLayer](SourceLayer.lean) | `plane`, `projector`, `trace`, `spectral`, `rankBound` | Plane intersection, parity, trace, spectral and rank implications of the channel theorem. The mean-zero and Choi identifications are external. |
 | [Adaptive](Adaptive.lean) | `pair`, `assignment`, `mixture`, `ordered`, `weights`, `record`, `aggregate`, `score` | Paired projections, weights and record sum in the single-batch test. The simultaneous matrix reductions, split classification and quantum interpretation are external. |
@@ -34,7 +37,7 @@ Run from the repository root. With [elan](https://github.com/leanprover/elan) on
 python formal/check.py --std
 ```
 
-Sweep, Allocation, Labels and Pencils need only the standard library. For all nineteen, use [Mathlib v4.28.0](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365) with its dependencies and compiled modules. A full cache works. To fetch just the required modules in a fresh sibling directory, use the following commands in a POSIX shell.
+Sweep, Allocation, Labels and Pencils need only the standard library. For all twenty-two, use [Mathlib v4.28.0](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365) with its dependencies and compiled modules. A full cache works. To fetch just the required modules in a fresh sibling directory, use the following commands in a POSIX shell.
 
 ```sh
 git clone --depth 1 --branch v4.28.0 https://github.com/leanprover-community/mathlib4.git ../mathlib4
@@ -44,7 +47,8 @@ git clone --depth 1 --branch v4.28.0 https://github.com/leanprover-community/mat
     Mathlib.Data.Fintype.BigOperators Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity \
     Mathlib.Tactic.FieldSimp Mathlib.Tactic.NormNum Mathlib.Analysis.Complex.Basic \
     Mathlib.RingTheory.RootsOfUnity.Complex Mathlib.Analysis.SpecificLimits.Normed \
-    Mathlib.Data.Finset.Max Mathlib.Tactic.Ring Mathlib.Data.Nat.Find
+    Mathlib.Data.Finset.Max Mathlib.Tactic.Ring Mathlib.Data.Nat.Find \
+    Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.Topology.Order.Compact
 )
 python formal/check.py --mathlib ../mathlib4
 ```

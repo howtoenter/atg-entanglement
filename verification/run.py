@@ -35,6 +35,7 @@ from processing_check import verify_processing
 from source_layer import verify_layer
 from bridge_layouts import check_layouts
 from adaptive_bridge import verify_adaptive
+from bridge_moment import verify_moment
 from pair_measurements import verify_pairs
 from extraction import CZ, contract_rows, require
 
@@ -75,6 +76,7 @@ def main():
               "source_protection": verify_layer(args.full),
               "bridge_layouts": check_layouts(),
               "adaptive_bridge": verify_adaptive(args.full),
+              "bridge_moment": verify_moment(args.full),
               "pair_measurements": verify_pairs(args.full),
               "snapshot_formula": synthetic()}
     if args.reference:

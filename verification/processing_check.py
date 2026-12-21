@@ -10,7 +10,7 @@ from math import gcd
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path[:0] = [str(p) for p in Path(__file__).resolve().parents[:2]]
 import processing as p
 from routing import vector
 
@@ -176,7 +176,7 @@ def obstruction(n, y, single):
             if y == (1, 1, 1, 1, 0, 0):
                 return "qubit pencils"
         check(sum(n) == 4, ("unclassified small group", n, y))
-        return "charged to GHZ"
+        return "reference test needed"
     check(len(single) == 2, ("saturation case", n, y, single))
     order = permutation(single+tuple(i for i in range(4) if i not in single))
     a, b, c, s, t, l, j, f, g = image(n, order)[:9]
@@ -222,12 +222,6 @@ def forbidden(k):
                     continue
                 full = tuple(i for i in range(4) if yc[i] == original[i])
                 kind = obstruction(n, y, full)
-                if kind == "qubit pencils" and k == 3:
-                    check(all(p.dot(r, n[:3]+y+n[3:]) >= 0 for r in p.upper_prices(k, 3)[96:]),
-                          "four-reader surcharge")
-                if kind == "charged to GHZ" or (kind == "qubit pencils" and k == 4):
-                    check(k == 4 and all(p.dot(r, n[:3]+y+n[3:]) >= 0
-                                         for r in p.upper_prices(4)[96:]), "four-input surcharge")
                 result[kind] += 1
     return dict(sorted(result.items()))
 
@@ -266,7 +260,7 @@ def schedule(k, n, y, b, g, emit=False, d=2):
     t = r["period"]
     a, z, u = (Q(r[field]) for field in ("achieved", "upper", "unrestricted"))
     check(0 <= a <= z <= u and (a == z) == r["exact_rate"], "interval")
-    check((k == 4 and any(g)) or (k == 3 and d > 2 and g[-1]) or a == z, "unneeded gap")
+    check(a == z and r["converse"] == r["recipe_limit"], "complete rate formula")
     check(a*t == r["orders_in_period"], "orders")
     inputs, outputs = Counter(), Counter()
     for item in r["groups"]:
@@ -307,6 +301,8 @@ def bridge_ceiling():
 
 
 def verify_processing(full=False):
+    from price_tests import verify_tests
+    tests = verify_tests()
     sizes = columns()
     coverage = {str(k): list(cone(k)) for k in ((1, 2, 3, 4, 5) if full else (4,))}
     cases = {str(k): forbidden(k) for k in (2, 3, 4)}
@@ -333,7 +329,16 @@ def verify_processing(full=False):
         if k == 3:
             schedule(k, values[:3], values[3:9] if any(values[3:9]) else (1,)*6,
                      values[9:15], values[15:], d=3)
-    return {"recipe_sizes": sizes, "columns_and_rays": coverage, "obstruction_orbits": cases,
+    # Both extra families can be active on inventories containing GHZ sources.
+    for d in (2, 3, 4, 6, 17):
+        for k in (3, 4):
+            path = schedule(k, (2, 0, 0), (3, 2, 1, 0, 0, 0), (0, 0, 0, 1, 1, 1),
+                            (1, 0, 0, 0, 0), emit=d == 2, d=d)
+            matching = schedule(k, (2, 2, 1), (3, 2, 2, 2, 0, 0), (0,)*6,
+                                (0, 0, 0, 0, 1), emit=d == 2, d=d)
+            check(path["achieved"] == "11/12" and matching["achieved"] == "17/18"
+                  and path["unrestricted"] == matching["unrestricted"] == "1", "GHZ witnesses")
+    return {"reference_tests": tests, "recipe_sizes": sizes, "columns_and_rays": coverage, "obstruction_orbits": cases,
             "mixed_and_cluster_guarantees": ratios, "fixed_group_bounds": bridge_ceiling(),
             "generator_schedules": primitive, "random_periods": trials}
 

@@ -910,6 +910,114 @@
     "critical": 462
   },
   "bounded_groups": {
+    "reference_tests": {
+      "matching": {
+        "orbits": 47930,
+        "excess_order": [
+          "negative",
+          "zero",
+          "positive"
+        ],
+        "first_test": {
+          "conditional": [
+            0,
+            0,
+            21
+          ],
+          "double": [
+            0,
+            0,
+            26
+          ],
+          "no GHZ": [
+            0,
+            0,
+            37
+          ],
+          "reverse rank": [
+            0,
+            0,
+            10
+          ],
+          "single": [
+            0,
+            0,
+            26
+          ],
+          "tail": [
+            0,
+            0,
+            2
+          ],
+          "word": [
+            43132,
+            3097,
+            1579
+          ]
+        },
+        "tail": {
+          "slice spaces": 2
+        }
+      },
+      "path": {
+        "orbits": 175433,
+        "excess_order": [
+          "negative",
+          "zero",
+          "positive"
+        ],
+        "first_test": {
+          "column rank": [
+            4,
+            5,
+            4
+          ],
+          "conditional": [
+            0,
+            0,
+            17
+          ],
+          "double": [
+            1,
+            19,
+            92
+          ],
+          "no GHZ": [
+            0,
+            0,
+            120
+          ],
+          "reverse rank": [
+            0,
+            6,
+            27
+          ],
+          "single": [
+            45,
+            140,
+            283
+          ],
+          "tail": [
+            0,
+            10,
+            4
+          ],
+          "word": [
+            163147,
+            9375,
+            2134
+          ]
+        },
+        "tail": {
+          "Fourier blocks": 3,
+          "block determinant": 2,
+          "dual Gram": 3,
+          "phase contradiction": 4,
+          "phase masks": 1,
+          "short span": 1
+        }
+      }
+    },
     "recipe_sizes": [
       56,
       114,
@@ -958,10 +1066,10 @@
       },
       "4": {
         "Fourier rank": 20,
-        "charged to GHZ": 77,
         "conditional rank": 208,
         "one full site": 450,
         "qubit pencils": 1,
+        "reference test needed": 77,
         "restricted Fourier matrix": 14,
         "reverse cut": 1,
         "two full sites": 879,
@@ -1146,16 +1254,81 @@
       "402653185/536870914"
     ],
     "critical": {
-      "private_500": 441,
-      "private_2000": 1725,
-      "trusted_500": 437,
-      "interleaved_500": 495
+      "private_500": 428,
+      "private_2000": 1670,
+      "trusted_500": 424,
+      "interleaved_500": 492
     },
     "private_500_power_ppm_floor": [
       999999,
-      797956,
-      6
+      995366,
+      3106
     ]
+  },
+  "bridge_moment": {
+    "counts": {
+      "interpolation": 28,
+      "merged": 41
+    },
+    "nonzero_samples": {
+      "2": 68,
+      "3": 67,
+      "4": 69
+    },
+    "finite_schedules": {
+      "tiles": [
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          3,
+          4,
+          2
+        ],
+        [
+          4,
+          3,
+          2
+        ],
+        [
+          4,
+          4,
+          1
+        ]
+      ],
+      "orders": 1680
+    },
+    "digit_checks": 20514,
+    "joint_score": {
+      "critical_250": 187,
+      "private_pass_ppb_floor": 827319404,
+      "block_bits": 26,
+      "acceptance_tickets": [
+        512,
+        0,
+        256,
+        128,
+        192,
+        160,
+        176,
+        168,
+        172,
+        170,
+        171
+      ]
+    }
   },
   "pair_measurements": {
     "words": {
@@ -1165,14 +1338,14 @@
     "coin_wins": 39,
     "power_design": {
       "varying_common": {
-        "two_gate_ppm_max": 2551,
-        "first_trials": 627,
-        "required": 550
+        "two_gate_ppm_max": 4390,
+        "first_trials": 276,
+        "required": 240
       },
       "varying_independent": {
-        "two_gate_ppm_max": 3900,
-        "first_trials": 350,
-        "required": 311
+        "two_gate_ppm_max": 6453,
+        "first_trials": 186,
+        "required": 164
       },
       "fixed_common": {
         "two_gate_ppm_max": 4390,
@@ -1242,18 +1415,18 @@
       "private_500": [
         [
           500,
-          441,
+          428,
           999999
         ],
         [
           500,
-          441,
-          975557
+          428,
+          999919
         ],
         [
           500,
-          441,
-          2073
+          428,
+          114554
         ]
       ],
       "fixed_500": [

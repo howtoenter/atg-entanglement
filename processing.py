@@ -186,25 +186,14 @@ def _split(k, point):
 
 
 def upper_prices(k, dimension=2):
-    """Finite outer bounds. The schedule cone itself is dimension independent."""
+    """The same prices certify the converse in every supported dimension."""
     if type(dimension) is not int or dimension < 2:
         raise ValueError("choose an integer dimension of at least two")
-    if k not in (3, 4) or (k == 3 and dimension == 2):
-        return prices(k)
-    rows = list(prices(5))
-    for row in extensions(3):
-        if k == 4:
-            # One unit per shared label covers every unresolved excess.
-            row = row[:15] + tuple(x+1 for x in row[15:])
-        elif sum(row[3:9]) == -10:
-            # A possible excess of one needs two four-reader factors.
-            row = tuple(2*x for x in row[:-1]) + (2*row[-1]+1,)
-        rows.append(row)
-    return tuple(rows)
+    return prices(k)
 
 
 def solve(k, clusters, demand, stock=(0,)*6, ghz=(0,)*5, *, dimension=2):
-    """Produce a rate interval and a schedule attaining its lower endpoint."""
+    """Produce the exact reliable rate and a finite schedule attaining it."""
     n = _integer(clusters, 3)
     y = _integer(demand, 6)
     b = _integer(stock, 6)

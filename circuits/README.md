@@ -67,7 +67,7 @@ The wheel is available directly from [PyPI](https://pypi.org/project/qiskit-ibm-
 
 ## Fourteen ports, five sources
 
-The [bridge](bridge.qasm) converts two P clusters and stock BD, AD and BC into two AB pairs, two CD pairs and one AC pair. Qubits 0–2, 3–6, 7–9 and 10–13 belong to A, B, C and D in delivery order. The [letter](../paper/blocks.pdf) explains the filters and score in §§S7–S10. Each trial is one batch. Keep quantum memories from carrying inputs into later trials.
+The [bridge](bridge.qasm) converts two P clusters and stock BD, AD and BC into two AB pairs, two CD pairs and one AC pair. Qubits 0–2, 3–6, 7–9 and 10–13 belong to A, B, C and D in delivery order. The [letter](../paper/blocks.pdf) explains the filters and score in §§S7–S10. In the first protocol each trial is one batch. For a joint trial, use the separate procedure below. Keep quantum memories from carrying inputs into later trials.
 
 ```sh
 python processing.py 2 0 0 --stock BD=1 AD=1 BC=1 --target AB=2 CD=2 AC=1 --limit 5 --qasm bridge_check.qasm
@@ -84,10 +84,10 @@ Both 14-wire command lines default to a partition that can depend on the complet
 
 | Null | Ceiling before margin | Zero margin, 500 | Extra 0.01, 500 | Extra 0.01, 2,000 |
 | --- | --- | --- | --- | --- |
-| Varying groups | 5/6 | 437 | 441 | 1,725 |
+| Varying groups | 0.804738 rounded up | 424 | 428 | 1,670 |
 | Fixed partition chosen before measuring inputs, add `--fixed` | 0.804738 rounded up | 424 | 428 | 1,670 |
 
-Each entry is the minimum count for a one-sided 1% test, using either output score below. For the lower fixed threshold one needs evidence that the partition is fixed independently of the current quantum data. The `audit.py` Python functions take `adaptive=True` for the varying-group bridge. The `pair_test.py` functions take `fixed=False`. The CLI explicitly chooses varying groups by default on 14 wires.
+Each entry is the minimum count for a one-sided 1% test, using either output score below. The new bound in §S7 uses the same comparison state on every record and allows the partition to vary. Both flags now give the same conservative ceiling. The `audit.py` Python functions take `adaptive=True` for the varying-group bridge. The `pair_test.py` functions take `fixed=False`. The CLI explicitly chooses varying groups by default on 14 wires.
 
 1. Fix the sample size, score, alternative, error allowance and treatment of all losses. The 0.01 allowance is illustrative. Justify any additional conditional probability of a false pass. Account for testing several devices or placements.
 2. After relinquishment of the 14 input ports, an independent trusted controller applies a fresh secret uniform 12-bit layer. Keep the choice hidden throughout processing, including pulse timing and compiler logs. The logical circuit uses nine two-qubit gates before the handoff and ten within the laboratories. Each routed circuit has 15 and 13 CZ gates respectively. Use `--trusted` in place of `--private` in `audit.py`, or add `--trusted` to `pair_test.py`, only when the ideal input itself can be trusted.
@@ -113,6 +113,22 @@ The files must cover all 500 scheduled trials for these commands. Neither parser
 
 For the private version of the 6, 12 and 20-wire problems use `pair_test.py` with one independent letter per output pair in [audit.layout](../audit.py) order, and a uniform coin from 0 through $2^{m-1}-1$ for $m$ pairs. The key lengths are 3, 10 and 18 bits. The original restricted processor models still apply. In particular the 20-wire test uses fixed groups. This scorer always uses a predetermined sample size.
 
+### Joint trials on several bridge batches
+
+For a single test on $s$ batches, allow the groups of size at most four to mix any sources from all $s$ batches on the current trial. The no-side-information condition and all timing and loss rules apply to the *whole* trial, conditional on the earlier classical history. Predeclare the number of joint trials and the error allowance per joint trial. Do not pair earlier single-batch observations retrospectively.
+
+1. Relinquish all $14s$ ports at once. The private controller uses $14s-2$ fresh uniform secret bits. Only the BD link in copy zero is left untouched. Apply the full stabilizer average on each remaining source. Using a 12-bit layer on every batch would leave multiple links untouched. Use `--trusted` only for a trusted ideal joint input.
+2. Commit every output, endpoint, frame and flag before any basis is chosen. Draw $5s$ independent letters, copy zero first, using the order above within each copy. Record one word with the highest bit first. The rightmost 14 bits encode copy zero. A loss anywhere gives the single word `lost` for the entire trial.
+3. Use the CSV header `setting,record,coin`. With $m=5s$, draw one fresh independent uniform integer from 0 through $2^{m-1}-1$ after the measurements. Log the setting and coin even on losses. Count all wrong parities $j$ across the block. A nonlost trial passes if the coin is smaller than [`tickets(m, j)`](../pair_test.py).
+
+```sh
+python bridge_blocks.py 2 --model .0002 .003 .005 --margin .01 --trials 250
+python bridge_blocks.py 2 --sample offline_joint.qasm
+python bridge_blocks.py 2 --records joint.csv --trials 250 --margin .01
+```
+
+For two batches the exact ideal null ceiling is 2/3. At the illustrative allowance of 0.01 and a one-sided level of 1%, 187 passes in 250 joint trials suffice. This consumes the same number of inputs as 500 single trials. Under the stated logical noise model, single trials have slightly higher predicted power. The generated QASM includes private information for offline diagnosis only.
+
 ### Offline reproduction
 
 Use the data wheel above and Qiskit 2.6.3 with OpenQASM 3 support for the optional circuit checks.
@@ -122,10 +138,12 @@ python verification/bridge_layouts.py qiskit_ibm_runtime-0.53.0-py3-none-any.whl
 python verification/qiskit_grid.py
 python verification/qiskit_audit.py
 python verification/adaptive_bridge.py
+python verification/bridge_moment.py
 python verification/pair_measurements.py
+python verification/qiskit_blocks.py
 ```
 
-The [placement archive](../verification/bridge_layouts.json) has counts for the common basis and a nested `homogeneous` record for independent bases. Only 2,102 of 4,000 placements have admissible parameters. In the varying-group test the number with at least 90% predicted power changes from 0 to 8 at 500 trials and from 24 to 65 at 2,000. These placements overlap. The estimates assume a noise law, trusted control, fresh randomness and no penalty for switching bases. No hardware trials have been run.
+The [placement archive](../verification/bridge_layouts.json) has counts for the common basis and a nested `homogeneous` record for independent bases. Only 2,102 of 4,000 placements have admissible parameters. In the varying-group test the number with at least 90% predicted power changes from 15 to 61 at 500 single trials and from 75 to 254 at 2,000. Inflating all effective errors by 10% gives 5 and 39 at 500. These placements overlap. The estimates assume a noise law, trusted control, fresh randomness and no penalty for switching bases. No hardware trials have been run.
 
 ## Five clusters on twenty ports
 

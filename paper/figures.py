@@ -429,7 +429,11 @@ def bridge_power():
     import pair_test
     from witness import tail
 
-    p = Plot(1040, 455, "Modeled power for varying groups, 441 or more successes in 500 trials")
+    from bridge_blocks import critical, ceiling
+    target = critical(500, ceiling(1, Q(1, 100)))
+    if target is None:
+        raise ArithmeticError("unattainable critical count")
+    p = Plot(1040, 455, f"Modeled power for varying groups, {target} or more successes in 500 trials")
     p.text(8, 28, "Power at 500 trials", 26, INK, "start", 700)
     for x, hue, label in [(353, RUST, "Common basis"), (654, GREEN, "Independent bases")]:
         p.line(x, 21, x+52, 21, hue, 5)
@@ -444,16 +448,16 @@ def bridge_power():
     for x in range(0, 7001, 1000):
         v, y = xy(x, 0)
         p.line(v, 69, v, y, LIGHT, 1.8)
-        p.text(v, y+30, f"{x/10000:.1f}%", 21, GREY)
+        p.text(v, y+30, f"{(x+2000)/10000:.1f}%", 21, GREY)
     p.line(*xy(0, .9), *xy(7000, .9), GREY, 2, "6 6")
     p.text(1001, xy(0, .9)[1]+7, "90%", 20, GREY, "start")
     p.line(*xy(3000, 0), *xy(3000, 1), GREY, 2, "5 5")
     for method, hue in ((0, RUST), (1, GREEN)):
         curve = []
         for ppm in range(0, 7001, 50):
-            rates = (".0002", Q(ppm, 10**6), ".005")
+            rates = (".0002", Q(ppm+2000, 10**6), ".005")
             prob = pair_test.predict(14, *rates) if method else audit.predict(14, *rates, private=True)["mean"]
-            power = tail(441, 500, Q(int(prob*10**6), 10**6))
+            power = tail(target, 500, Q(int(prob*10**6), 10**6))
             curve.append(xy(ppm, float(power)))
         p.poly(curve, hue, 4.6)
         p.disk(*curve[60], 8, hue)

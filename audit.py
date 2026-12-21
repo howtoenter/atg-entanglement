@@ -8,9 +8,9 @@ In --optimized mode draw the six-wire settings from OPTIMIZED (90 tickets).
 For the private six-wire mode secretly sample one of eight Pauli layers
 before processing. For 12, 14 or 20 wires use a fresh uniform layer with
 two fewer key bits than wires. Use X,Y,Z uniformly in private mode.
-The 14-wire CLI defaults to varying groups. In the Python API use
-adaptive=True explicitly for this model. Never reveal the key to the
-processor. See circuits/README.md for assumptions.
+The 14-wire bound allows adaptive partitions. The fixed and adaptive
+flags record the chosen model and have the same threshold. Never reveal
+the key to the processor. See circuits/README.md for assumptions.
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ BASE = Path(__file__).resolve().parent/"circuits"
 FILES = {6: "ring.qasm", 12: "five_pairs.qasm", 14: "bridge.qasm", 20: "eight_pairs.qasm"}
 WEIGHTS = {"L": 2, "R": 2, "X": 1, "Y": 1, "Z": 1}
 BRIDGE_LIMIT = Q(804738, 1000000)  # (1+sqrt(2))/3 rounded up
-ADAPTIVE_LIMIT = Q(5, 6)  # Single 14-wire batch, record-dependent groups
+ADAPTIVE_LIMIT = BRIDGE_LIMIT  # The same bound holds for record-dependent groups.
 # Input checks in A,B,b,c,C,D order. Each integer pair is a parity
 # mask and desired parity. The last entry counts tickets out of fourteen.
 CHECKS = {
@@ -91,8 +91,7 @@ def ceiling(n, adaptive=False):
     low, high = 800000, 1000000
     while high-low > 1:
         m = (low+high)//2
-        above = ((7*m-5000000)**2 >= 3*10**12 if adaptive
-                 else 2*(7*m-5000000)**power >= 2000000**power)
+        above = 2*(7*m-5000000)**power >= 2000000**power
         if above:
             high = m
         else:
@@ -111,15 +110,18 @@ def bits(*qs):
     return sum(1 << i for i in qs)
 
 
-@lru_cache(maxsize=3)
-def protection(n):
+@lru_cache(maxsize=4)
+def protection(n, full_bridge=False):
     """Per-source (X,Z) generator masks, fixing the first port pointwise.
 
-    For the bridge the excluded port is on the BD pair on wires 5 and 12.
+    On the first bridge copy the excluded port is on BD, wires 5 and 12.
+    Use full_bridge=True on every other copy in the same joint block.
     The other experiments exclude wire 0 of the first cluster.
     """
     if n not in (12, 14, 20):
         raise ValueError("source protection requires 12, 14 or 20 wires")
+    if full_bridge and n != 14:
+        raise ValueError("the complete bridge mask requires 14 wires")
     rows = []
     for a, b, c, d in CLUSTERS[n]:
         if n != 14 and a == 0:
@@ -128,7 +130,8 @@ def protection(n):
             rows.append(((0, bits(a, b)), (0, bits(c, d)),
                          (bits(a, b), bits(d)), (bits(c, d), bits(a))))
     if n == 14:
-        for u, v in ((2, 13), (6, 9)):
+        pairs = ((2, 13), (6, 9)) + (((5, 12),) if full_bridge else ())
+        for u, v in pairs:
             rows.append(((bits(u, v), 0), (0, bits(u, v))))
     return tuple(rows)
 
@@ -156,10 +159,10 @@ def protected_gates(n, key):
 
 
 @lru_cache(maxsize=None)
-def layer_costs(n, mask):
+def layer_costs(n, mask, full_bridge=False):
     """Histogram of applied single-qubit gates hitting this Pauli support."""
     hist = {0: 1}
-    for gen in protection(n):
+    for gen in protection(n, full_bridge):
         result = Counter()
         for key in range(1 << len(gen)):
             x, z = _multiply(gen, key)
@@ -325,13 +328,15 @@ def operations(n, setting, key=None, line=False):
 
 
 @lru_cache(maxsize=None)
-def histogram(n, setting, key=None, line=False, average_layer=False, only=None):
+def histogram(n, setting, key=None, line=False, average_layer=False, only=None, full_bridge=False):
     """Exact support enumerator for the Walsh sum, including phase checks."""
     bases, checks = layout(n, setting)
     xm = bits(*(j for j, a in enumerate(bases) if a != "Z"))
     zm = bits(*(j for j, a in enumerate(bases) if a != "X"))
     if average_layer and (n == 6 or key is not None or not output_basis(n, setting)):
         raise ValueError("requested an incompatible key average")
+    if full_bridge and (not average_layer or n != 14):
+        raise ValueError("complete bridge masks require a 14-wire key average")
     gates = operations(n, setting, key, line)
     at = len(operations(n, "L")) if average_layer else -1
     out = Counter()
@@ -355,9 +360,9 @@ def histogram(n, setting, key=None, line=False, average_layer=False, only=None):
                 # At the source boundary the pulled-back observable is a
                 # stabilizer. The hidden Paulis change its noise cost only.
                 if any(((x & v).bit_count()+(z & u).bit_count()) % 2
-                       for group in protection(n) for u, v in group):
+                       for group in protection(n, full_bridge) for u, v in group):
                     raise ArithmeticError("hidden layer flips an honest check")
-                extra = layer_costs(n, x | z)
+                extra = layer_costs(n, x | z, full_bridge)
             name, qs = gates[k]
             u, v = 1 << qs[0], 1 << qs[-1]
             if not ((u | v) & (x | z)):
