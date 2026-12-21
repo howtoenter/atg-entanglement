@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 302" width="1150" height="302" role="img"><title>An adaptive Hadamard doubles the probability of optimal fidelity</title>
+<rect width="1150" height="302" fill="#ffffff"/>
+<text x="191.00" y="33.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="25" font-weight="700" text-anchor="middle">D reads a column flag</text>
+<text x="575.00" y="33.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="25" font-weight="700" text-anchor="middle">D conditions on the flag</text>
+<text x="966.00" y="33.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="25" font-weight="700" text-anchor="middle">D tests the row</text>
+<line x1="376.000" y1="15.000" x2="376.000" y2="288.000" stroke="#e6ecec" stroke-width="2"/>
+<line x1="775.000" y1="15.000" x2="775.000" y2="288.000" stroke="#e6ecec" stroke-width="2"/>
+<circle cx="46.000" cy="92.000" r="22" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="46.00" y="100.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="24" font-weight="700" text-anchor="middle">0</text>
+<text x="149.00" y="67.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">b = 0</text>
+<text x="149.00" y="101.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="29" font-weight="400" text-anchor="middle">|+⟩</text>
+<text x="283.00" y="67.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">b = 1</text>
+<text x="283.00" y="101.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="29" font-weight="400" text-anchor="middle">|0⟩</text>
+<line x1="322.000" y1="92.000" x2="422.000" y2="92.000" stroke="#51636c" stroke-width="2.2"/>
+<polyline fill="none" stroke="#51636c" stroke-width="2.2" stroke-linejoin="round" points="410.000,84.000 423.000,92.000 410.000,100.000"/>
+<circle cx="470.000" cy="92.000" r="24" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="470.00" y="100.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">I</text>
+<text x="567.00" y="101.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="29" font-weight="400" text-anchor="middle">|+⟩</text>
+<text x="670.00" y="101.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="29" font-weight="400" text-anchor="middle">|0⟩</text>
+<line x1="707.000" y1="92.000" x2="835.000" y2="92.000" stroke="#006961" stroke-width="2.2"/>
+<polyline fill="none" stroke="#006961" stroke-width="2.2" stroke-linejoin="round" points="823.000,84.000 836.000,92.000 823.000,100.000"/>
+<text x="980.00" y="99.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="25" font-weight="400" text-anchor="middle">Accept  0.1616</text>
+<text x="980.00" y="128.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">Reject  0.3384</text>
+<circle cx="46.000" cy="216.000" r="22" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="46.00" y="224.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="24" font-weight="700" text-anchor="middle">1</text>
+<text x="149.00" y="191.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">b = 0</text>
+<text x="149.00" y="225.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="29" font-weight="400" text-anchor="middle">|0⟩</text>
+<text x="283.00" y="191.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="middle">b = 1</text>
+<text x="283.00" y="225.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="29" font-weight="400" text-anchor="middle">|+⟩</text>
+<line x1="322.000" y1="216.000" x2="422.000" y2="216.000" stroke="#51636c" stroke-width="2.2"/>
+<polyline fill="none" stroke="#51636c" stroke-width="2.2" stroke-linejoin="round" points="410.000,208.000 423.000,216.000 410.000,224.000"/>
+<circle cx="470.000" cy="216.000" r="24" stroke="#006961" stroke-width="2" fill="#006961"/>
+<text x="470.00" y="224.00" fill="#ffffff" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">H</text>
+<text x="567.00" y="225.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="29" font-weight="400" text-anchor="middle">|+⟩</text>
+<text x="670.00" y="225.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="29" font-weight="400" text-anchor="middle">|0⟩</text>
+<line x1="707.000" y1="216.000" x2="835.000" y2="216.000" stroke="#006961" stroke-width="2.2"/>
+<polyline fill="none" stroke="#006961" stroke-width="2.2" stroke-linejoin="round" points="823.000,208.000 836.000,216.000 823.000,224.000"/>
+<text x="980.00" y="223.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="25" font-weight="400" text-anchor="middle">Accept  0.1616</text>
+<text x="980.00" y="252.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">Reject  0.3384</text>
+<line x1="24.000" y1="158.000" x2="1128.000" y2="158.000" stroke="#e6ecec" stroke-width="1.6"/>
+<text x="192.00" y="136.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="20" font-weight="400" text-anchor="middle">Measured flag = 0</text>
+<text x="192.00" y="260.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="20" font-weight="400" text-anchor="middle">Measured flag = 1</text>
+<text x="612.00" y="136.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="20" font-weight="400" text-anchor="middle">Same ordered states</text>
+<text x="612.00" y="260.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="20" font-weight="400" text-anchor="middle">Same ordered states</text>
+</svg>

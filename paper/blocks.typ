@@ -917,7 +917,7 @@ $
  d^(-max(0,5M-floor(9N/2))) <= V_(N,M)
    <= d^(-max(0,5M-9N/2)) .
 $
-The bounds agree for even $N$ and whenever $10M<=9N$. For $k=3,4$ the upper bound is also attained for all $N$ in square dimensions. Thus for $M/N -> R$ the exact exponent $-log_d(V_(N,M))/N$ tends to $max(0,5R-9/2)$.
+The bounds agree for even $N$ and whenever $10M<=9N$. At $k=2$ the lower bound is always exact (#source("paper/gap.pdf")[companion paper, S15]). For $k=3,4$ the upper bound is also attained for all $N$ in square dimensions. Thus for $M/N -> R$ the exact exponent $-log_d(V_(N,M))/N$ tends to $max(0,5R-9/2)$.
 
 #pagebreak()
 == One comparison state for every partition
@@ -1019,7 +1019,7 @@ For $d=h^2$ and $k>=3$, one can implement a half-pair loss on a single batch. Us
 + At $D$ the two digits and the $C D$ label $j$ are available. Apply the diagonal phase $chi(-i j)$, measure the digits in Fourier bases and correct their linear phases on the original digits. The full $A B,C D$ pairs remain. This requires no factorization of the cyclic character.
 + Swap the two unused rank-$h$ links into one more $A B$ pair. Embed it in the first $h$ levels of a requested pair, contributing squared fidelity $h/d=1/sqrt(d)$.
 
-When $N$ is odd and $10M>9N$, the $5 max(N-M,0)$ unneeded positions fit within the $floor(N/2)$ double-batch losses. Thus the half-pair can always be used on the remaining single batch. This attains the upper bound. The odd-batch value in nonsquare dimension is left open.
+When $N$ is odd and $10M>9N$, the $5 max(N-M,0)$ unneeded positions fit within the $floor(N/2)$ double-batch losses. Thus the half-pair can always be used on the remaining single batch. This attains the upper bound. For $k=3,4$ in nonsquare dimension the exact odd-batch value above the rate threshold is open. In this regime an unrestricted three-source protocol strictly improves on the integer lower bound by using the construction of #source("paper/gap.pdf")[the companion paper, S14] on $P+A D+B D$. In prime dimension the integer lower bound is optimal for stabilizer processing. Indeed S1 of that paper forces each nonzero stabilizer record into a deterministic protocol with the same partition, and its squared fidelity is a power of $1/d$.
 
 #pagebreak()
 = S7b. A bound using only cluster dephasing

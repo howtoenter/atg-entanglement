@@ -2,6 +2,7 @@
 
 | Manuscript | Source | Main dependency |
 | --- | --- | --- |
+| [A sharp five-T threshold for distributed stabilizer conversion](gap.pdf) | [Typst](gap.typ) | Four-page letter and technical supplement. S1–S5 give the network-independent bounds. S6–S8 analyze eight input qubits. S9–S12 study unrestricted operations and S13–S15 give the inventory formula and an exact two-source bound for the bridge. S16–S17 cover the test, checks and literature. |
 | [Five sources suffice for four-party Bell routing](blocks.pdf) | [Typst](blocks.typ) | The four-page letter uses the unrestricted theorem below. Sections S1–S6 classify rates with bounded groups. S7 gives a record-dependent test on one 14-qubit batch. S8–S10 cover secret control, optimal homogeneous verification and two routed circuits. |
 | [Exact Bell routing on four-party networks](routing.pdf) | [Typst](routing.typ) | Sections 4–6 give finite constructions and two integer certificates. Section 7 gives a separable converse with an elementary Fourier alternative to analytic interpolation. Sections 8–10 treat catalysts, group size and sharp throughput comparisons. |
 | [Three hidden bits for a six-qubit test of joint processing](audit.pdf) | [Typst](audit.typ) | The spin form, explicit restricted decoders, and a Choi eigenvalue bound give a sharp intervention cost. Section 6 optimizes interleaved source checks. Sections 7–8 include the assumptions underlying all power predictions. |
@@ -10,16 +11,18 @@
 | [Full-rate extraction from weighted shared indices by exact local maps](extraction.pdf) | [Typst](extraction.typ) | The finite construction and the three-copy obstruction have direct proofs. The shorter spectral explanation uses arithmetic tensor geometry. |
 | [A fidelity bound for stabilizer states from arithmetic tensor geometry](main.pdf) | [Typst](main.typ) | This uses recent preprint results. Section 3 specifies the imported spectral input and the changes to the argument. |
 
-All seven are AI-generated research drafts, open for independent checking. Each contains its own definitions, version-specific references and a statement of what is machine checked.
+All eight are AI-generated research drafts, open for independent checking. Each contains its own definitions, version-specific references and a statement of what is machine checked.
 
-See the [claim-by-claim literature comparison](priority.md) and the [Chinese impact assessment](impact.zh-CN.md) for the routing, group-size and verification claims.
+See the [claim-by-claim literature comparison](priority.md) and the [Chinese impact assessment](impact.zh-CN.md) for the stabilizer, routing, group-size and verification claims.
 
 ## Rebuild
 
-Run these commands from the repository root. The checked-in SVG figures have a standard-library generator. One uses the checked-in [offline study](../verification/snapshots.json). The documents use Libertinus Serif and were built with Typst 0.15.1 via the Python package `typst==0.15.2`.
+Run these commands from the repository root. The checked-in SVG figures have standard-library generators. One uses the checked-in [offline study](../verification/snapshots.json). The documents use Libertinus Serif and were built with Typst 0.15.1 via the Python package `typst==0.15.2`.
 
 ```sh
 python paper/figures.py
+python paper/gap_figures.py
+typst compile paper/gap.typ paper/gap.pdf
 typst compile paper/blocks.typ paper/blocks.pdf
 typst compile paper/routing.typ paper/routing.pdf
 typst compile paper/audit.typ paper/audit.pdf

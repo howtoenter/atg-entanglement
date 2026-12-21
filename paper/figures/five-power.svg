@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 421" width="1080" height="421" role="img"><title>Modeled power to reject the four-resource-qubit null in 2,000 attempts</title>
+<rect width="1080" height="421" fill="#ffffff"/>
+<text x="86.00" y="27.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="start">Power</text>
+<line x1="88.000" y1="334.000" x2="1028.000" y2="334.000" stroke="#e6ecec" stroke-width="1.7"/>
+<text x="68.00" y="341.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="end">0</text>
+<line x1="88.000" y1="264.250" x2="1028.000" y2="264.250" stroke="#e6ecec" stroke-width="1.7"/>
+<text x="68.00" y="271.25" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="end">0.25</text>
+<line x1="88.000" y1="194.500" x2="1028.000" y2="194.500" stroke="#e6ecec" stroke-width="1.7"/>
+<text x="68.00" y="201.50" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="end">0.5</text>
+<line x1="88.000" y1="124.750" x2="1028.000" y2="124.750" stroke="#e6ecec" stroke-width="1.7"/>
+<text x="68.00" y="131.75" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="end">0.75</text>
+<line x1="88.000" y1="55.000" x2="1028.000" y2="55.000" stroke="#e6ecec" stroke-width="1.7"/>
+<text x="68.00" y="62.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="end">1</text>
+<line x1="88.000" y1="334.000" x2="88.000" y2="340.975" stroke="#17333d" stroke-width="1.5"/>
+<text x="88.00" y="367.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">0.0%</text>
+<line x1="276.000" y1="334.000" x2="276.000" y2="340.975" stroke="#17333d" stroke-width="1.5"/>
+<text x="276.00" y="367.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">0.1%</text>
+<line x1="464.000" y1="334.000" x2="464.000" y2="340.975" stroke="#17333d" stroke-width="1.5"/>
+<text x="464.00" y="367.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">0.2%</text>
+<line x1="652.000" y1="334.000" x2="652.000" y2="340.975" stroke="#17333d" stroke-width="1.5"/>
+<text x="652.00" y="367.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">0.3%</text>
+<line x1="840.000" y1="334.000" x2="840.000" y2="340.975" stroke="#17333d" stroke-width="1.5"/>
+<text x="840.00" y="367.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">0.4%</text>
+<line x1="1028.000" y1="334.000" x2="1028.000" y2="340.975" stroke="#17333d" stroke-width="1.5"/>
+<text x="1028.00" y="367.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">0.5%</text>
+<line x1="88.000" y1="55.000" x2="88.000" y2="334.000" stroke="#17333d" stroke-width="1.8"/>
+<line x1="88.000" y1="334.000" x2="1028.000" y2="334.000" stroke="#17333d" stroke-width="1.8"/>
+<line x1="652.000" y1="334.000" x2="652.000" y2="55.000" stroke="#51636c" stroke-width="1.8" stroke-dasharray="5 6"/>
+<line x1="231.000" y1="19.000" x2="274.000" y2="19.000" stroke="#51636c" stroke-width="4.5"/>
+<text x="287.00" y="26.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="start">All attempts</text>
+<polyline fill="none" stroke="#51636c" stroke-width="4" stroke-linejoin="round" points="88.000,138.008 106.800,143.418 125.600,148.967 144.400,154.623 163.200,160.388 182.000,166.239 200.800,172.157 219.600,178.125 238.400,184.138 257.200,190.154 276.000,196.180 294.800,202.185 313.600,208.153 332.400,214.067 351.200,219.920 370.000,225.677 388.800,231.344 407.600,236.895 426.400,242.319 445.200,247.603 464.000,252.747 482.800,257.730 501.600,262.545 520.400,267.186 539.200,271.646 558.000,275.921 576.800,280.015 595.600,283.919 614.400,287.631 633.200,291.152 652.000,294.484 670.800,297.633 689.600,300.597 708.400,303.380 727.200,305.986 746.000,308.421 764.800,310.693 783.600,312.806 802.400,314.765 821.200,316.576 840.000,318.248 858.800,319.790 877.600,321.206 896.400,322.503 915.200,323.689 934.000,324.772 952.800,325.756 971.600,326.650 990.400,327.460 1009.200,328.192 1028.000,328.852"/>
+<circle cx="652.000" cy="294.484" r="7.5" stroke="#ffffff" stroke-width="2" fill="#51636c"/>
+<line x1="496.000" y1="19.000" x2="539.000" y2="19.000" stroke="#a44929" stroke-width="4.5"/>
+<text x="552.00" y="26.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="start">Five T, grid</text>
+<polyline fill="none" stroke="#a44929" stroke-width="4" stroke-linejoin="round" points="88.000,98.375 106.800,101.231 125.600,104.197 144.400,107.280 163.200,110.471 182.000,113.766 200.800,117.168 219.600,120.670 238.400,124.269 257.200,127.958 276.000,131.735 294.800,135.593 313.600,139.527 332.400,143.537 351.200,147.605 370.000,151.732 388.800,155.916 407.600,160.146 426.400,164.413 445.200,168.713 464.000,173.037 482.800,177.384 501.600,181.736 520.400,186.098 539.200,190.457 558.000,194.806 576.800,199.138 595.600,203.447 614.400,207.733 633.200,211.983 652.000,216.192 670.800,220.353 689.600,224.462 708.400,228.519 727.200,232.513 746.000,236.440 764.800,240.301 783.600,244.081 802.400,247.788 821.200,251.417 840.000,254.957 858.800,258.414 877.600,261.781 896.400,265.057 915.200,268.244 934.000,271.336 952.800,274.333 971.600,277.234 990.400,280.042 1009.200,282.754 1028.000,285.373"/>
+<circle cx="652.000" cy="216.192" r="7.5" stroke="#ffffff" stroke-width="2" fill="#a44929"/>
+<line x1="741.000" y1="19.000" x2="784.000" y2="19.000" stroke="#006961" stroke-width="4.5"/>
+<text x="797.00" y="26.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="start">Heralded rotations</text>
+<polyline fill="none" stroke="#006961" stroke-width="4" stroke-linejoin="round" points="88.000,55.157 106.800,55.195 125.600,55.242 144.400,55.299 163.200,55.368 182.000,55.452 200.800,55.553 219.600,55.675 238.400,55.820 257.200,55.992 276.000,56.195 294.800,56.434 313.600,56.713 332.400,57.038 351.200,57.415 370.000,57.850 388.800,58.349 407.600,58.920 426.400,59.571 445.200,60.308 464.000,61.141 482.800,62.077 501.600,63.125 520.400,64.294 539.200,65.594 558.000,67.031 576.800,68.613 595.600,70.353 614.400,72.254 633.200,74.327 652.000,76.577 670.800,79.008 689.600,81.632 708.400,84.446 727.200,87.458 746.000,90.666 764.800,94.079 783.600,97.689 802.400,101.504 821.200,105.512 840.000,109.708 858.800,114.099 877.600,118.671 896.400,123.413 915.200,128.319 934.000,133.387 952.800,138.592 971.600,143.929 990.400,149.377 1009.200,154.936 1028.000,160.584"/>
+<circle cx="652.000" cy="76.577" r="7.5" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="550.00" y="410.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="400" text-anchor="middle">Two-qubit Pauli fault probability per gate</text>
+</svg>

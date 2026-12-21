@@ -37,6 +37,8 @@ from bridge_layouts import check_layouts
 from adaptive_bridge import verify_adaptive
 from bridge_moment import verify_moment
 from pair_measurements import verify_pairs
+from magic import verify_magic
+from gap import verify_gap
 from extraction import CZ, contract_rows, require
 
 
@@ -78,6 +80,8 @@ def main():
               "adaptive_bridge": verify_adaptive(args.full),
               "bridge_moment": verify_moment(args.full),
               "pair_measurements": verify_pairs(args.full),
+              "magic_threshold": verify_magic(args.full),
+              "small_network": verify_gap(args.full),
               "snapshot_formula": synthetic()}
     if args.reference:
         saved = json.loads((HERE/"report.json").read_text(encoding="utf8"))

@@ -4,13 +4,66 @@ Start with a design that matches what can actually be trusted. The measurement v
 
 | Intended question | Inputs and assumptions | Circuit | Study |
 | --- | --- | --- | --- |
+| Can a stabilizer task benefit from five T states? | Eight data qubits with trusted handoff, verified locality, independent settings and a fixed sampling rule | [Ten-wire grid](five_grid.qasm) | [Five-T threshold](../paper/gap.pdf), §§S6, S16 |
 | Did both B and C need joint operations on their ports? | Six delivered qubits in an arbitrary state, with a trusted verifier and no additional quantum side information | [Ring](ring.qasm) or [line](line.qasm) | [Six-port paper](../paper/audit.pdf), §§1–6 |
 | Were four-source groups enough if each record could use a different partition? | Fourteen ports, private control or trusted source and fresh independent settings | [Bridge](bridge.qasm) | [Group size](../paper/blocks.pdf), §§S7–S10 |
 | Was processing in fixed groups of at most four sources enough? | Five independent clusters, trusted preparations or randomly interleaved input checks | [Eight pairs](eight_pairs.qasm) | [Routing](../paper/routing.pdf), §9 |
 | Did more than two laboratories mix their sources? | Three different cluster assignments with a trusted preparation or input checks | [Five pairs](five_pairs.qasm) | [Distillation](../paper/activation.pdf), §7 |
 | Can three identical assignments supply four pairs exactly on some records? | Three identically assigned clusters | [Postselected](cluster.qasm) | [LOCC](../paper/locc.pdf) |
 
-Only the last row uses postselection. The tests in the first four rows count all scheduled trials, including loss and failure. In all designs the processor must lock its output, port assignment and classical frame before the verifier chooses the output basis. A static circuit file does not enforce timing, trusted measurements, isolation or secrecy. A compiler with the entire circuit in view might change the common prefix or reveal later choices.
+The first row has both heralded and all-attempt variants. The final row uses postselection. The other four count every scheduled trial, including loss and failure. In all designs the processor must lock its output, port assignment and classical frame before the verifier chooses the output basis. A static circuit file does not enforce timing, trusted measurements, isolation or secrecy. A compiler with the entire circuit in view might change the common prefix or reveal later choices.
+
+## Eight input ports and a magic budget
+
+Read [the four-page letter and S16](../paper/gap.pdf) for the state definitions and sampling proof. The data wires at A, B, C, D are 0–1, 2–3, 4 and 5–7 respectively. All helper wires are local and start in zero. The first barrier marks handoff. Count both T and inverse T as one. Gate counts include preparation and exclude the verifier.
+
+| Processor | Wires | Two-qubit gates | Ready event | Ideal conditional pass probability |
+| --- | ---: | ---: | --- | ---: |
+| [Five T gates on a grid](five_grid.qasm) | 10 | 14 | `f[3] = 0` | 0.773459 |
+| [Explicit injection of five states](five_t.qasm) | 13 | 16 | `f[5] = 0` | 0.773459 |
+| [Heralded rotations](herald.qasm) | 12 | 19 | `f[5] = 0` | 0.795082 |
+| [Deterministic rotations](eight.qasm) | 11 | 17 | Every attempt | 0.732051 |
+
+![Ten active grid sites, including helpers 8 and 9](../paper/figures/five-grid.svg)
+
+### Choose the claim and sampling rule
+
+The default null allows four arbitrary additional local qubits, with arbitrary entanglement inside a laboratory, and otherwise local stabilizer processing with classical communication. The same pass ceiling of 2/3 applies if only two laboratories have access to operations beyond that class. The eight-port result also rules out a protocol in which at least one of A, B and D is stabilizer on every fine record, even if the choice depends on that record.
+
+Use `--ceiling five-t` for a different null, allowing up to five standard T states. The ceiling before the margin is about 0.773459 for ready trials and 0.701184 when counting every attempt. The five-T processors attain the former in the ideal model. Testing for a violation of their own ceiling with those processors would have little power. The rotation circuits have a different budget.
+
+- Predeclare the ceiling, one-sided significance level of 1%, error allowance and number of trials. A heralded test also fixes an attempt cap. Take the first required ready trials. If the cap is reached first, return no rejection. The guarantee is unconditional, including incomplete runs. Do not condition on acquiring enough trials.
+- Use independent fresh quantum inputs. Enforce isolation of the laboratories after handoff, including classical control and hidden ancillas. No other quantum access or retained entanglement or magic between trials is allowed. For an arbitrary source on the specified eight ports, apply the secret Pauli layer `eight.secret_layer(key)` with a fresh uniform eight-bit key before processing. Keep the control confidential. A trusted source prepared exactly as specified can omit the layer.
+- Commit the flags, output identities, state and Pauli frame before drawing verifier choices. Independently choose X, Y or Z uniformly for each pair (0,2), (1,3), (4,5). Check equal signs for X and Z and opposite signs for Y. Draw an independent uniform integer from 0 to 3. For 0, 1, 2, 3 missed checks, pass if this integer is below 4, 0, 2, 1 respectively. The pass probability is $(1+2F)/3$. The verifier needs trusted local readout.
+- Justify the allowance as an upper bound on any conditional pass inflation, given the earlier history and readiness. Calibration averaged over all attempts may fail to do this. Reserve independent calibration data, record every flag and log all attempts in order. A readiness announcement followed by any loss scores zero. The illustrative 0.01 below has no experimental certification.
+
+### Reproduction and records
+
+```sh
+python eight.py --design --grid --attempts 6000 --trials 1800 --margin .01
+python eight_noise.py --grid --attempts 6000 --trials 1800 --margin .01 --model .0002 .003 .005
+python eight.py --design --five-t --attempts 1100 --trials 300 --margin .01
+python eight_noise.py --attempts 2000 --trials 900 --margin .01 --model .0002 .003 .005
+python eight.py --design --trials 2000 --margin .01 --ceiling five-t
+python eight.py --sample offline.qasm --grid
+```
+
+The first design requires 1,265 passes and gives predicted power 0.91519 with the indicated noise. The third command uses ideal gates and needs 223 passes. The fourth gives the rotation example with power 0.92267. The fifth counts all attempts. The sample in the last command includes private choices for offline checks. **Never give that complete sample to the processor under test.**
+
+For a heralded log use `python eight.py --records attempts.csv --attempts 6000 --trials 1800 --margin .01` with the predeclared cap, count, allowance and null. Use neither `--grid` nor `--five-t` when scoring. The file uses six corrected bits in order q5 through q0. The following is a format example with a pre-readiness skip, a measurement and a post-readiness loss.
+
+```csv
+setting,record,coin
+,skip,
+ZZZ,000000,0
+XYZ,lost,3
+```
+
+Stop logging for the test at the required count or cap, whichever comes first. For an all-attempt test omit `--attempts`, preassign fresh independent verifier choices after each commitment or failure, and enter failures as `lost`. Archive raw records separately from the scoring file. The software cannot verify a causal order or authenticate calibration.
+
+![Modeled power at 2,000 attempts against the four-qubit ceiling](../paper/figures/five-power.svg)
+
+The model includes independent, uniform nonidentity Pauli faults per gate, independent readout flips including feed-forward, and the private pulse layer averaged over all 256 masks by default. Use `--trusted` only for the trusted-source calculation without that layer. These numbers omit delays, coherent errors, leakage, crosstalk, extra routing and compilation. See [reverse propagation](../eight_noise.py), [forward density matrices](../verification/eight_density.py) and [Qiskit state-vector checks](../verification/qiskit_eight.py). There were no hardware runs.
 
 ## Six ports, arbitrary source
 

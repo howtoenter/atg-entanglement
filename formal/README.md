@@ -4,6 +4,11 @@ The files use Lean 4.28.0. They encode selected finite mathematical statements. 
 
 | File | Main results | Scope |
 | --- | --- | --- |
+| [FiveT](FiveT.lean) | `rows`, `excess`, `visible`, `siblings`, `tree`, `sharp`, `knee` | Given the five-row list and its sign patterns in gap S4–S5, bounds the contributions from both sides of a logical measurement, proves the scalar adaptive bound and checks the equality constants. The census and circuit reduction are external. |
+| [ParityNorm](ParityNorm.lean) | `identity`, `interior`, `quadratic`, `optimize`, `bound` | Parity tensor identity, scalar estimates and optimization used in gap S10 after reducing to the two cases. |
+| [StockWeights](StockWeights.lean) | `coefficient`, `aligned`, `zeroEnd`, `infEnd`, `endpoint`, `crossed` | Scalar bound on two choices of permutations for gap S11. The operator reductions precede these estimates. |
+| [Triangles](Triangles.lean) | `equalize`, `smooth`, `parameter`, `factor`, `lower`, `compensate`, `vertex` | Four-vertex estimate of gap S12 assuming the two geometric mean bounds and ordered normalization. The correspondence of directed edges with tensor indices is external. |
+| [IntegerRank](IntegerRank.lean) | `pair`, `flat`, `cubic`, `rounded` | Finite-simplex argument and the integer improvement to the singular-value estimate in gap S13. |
 | [Sweep](Sweep.lean) | `index_product`, `one_free`, `score_strict`, `unique_sweep` | Index arithmetic, complementary choices and a finite ordered sweep. |
 | [Allocation](Allocation.lean) | `lower`, `attain`, `deterministic` | The integer allocation problem behind the deterministic fidelity formula, including the construction at equality. |
 | [Extraction](Extraction.lean) | `kernel`, `prepend`, `binary_extraction`, `bit_counts`, `pure_binary` | The rational interpolation identity, codebook sizes, composition, resource counts and the binary extraction after supplying the seed from source copies. |
@@ -37,7 +42,7 @@ Run from the repository root. With [elan](https://github.com/leanprover/elan) on
 python formal/check.py --std
 ```
 
-Sweep, Allocation, Labels and Pencils need only the standard library. For all twenty-two, use [Mathlib v4.28.0](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365) with its dependencies and compiled modules. A full cache works. To fetch just the required modules in a fresh sibling directory, use the following commands in a POSIX shell.
+Sweep, Allocation, Labels and Pencils need only the standard library. For all twenty-seven, use [Mathlib v4.28.0](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365) with its dependencies and compiled modules. A full cache works. To fetch just the required modules in a fresh sibling directory, use the following commands in a POSIX shell.
 
 ```sh
 git clone --depth 1 --branch v4.28.0 https://github.com/leanprover-community/mathlib4.git ../mathlib4
@@ -47,6 +52,7 @@ git clone --depth 1 --branch v4.28.0 https://github.com/leanprover-community/mat
     Mathlib.Data.Fintype.BigOperators Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity \
     Mathlib.Tactic.FieldSimp Mathlib.Tactic.NormNum Mathlib.Analysis.Complex.Basic \
     Mathlib.RingTheory.RootsOfUnity.Complex Mathlib.Analysis.SpecificLimits.Normed \
+    Mathlib.Data.Real.Sqrt Mathlib.Tactic.LinearCombination \
     Mathlib.Data.Finset.Max Mathlib.Tactic.Ring Mathlib.Data.Nat.Find \
     Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.Topology.Order.Compact
 )

@@ -4,7 +4,33 @@
 
 [Literature comparison](paper/priority.md) · [Experiment guide](circuits/README.md) · [Snapshot study](verification/snapshots.json)
 
-Seven AI-generated research manuscripts, updated 22 December 2026. They are open for independent review. The circuit studies combine exact checks, ideal simulation and stated error models. No priority claim has been established.
+Eight AI-generated research manuscripts, updated 22 December 2026. They are open for independent review. The circuit studies combine exact checks, ideal simulation and stated error models. No priority claim has been established.
+
+## Can five T gates help if both endpoints are stabilizer states?
+
+[The new letter and proofs](paper/gap.pdf) consider arbitrary distributed pure stabilizer inputs and targets. The baseline permits local Clifford gates, stabilizer ancillas, Pauli measurements and adaptive classical messages. Let $F_0$ be its best deterministic squared fidelity. Even after selecting measurement records, four extra qubits in arbitrary local states cannot beat $F_0$. The qubits may be entangled within a laboratory. Shared magic or additional shared entanglement is excluded.
+
+![Eight input qubits, three requested pairs and the five-T gain as a function of delivery probability](paper/figures/five-gain.svg)
+
+With at most five standard T states, the ratio of conditional fidelity to $F_0$ is at most $(5+3\sqrt{2})/7$. At this gain the delivery probability cannot exceed $(4-\sqrt{2})/8$. A cluster and two stock pairs attain both bounds. The four laboratories seek two AB pairs and one CD pair.
+
+| Budget on this input | Conditional squared fidelity | Delivery probability |
+| --- | ---: | ---: |
+| Stabilizer processing | 0.500000 | 1 |
+| Five T gates, best selected outputs | 0.660189 | 0.323223 at most, attained |
+| Five T gates, all attempts | at most 0.551777 | 1 |
+| Continuous rotations, three stages | 0.598076 | 1 |
+| Arbitrary local filters | supremum 0.750000 | the exhibited sequence tends to zero |
+
+Any improvement in this example needs nonstabilizer maps at A, B and D on the same refined record. For **any** pure stabilizer conversion in prime dimension, granting arbitrary operations to only two laboratories gives no improvement. The [ten-wire grid circuit](circuits/five_grid.qasm) uses five phase gates and fourteen nearest-neighbor two-qubit gates, including preparation.
+
+```sh
+python stabilizer_gap.py 1 1 1 2 1
+python eight.py --design --grid --trials 1800 --attempts 6000 --margin .01
+python eight_noise.py --grid --model .0002 .003 .005 --trials 1800 --attempts 6000 --margin .01
+```
+
+The last two commands test the **four-qubit** ceiling with a five-T circuit. In this design the first 1,800 ready trials must give at least 1,265 passes. Fewer ready trials within 6,000 attempts give no rejection. The model predicts 91.5% power. The one-percentage-point allowance is illustrative and requires independent justification. See the [experimental protocol](circuits/README.md) for timing, privacy and calibration.
 
 ## How many sources have to interact?
 
@@ -77,6 +103,7 @@ This probability is optimal if classical messages between the two links are rest
 
 | Question | Result in the draft | Where to look |
 | --- | --- | --- |
+| Can local magic help between pure stabilizer states? | The first advantage needs five local resource qubits and three active laboratories. Five standard T states achieve the sharp gain and optimal probability at that gain. | [Five-T threshold, Theorems 1–2](paper/gap.pdf) |
 | What does limiting group size cost? | Five sources always suffice. At four, the sharp worst-case loss is 10% in general and 6.25% with clusters alone. For a 14-qubit example the decay exponent is exact at every output rate, even for varying groups. | [Group size, Theorems 1–5](paper/blocks.pdf) |
 | Which links are achievable? | Sharp fidelity exponent and finite attaining schedules. Cuts can overstate throughput by a factor of two. With the best total-yield constraint the worst factor is still 3/2. | [Routing, Theorems 1–3 and 8](paper/routing.pdf) |
 | Can one certify joint processing without trusting the input? | A sharp three-bit intervention cost and an optimal input inspection strategy for the stated six-port test. | [Audit, Theorems 1–5](paper/audit.pdf) |
@@ -151,7 +178,8 @@ python verification/cluster.py
 - The [routing simulator](verification/routing_exact.py) checks 3,492 nonzero records across 267 template vectors and 13,133 more in 93 tests involving expanded inputs and padding. The [source-check test](verification/optimal_audit.py) enumerates all 64 stabilizer labels and checks the seven adverse directions.
 - Optional numerical checks use Qiskit 2.6.3 with the QASM importer and SciPy 1.18.1. Run `python verification/qiskit_routing.py`, `python verification/qiskit_audit.py` and `python verification/scipy_routing.py`. The last script compares 4,400 independently formulated linear programs against the rational results.
 - The [group-size calculation](verification/processing_check.py) checks 323 physical columns and the finite obstruction lists. Run [Normaliz](verification/normaliz_check.py) independently from the starting inequalities. The [price checks](verification/price_tests.py) reduce two finite lists to their analytic cases. See the [bridge estimates](verification/bridge_moment.py), [one-branch examples](verification/adaptive_bridge.py) and [measurement checks](verification/pair_measurements.py). Run `python verification/qiskit_grid.py` for both grids and `python verification/qiskit_blocks.py` for the joint test.
-- [Twenty-two Lean files](formal/README.md) cover selected mathematical statements, including polynomial interpolation. See the file-level descriptions for the many parts that remain written proofs.
+- [Two exact enumerations](paper/gap.pdf) compare stabilizer codes and rays on five resource qubits. [Pauli enumeration](verification/magic.py) is in the main suite. Run `python verification/five_basis.py` with NumPy to recompute the 31,990,464 cases in the graph eigenbasis. [Inventory and readout checks](verification/gap.py) include 32,768 order vectors and 1,728 basis and word combinations. Also run `python verification/eight_density.py` and `python verification/qiskit_eight.py` for forward noise and state-vector comparisons.
+- [Twenty-seven Lean files](formal/README.md) cover selected mathematical statements, including polynomial interpolation. See the file-level descriptions for the many parts that remain written proofs.
 
 ## Calculators
 
@@ -174,6 +202,6 @@ python atg_bound.py --graph examples/pentagon.json
 
 ## Open questions
 
-Can one resolve all single-batch orders without clusters? What is the sharp bridge overlap for an odd number of batches at nonsquare dimension above the reliable rate? Do the other prices give optimal decay exponents for varying groups? Can the six-port test be realized with independently controlled timing and characterized imperfections? See the [scope assessment](paper/priority.md).
+Can one resolve all single-batch orders without clusters? What is the best unconditional fidelity with five T states? For groups of three or four, what is the sharp bridge overlap for an odd number of batches at nonsquare dimension above the reliable rate? For groups of two, [S15](paper/gap.pdf) gives the exact value at every dimension. Do the other prices give optimal decay exponents for varying groups? Can the six-port test be realized with independently controlled timing and characterized imperfections? See the [scope assessment](paper/priority.md).
 
 Can interactive LOCC improve on 1/4 for the small circuit task? The draft bounds the optimum for complete separable instruments between $168/361$ and $7/15$. The lower bound uses a separable instrument whose LOCC implementation is unknown. The five-cycle rate and the best finite overhead for removing arbitrary nonzero weights are also open.
