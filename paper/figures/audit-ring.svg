@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 310" width="1020" height="310" role="img"><title>Six qubits, with a source preparation cut followed by two local interactions</title>
+<rect width="1020" height="310" fill="#ffffff"/>
+<text x="143.00" y="29.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="27" font-weight="700" text-anchor="middle">Input</text>
+<line x1="87.000" y1="73.871" x2="199.000" y2="73.871" stroke="#006961" stroke-width="5"/>
+<line x1="199.000" y1="73.871" x2="255.000" y2="170.000" stroke="#e6ecec" stroke-width="2.2" stroke-dasharray="5 5"/>
+<line x1="255.000" y1="170.000" x2="199.000" y2="266.129" stroke="#006961" stroke-width="5"/>
+<line x1="199.000" y1="266.129" x2="87.000" y2="266.129" stroke="#e6ecec" stroke-width="2.2" stroke-dasharray="5 5"/>
+<line x1="87.000" y1="266.129" x2="31.000" y2="170.000" stroke="#006961" stroke-width="5"/>
+<line x1="31.000" y1="170.000" x2="87.000" y2="73.871" stroke="#a44929" stroke-width="5"/>
+<circle cx="87.000" cy="73.871" r="19.5" stroke="#17333d" stroke-width="2" fill="#ffffff"/>
+<text x="87.00" y="81.67" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">A</text>
+<circle cx="199.000" cy="73.871" r="19.5" stroke="#17333d" stroke-width="2" fill="#ffffff"/>
+<text x="199.00" y="81.67" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">B</text>
+<circle cx="255.000" cy="170.000" r="19.5" stroke="#17333d" stroke-width="2" fill="#d9eee9"/>
+<text x="255.00" y="177.80" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">b</text>
+<circle cx="199.000" cy="266.129" r="19.5" stroke="#17333d" stroke-width="2" fill="#d9eee9"/>
+<text x="199.00" y="273.93" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">c</text>
+<circle cx="87.000" cy="266.129" r="19.5" stroke="#17333d" stroke-width="2" fill="#ffffff"/>
+<text x="87.00" y="273.93" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">C</text>
+<circle cx="31.000" cy="170.000" r="19.5" stroke="#17333d" stroke-width="2" fill="#ffffff"/>
+<text x="31.00" y="177.80" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">D</text>
+<text x="507.00" y="29.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="27" font-weight="700" text-anchor="middle">Local gates</text>
+<line x1="451.000" y1="73.871" x2="563.000" y2="73.871" stroke="#e6ecec" stroke-width="2.2" stroke-dasharray="5 5"/>
+<line x1="563.000" y1="73.871" x2="619.000" y2="170.000" stroke="#a44929" stroke-width="5"/>
+<line x1="619.000" y1="170.000" x2="563.000" y2="266.129" stroke="#e6ecec" stroke-width="2.2" stroke-dasharray="5 5"/>
+<line x1="563.000" y1="266.129" x2="451.000" y2="266.129" stroke="#a44929" stroke-width="5"/>
+<line x1="451.000" y1="266.129" x2="395.000" y2="170.000" stroke="#e6ecec" stroke-width="2.2" stroke-dasharray="5 5"/>
+<line x1="395.000" y1="170.000" x2="451.000" y2="73.871" stroke="#e6ecec" stroke-width="2.2" stroke-dasharray="5 5"/>
+<circle cx="451.000" cy="73.871" r="19.5" stroke="#17333d" stroke-width="2" fill="#ffffff"/>
+<text x="451.00" y="81.67" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">A</text>
+<circle cx="563.000" cy="73.871" r="19.5" stroke="#17333d" stroke-width="2" fill="#ffffff"/>
+<text x="563.00" y="81.67" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">B</text>
+<circle cx="619.000" cy="170.000" r="19.5" stroke="#17333d" stroke-width="2" fill="#d9eee9"/>
+<text x="619.00" y="177.80" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">b</text>
+<circle cx="563.000" cy="266.129" r="19.5" stroke="#17333d" stroke-width="2" fill="#d9eee9"/>
+<text x="563.00" y="273.93" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">c</text>
+<circle cx="451.000" cy="266.129" r="19.5" stroke="#17333d" stroke-width="2" fill="#ffffff"/>
+<text x="451.00" y="273.93" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">C</text>
+<circle cx="395.000" cy="170.000" r="19.5" stroke="#17333d" stroke-width="2" fill="#ffffff"/>
+<text x="395.00" y="177.80" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">D</text>
+<text x="871.00" y="29.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="27" font-weight="700" text-anchor="middle">Output</text>
+<line x1="815.000" y1="68.871" x2="927.000" y2="68.871" stroke="#006961" stroke-width="4"/>
+<line x1="815.000" y1="78.871" x2="927.000" y2="78.871" stroke="#006961" stroke-width="4"/>
+<line x1="927.000" y1="73.871" x2="983.000" y2="170.000" stroke="#e6ecec" stroke-width="2.2" stroke-dasharray="5 5"/>
+<line x1="983.000" y1="170.000" x2="927.000" y2="266.129" stroke="#e6ecec" stroke-width="2.2" stroke-dasharray="5 5"/>
+<line x1="927.000" y1="266.129" x2="815.000" y2="266.129" stroke="#e6ecec" stroke-width="2.2" stroke-dasharray="5 5"/>
+<line x1="815.000" y1="261.129" x2="759.000" y2="165.000" stroke="#006961" stroke-width="4"/>
+<line x1="815.000" y1="271.129" x2="759.000" y2="175.000" stroke="#006961" stroke-width="4"/>
+<line x1="759.000" y1="170.000" x2="815.000" y2="73.871" stroke="#e6ecec" stroke-width="2.2" stroke-dasharray="5 5"/>
+<circle cx="815.000" cy="73.871" r="19.5" stroke="#17333d" stroke-width="2" fill="#ffffff"/>
+<text x="815.00" y="81.67" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">A</text>
+<circle cx="927.000" cy="73.871" r="19.5" stroke="#17333d" stroke-width="2" fill="#ffffff"/>
+<text x="927.00" y="81.67" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">B</text>
+<circle cx="983.000" cy="170.000" r="19.5" stroke="#17333d" stroke-width="2" fill="#d9eee9"/>
+<text x="983.00" y="177.80" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">b</text>
+<circle cx="927.000" cy="266.129" r="19.5" stroke="#17333d" stroke-width="2" fill="#d9eee9"/>
+<text x="927.00" y="273.93" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">c</text>
+<circle cx="815.000" cy="266.129" r="19.5" stroke="#17333d" stroke-width="2" fill="#ffffff"/>
+<text x="815.00" y="273.93" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">C</text>
+<circle cx="759.000" cy="170.000" r="19.5" stroke="#17333d" stroke-width="2" fill="#ffffff"/>
+<text x="759.00" y="177.80" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">D</text>
+<text x="143.00" y="177.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="700" text-anchor="middle">CZ on AD</text>
+<text x="496.00" y="132.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="700" text-anchor="middle">CX</text>
+<text x="496.00" y="224.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="700" text-anchor="middle">CZ</text>
+<text x="871.00" y="163.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">Two flags</text>
+<text x="871.00" y="189.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">from b, c</text>
+<line x1="299.000" y1="170.000" x2="347.000" y2="170.000" stroke="#17333d" stroke-width="3"/>
+<polyline fill="none" stroke="#17333d" stroke-width="3" stroke-linejoin="round" points="335.000,160.000 347.000,170.000 335.000,180.000"/>
+<line x1="663.000" y1="170.000" x2="711.000" y2="170.000" stroke="#17333d" stroke-width="3"/>
+<polyline fill="none" stroke="#17333d" stroke-width="3" stroke-linejoin="round" points="699.000,160.000 711.000,170.000 699.000,180.000"/>
+</svg>

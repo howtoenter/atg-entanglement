@@ -2,6 +2,43 @@
 
 [中文说明](README.zh-CN.md) · [Papers and sources](paper/README.md) · [Lean checks](formal/README.md) · [Full test report](verification/report.json)
 
+[Literature comparison](paper/priority.md) · [Experiment guide](circuits/README.md) · [Snapshot study](verification/snapshots.json)
+
+Six AI-generated research manuscripts, 21 December 2026. They are open for independent review. The circuit studies combine exact checks, ideal simulation and stated error models. No priority claim has been established.
+
+## Can the pairs go to the requested clients?
+
+Three different cluster assignments can supply five different links. Moving just one pair may make the order infeasible. For example, asking for two AB and one each of CD, AC and BD still passes all seven bipartition tests and the total-yield bound. Yet with qubits the squared fidelity on $N$ batches is at most $2^{-N/2}$, attained at every even $N$. The same target has limiting fidelity $6/7$ if a finite catalyst can be returned **in its marginal**, with vanishing correlations. Exact product return preserves the exponential bound.
+
+[Exact Bell routing on four-party networks](paper/routing.pdf) gives an answer for independent Fourier clusters of any common dimension, arbitrary initial Bell links and GHZ states on subsets. The 96 inequalities decide deterministic single-batch feasibility whenever at least one cluster is present. With no clusters they still give the rate region, and doubling a zero-loss order suffices. Every product of independent pure stabilizer sources of at most four qubits **per source** reduces to this model.
+
+![Five clusters of three assignments give eight pairs on a prescribed cycle](paper/figures/eight.svg)
+
+```sh
+python routing.py 2 2 1 --target AB=2 CD=2 AC=2 BD=2 --qasm my_eight.qasm
+python routing_rates.py 1 1 1 --target AB=2 CD=1 AC=1 BD=1
+python routing_rates.py 1 1 1 --target AB=2 CD=1 AC=1 BD=1 --catalytic
+python routing_rates.py 0 0 0 --stock AC=1 BC=1 --ghz ABD=1 --target AB=1 CD=1 --qasm my_period.qasm
+```
+
+The three counts use AB|CD, AC|BD and AD|BC in that order. The first program plans an exact order from clusters and Bell stock. The second computes the best fidelity exponent, a violating price when applicable, and a finite period attaining the bound. The final example gives loss 1/3, with a 23-qubit circuit on three batches. A `Product` slot is filled by two local zeros. The `--qasm` option is for qubits and requires a new filename. In catalytic mode the program describes the exact wrap conversion and the fraction of full blocks in the limiting construction.
+
+### A smaller experiment with arbitrary input
+
+[Three hidden bits for a six-qubit test](paper/audit.pdf) asks whether two laboratories both had to combine their two ports. It gives two designs for untrusted input with trusted interventions and readout. One uses a secret product layer. Its eight unitaries attain a sharp lower bound on the rank of the intervention's Choi state. The other interleaves input checks with a fixed three-setting output test. Theorem 5 optimizes the worst-case pass rate over separable, perfectly accepting input checks in that design.
+
+```sh
+python audit.py 6 --optimized --line --circuits line_checks
+python audit.py 6 --optimized --model .0002 .003 .005
+python audit.py 6 --private --circuits private_variants
+```
+
+See the [experiment guide](circuits/README.md) for timing and trust requirements. Passing files to a processor that can read the secret variant would invalidate the private test. In an [offline model](verification/snapshots.json) of eight archived device graphs, the optimized interleaved design increases the number of placements reaching 90% power from 1,359 to 3,595 out of 10,740 valid placements at 500 trials. No measurements on hardware are claimed.
+
+![Comparison of the two interleaved tests on historical device graphs under the specified noise model](paper/figures/input-power.svg)
+
+## The original three-cluster example
+
 **Three four-qubit cluster states can give five perfect Bell pairs with certainty.** The assignment of qubits to the four laboratories matters. Give them one cluster of each type as in the diagram. Two measurements and local phase corrections give the same five links on every run.
 
 ![Three differently assigned clusters yield five independent Bell pairs, on every link except AD](paper/figures/packing.svg)
@@ -12,12 +49,12 @@ In the [distillation paper](paper/activation.pdf) the optimal deterministic tota
 
 This probability is optimal if classical messages between the two links are restricted to one fixed direction, including if neither direction is used. The final acceptance test takes place after the quantum outputs have been fixed. Unrestricted interactive LOCC remains open.
 
-These are AI-generated research drafts with reproducible checks, dated 21 December 2026. They have not undergone independent human peer review. Both circuits were checked in ideal simulation. We also evaluated a specified noise model for the five-pair circuit. No hardware data are claimed. The literature comparison is version-specific and no priority claim is made.
-
 ## What the papers establish
 
 | Question | Result in the draft | Where to look |
 | --- | --- | --- |
+| Which links are achievable? | Sharp fidelity exponent and finite attaining schedules. Cuts can overstate throughput by a factor of two. With the best total-yield constraint the worst factor is still 3/2. | [Routing, Theorems 1–3 and 8](paper/routing.pdf) |
+| Can one certify joint processing without trusting the input? | A sharp three-bit intervention cost and an optimal input inspection strategy for the stated six-port test. | [Audit, Theorems 1–5](paper/audit.pdf) |
 | How many Bell pairs are available in total? | Joint processing gives a finite optimum of $2m-M$. A family of many-party examples approaches twice the separate yield. For fixed scalar exponent $1/2\le\alpha<1$ and prescribed weighted-label values, the three cluster coordinates of the LOCC spectrum fill a tetrahedron. | [Distillation, Theorems 1, 3 and 5](paper/activation.pdf) |
 | How much success probability buys two simultaneous entangled links? | For a complex Hadamard source of order $d$, the maximum exact sum rate is $\min(2,1+\gamma)$ in base $d$. The optimal fidelity exponent also has a closed form with limits on messages in each direction. | [LOCC, Theorems 1 and 10–11](paper/locc.pdf) |
 | Do all bipartition spectra determine attainable fidelity? | Two inputs with the same spectra on all seven cuts have different optimum fidelities at every block length. A semidefinite optimization computes the exponential base for arbitrary coefficient matrices. | [LOCC, §§4–8](paper/locc.pdf) |
@@ -85,7 +122,10 @@ python verification/cluster.py
 - The [witness tests](verification/noise.py) check 625 local partitions, 278 single faults, 192 compound examples, five complete error distributions, 2,108 binomial tails and the measurement scorer. The [setting certificate](verification/design.py) checks 486 polynomial inequalities in integers.
 - The [algebraic check](verification/exact.py) contracts small maps and exhausts the 966 partitions used in the three-copy obstruction. The [communication check](verification/budgets.py) compares the formula to independent discrete optimization on 57,967 inputs.
 - The [geometry tests](verification/geometry.py) include 33,864 cut-rank comparisons, explicit Pauli projectors and finite sweeps. Some planar geometry checks use floating point. Exact checks and numerical comparisons are identified in the code.
-- [Six Lean files](formal/README.md) cover selected finite statements. The limiting arguments and the use of preprint theorems are written proofs.
+- The [integer generator check](verification/routing_pairs.py) tests 32,233 opposite pairs. A [second computation](verification/routing_cone.py) uses 12,901 simplicial cones. The [price check](verification/routing_prices.py) generates the 96 constraints and checks the exceptional reader and repair cases.
+- The [routing simulator](verification/routing_exact.py) checks 3,492 nonzero records across 267 template vectors and 13,133 more in 93 tests involving expanded inputs and padding. The [source-check test](verification/optimal_audit.py) enumerates all 64 stabilizer labels and checks the seven adverse directions.
+- Optional numerical checks use Qiskit 2.6.3 with the QASM importer and SciPy 1.18.1. Run `python verification/qiskit_routing.py`, `python verification/qiskit_audit.py` and `python verification/scipy_routing.py`. The last script compares 4,400 independently formulated linear programs against the rational results.
+- [Fourteen Lean files](formal/README.md) cover selected mathematical statements, including polynomial interpolation. See the file-level descriptions for the many parts that remain written proofs.
 
 ## Calculators
 
@@ -107,5 +147,7 @@ python atg_bound.py --graph examples/pentagon.json
 **Network overlap.** The [pentagon example](examples/pentagon.json) has five branches. Each repeats its fixed matching twelve times. The target consists of twelve qubit five-cycle states. The squared fidelity bound is about 0.00554545. The planar calculator returns binary64 estimates.
 
 ## Open questions
+
+Can one resolve all single-batch orders without clusters? Can the five-source converse accommodate input grouping chosen after observing quantum data? Can the six-port test be realized with independently controlled timing and characterized imperfections? See the [scope assessment](paper/priority.md).
 
 Can interactive LOCC improve on 1/4 for the small circuit task? The draft bounds the optimum for complete separable instruments between $168/361$ and $7/15$. The lower bound uses a separable instrument whose LOCC implementation is unknown. The five-cycle rate and the best finite overhead for removing arbitrary nonzero weights are also open.

@@ -2,23 +2,29 @@
 
 | Manuscript | Source | Main dependency |
 | --- | --- | --- |
+| [Exact Bell routing on four-party networks](routing.pdf) | [Typst](routing.typ) | Sections 4–6 give finite constructions and two integer certificates. Section 7 gives a separable converse with an elementary Fourier alternative to analytic interpolation. Sections 8–10 treat catalysts, group size and sharp throughput comparisons. |
+| [Three hidden bits for a six-qubit test of joint processing](audit.pdf) | [Typst](audit.typ) | The spin form, explicit restricted decoders, and a Choi eigenvalue bound give a sharp intervention cost. Section 6 optimizes interleaved source checks. Sections 7–8 include the assumptions underlying all power predictions. |
 | [Optimal Bell-pair distillation from differently assigned cluster states](activation.pdf) | [Typst](activation.typ) and [Section 7](witness.typ) | The yield formula uses a finite phase identity and Cauchy–Schwarz. The separate simplex result uses semidefinite duality, complex interpolation and spectral extension. The experimental section provides a record-dependent bound, a test and an explicit Pauli model. |
 | [Simultaneous EPR extraction under LOCC from four-party states](locc.pdf) | [Typst](locc.typ) | The elementary probability converse and the small circuit can be read directly. Other results use semidefinite duality, Grothendieck's inequality, unitary scaling and, for the two spectral points, an extension theorem. |
 | [Full-rate extraction from weighted shared indices by exact local maps](extraction.pdf) | [Typst](extraction.typ) | The finite construction and the three-copy obstruction have direct proofs. The shorter spectral explanation uses arithmetic tensor geometry. |
 | [A fidelity bound for stabilizer states from arithmetic tensor geometry](main.pdf) | [Typst](main.typ) | This uses recent preprint results. Section 3 specifies the imported spectral input and the changes to the argument. |
 
-All four are AI-generated research drafts, open for independent checking. Each contains its own definitions, version-specific references and a statement of what is machine checked.
+All six are AI-generated research drafts, open for independent checking. Each contains its own definitions, version-specific references and a statement of what is machine checked.
+
+See the [claim-by-claim literature comparison](priority.md) and the [Chinese impact assessment](impact.zh-CN.md) for the two newest papers.
 
 ## Rebuild
 
-Run these commands from the repository root. The checked-in SVG figures have a standard-library generator. The documents use Libertinus Serif and were built with Typst 0.15.1 via the Python package `typst==0.15.2`.
+Run these commands from the repository root. The checked-in SVG figures have a standard-library generator. One uses the checked-in [offline study](../verification/snapshots.json). The documents use Libertinus Serif and were built with Typst 0.15.1 via the Python package `typst==0.15.2`.
 
 ```sh
 python paper/figures.py
+typst compile paper/routing.typ paper/routing.pdf
+typst compile paper/audit.typ paper/audit.pdf
 typst compile paper/activation.typ paper/activation.pdf
 typst compile paper/locc.typ paper/locc.pdf
 typst compile paper/extraction.typ paper/extraction.pdf
 typst compile paper/main.typ paper/main.pdf
 ```
 
-An alternative with the Python binding is `python -c "import typst; typst.compile('paper/locc.typ', output='paper/locc.pdf')"`, and likewise for the other three files. Fonts and compiler versions can affect page breaks.
+An alternative with the Python binding is `python -c "import typst; typst.compile('paper/locc.typ', output='paper/locc.pdf')"`, and likewise for the other manuscripts. Fonts and compiler versions can affect page breaks.

@@ -245,7 +245,125 @@ def test_curve():
     p.save("test")
 
 
+def eight_links():
+    p = Plot(1030, 232, "Five differently assigned clusters and eight independent output links")
+    panels = ((89, "2 × P", "AB CD"), (317, "2 × Q", "AC BD"),
+              (545, "1 × R", "AD BC"), (906, "8 Bell pairs", "AB CD AC BD"))
+    for i, (x, label, edges) in enumerate(panels):
+        p.text(x, 29, label, 27, INK if i != 2 else RUST, weight=700)
+        sites = dict(zip("ABCD", ((x-61, 78), (x+61, 78), (x-61, 199), (x+61, 199))))
+        for a, b in ("AB", "BD", "CD", "AC"):
+            p.line(*sites[a], *sites[b], LIGHT, 2.4)
+        for edge in edges.split():
+            (u, v), (z, t) = (sites[q] for q in edge)
+            if i < 3:
+                p.line(u, v, z, t, RUST if i == 2 else GREEN, 5)
+            else:
+                for offset in (-5, 5):
+                    dx, dy = (offset, 0) if u == z else (0, offset)
+                    p.line(u+dx, v+dy, z+dx, t+dy, GREEN, 4.2)
+        for q, (u, v) in sites.items():
+            p.disk(u, v, 20, fill=WHITE, color=INK)
+            p.text(u, v+7.8, q, 23, INK, weight=700)
+    p.text(203, 150, "+", 36, GREY)
+    p.text(431, 150, "+", 36, GREY)
+    p.line(659, 138, 774, 138, GREEN, 3.8)
+    p.poly([(760, 127), (776, 138), (760, 149)], GREEN, 3.8)
+    p.text(717, 114, "LOCC", 22, GREEN, weight=700)
+    p.save("eight")
+
+
+def fidelity_curves():
+    p = Plot(1010, 350, "Five requested qubit pairs from three clusters")
+    def xy(t, f):
+        return 78+670*t/12, 279-247*f
+    for i in range(5):
+        p.line(*xy(0, i/4), *xy(12, i/4), LIGHT, 1.4)
+        p.text(61, xy(0, i/4)[1]+6, f"{i*25}%", 19, GREY, "end")
+    for i in range(0, 13, 2):
+        p.line(*xy(i, 0), *xy(i, 1), LIGHT, 1.4)
+        p.text(xy(i, 0)[0], 303, str(i), 19, GREY)
+    p.poly([xy(0, 1), xy(0, 0), xy(12, 0)], INK)
+    p.line(*xy(0, 6/7), *xy(12, 6/7), RUST, 3, "8 5")
+    p.text(768, 73, "6/7  ·  catalytic limit", 21, RUST, "start", 700)
+    p.poly([xy(i/12, 2**(-i/24)) for i in range(145)], GREEN, 3.8)
+    for i in range(2, 13, 2):
+        p.disk(*xy(i, 2**(-i/2)), 7.8)
+    p.text(771, 272, "Unassisted bound", 21, GREEN, "start", 700)
+    p.text(412, 339, "Number of batches", 22)
+    p.save("routing-fidelity")
+
+
+def ring_audit():
+    p = Plot(1020, 310, "Six qubits, with a source preparation cut followed by two local interactions")
+    labs = ("A", "B", "b", "c", "C", "D")
+    for x, title in ((143, "Input"), (507, "Local gates"), (871, "Output")):
+        p.text(x, 29, title, 27, INK, weight=700)
+        points = [(x+112*cos((i-2)*pi/3), 170+111*sin((i-2)*pi/3)) for i in range(6)]
+        for j in range(6):
+            start, end = points[j], points[(j+1) % 6]
+            color, width, dash = LIGHT, 2.2, "5 5"
+            if x == 143 and j in (0, 2, 4, 5):
+                color, width, dash = (RUST if j == 5 else GREEN), 5, ""
+            if x == 507 and j in (1, 3):
+                color, width, dash = RUST, 5, ""
+            if x == 871 and j in (0, 4):
+                for dy in (-5, 5):
+                    p.line(start[0], start[1]+dy, end[0], end[1]+dy, GREEN, 4)
+            else:
+                p.line(*start, *end, color, width, dash)
+        for j, (u, v) in enumerate(points):
+            p.disk(u, v, 19.5, fill=PALE if j in (2, 3) else WHITE, color=INK)
+            p.text(u, v+7.8, labs[j], 23, INK, weight=700)
+    p.text(143, 177, "CZ on AD", 22, RUST, weight=700)
+    p.text(496, 132, "CX", 21, RUST, weight=700)
+    p.text(496, 224, "CZ", 21, RUST, weight=700)
+    p.text(871, 163, "Two flags", 21, GREY)
+    p.text(871, 189, "from b, c", 21, GREY)
+    for x in (323, 687):
+        p.line(x-24, 170, x+24, 170, INK, 3)
+        p.poly([(x+12, 160), (x+24, 170), (x+12, 180)], INK, 3)
+    p.save("audit-ring")
+
+
+def placement_power():
+    import json
+    source = OUT.parents[1]/"verification"/"snapshots.json"
+    data = json.loads(source.read_text(encoding="utf8"))["devices"]
+    p = Plot(1040, 500, "Fraction of valid layouts with modeled power at least 90%, 500 trials")
+    p.text(8, 27, "Layouts with at least 90% modeled power", 27, INK, "start", 700)
+    p.disk(25, 65, 7, RUST)
+    p.text(44, 72, "Two input settings", 22, RUST, "start")
+    p.disk(310, 65, 8, GREEN)
+    p.text(328, 72, "Twelve input settings", 22, GREEN, "start")
+    p.text(1022, 72, "500 trials per design", 22, GREY, "end")
+    for x in range(0, 81, 20):
+        u = 210+7.3*x
+        p.line(u, 102, u, 450, LIGHT, 2)
+        p.text(u, 482, f"{x}%", 21, GREY)
+    for i, name in enumerate(("aachen", "boston", "kingston", "pittsburgh",
+                              "berlin", "chicago", "miami", "phoenix")):
+        row = data[name]
+        y = 122 + 42*i + (13 if i >= 4 else 0)
+        if i == 4:
+            p.line(8, y-29, 1022, y-29, LIGHT, 1.5)
+        p.text(8, y+7, name.title(), 22, INK, "start", 700)
+        p.text(173, y+7, row["layout"], 19, GREY, "end")
+        before, after = [100*row[k]["power90"]/row["valid"] for k in ("interleaved", "optimized")]
+        x0, x1 = 210+7.3*before, 210+7.3*after
+        p.line(x0, y, x1, y, "#8ca29f", 4)
+        p.disk(x0, y, 8, RUST)
+        p.disk(x1, y, 8 if x1 > x0+10 else 5.2, GREEN)
+        p.text(915, y+7, f"{before:.1f}%", 21, RUST, "end")
+        p.text(1022, y+7, f"{after:.1f}%", 21, GREEN, "end", 700)
+    p.save("input-power")
+
+
 if __name__ == "__main__":
+    placement_power()
+    ring_audit()
+    eight_links()
+    fidelity_curves()
     test_curve()
     packing()
     regions()

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 500" width="1040" height="500" role="img"><title>Fraction of valid layouts with modeled power at least 90%, 500 trials</title>
+<rect width="1040" height="500" fill="#ffffff"/>
+<text x="8.00" y="27.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="27" font-weight="700" text-anchor="start">Layouts with at least 90% modeled power</text>
+<circle cx="25.000" cy="65.000" r="7" stroke="#ffffff" stroke-width="2" fill="#a44929"/>
+<text x="44.00" y="72.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="start">Two input settings</text>
+<circle cx="310.000" cy="65.000" r="8" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="328.00" y="72.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="start">Twelve input settings</text>
+<text x="1022.00" y="72.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="end">500 trials per design</text>
+<line x1="210.000" y1="102.000" x2="210.000" y2="450.000" stroke="#e6ecec" stroke-width="2"/>
+<text x="210.00" y="482.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">0%</text>
+<line x1="356.000" y1="102.000" x2="356.000" y2="450.000" stroke="#e6ecec" stroke-width="2"/>
+<text x="356.00" y="482.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">20%</text>
+<line x1="502.000" y1="102.000" x2="502.000" y2="450.000" stroke="#e6ecec" stroke-width="2"/>
+<text x="502.00" y="482.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">40%</text>
+<line x1="648.000" y1="102.000" x2="648.000" y2="450.000" stroke="#e6ecec" stroke-width="2"/>
+<text x="648.00" y="482.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">60%</text>
+<line x1="794.000" y1="102.000" x2="794.000" y2="450.000" stroke="#e6ecec" stroke-width="2"/>
+<text x="794.00" y="482.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">80%</text>
+<text x="8.00" y="129.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="700" text-anchor="start">Aachen</text>
+<text x="173.00" y="129.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="end">line</text>
+<line x1="229.922" y1="122.000" x2="480.370" y2="122.000" stroke="#8ca29f" stroke-width="4"/>
+<circle cx="229.922" cy="122.000" r="8" stroke="#ffffff" stroke-width="2" fill="#a44929"/>
+<circle cx="480.370" cy="122.000" r="8" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="915.00" y="129.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="end">2.7%</text>
+<text x="1022.00" y="129.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="700" text-anchor="end">37.0%</text>
+<text x="8.00" y="171.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="700" text-anchor="start">Boston</text>
+<text x="173.00" y="171.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="end">line</text>
+<line x1="423.038" y1="164.000" x2="772.042" y2="164.000" stroke="#8ca29f" stroke-width="4"/>
+<circle cx="423.038" cy="164.000" r="8" stroke="#ffffff" stroke-width="2" fill="#a44929"/>
+<circle cx="772.042" cy="164.000" r="8" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="915.00" y="171.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="end">29.2%</text>
+<text x="1022.00" y="171.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="700" text-anchor="end">77.0%</text>
+<text x="8.00" y="213.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="700" text-anchor="start">Kingston</text>
+<text x="173.00" y="213.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="end">line</text>
+<line x1="210.000" y1="206.000" x2="218.372" y2="206.000" stroke="#8ca29f" stroke-width="4"/>
+<circle cx="210.000" cy="206.000" r="8" stroke="#ffffff" stroke-width="2" fill="#a44929"/>
+<circle cx="218.372" cy="206.000" r="5.2" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="915.00" y="213.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="end">0.0%</text>
+<text x="1022.00" y="213.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="700" text-anchor="end">1.1%</text>
+<text x="8.00" y="255.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="700" text-anchor="start">Pittsburgh</text>
+<text x="173.00" y="255.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="end">line</text>
+<line x1="452.787" y1="248.000" x2="703.775" y2="248.000" stroke="#8ca29f" stroke-width="4"/>
+<circle cx="452.787" cy="248.000" r="8" stroke="#ffffff" stroke-width="2" fill="#a44929"/>
+<circle cx="703.775" cy="248.000" r="8" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="915.00" y="255.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="end">33.3%</text>
+<text x="1022.00" y="255.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="700" text-anchor="end">67.6%</text>
+<line x1="8.000" y1="274.000" x2="1022.000" y2="274.000" stroke="#e6ecec" stroke-width="1.5"/>
+<text x="8.00" y="310.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="700" text-anchor="start">Berlin</text>
+<text x="173.00" y="310.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="end">ring</text>
+<line x1="210.000" y1="303.000" x2="210.000" y2="303.000" stroke="#8ca29f" stroke-width="4"/>
+<circle cx="210.000" cy="303.000" r="8" stroke="#ffffff" stroke-width="2" fill="#a44929"/>
+<circle cx="210.000" cy="303.000" r="5.2" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="915.00" y="310.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="end">0.0%</text>
+<text x="1022.00" y="310.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="700" text-anchor="end">0.0%</text>
+<text x="8.00" y="352.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="700" text-anchor="start">Chicago</text>
+<text x="173.00" y="352.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="end">ring</text>
+<line x1="318.571" y1="345.000" x2="525.995" y2="345.000" stroke="#8ca29f" stroke-width="4"/>
+<circle cx="318.571" cy="345.000" r="8" stroke="#ffffff" stroke-width="2" fill="#a44929"/>
+<circle cx="525.995" cy="345.000" r="8" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="915.00" y="352.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="end">14.9%</text>
+<text x="1022.00" y="352.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="700" text-anchor="end">43.3%</text>
+<text x="8.00" y="394.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="700" text-anchor="start">Miami</text>
+<text x="173.00" y="394.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="end">ring</text>
+<line x1="210.000" y1="387.000" x2="210.000" y2="387.000" stroke="#8ca29f" stroke-width="4"/>
+<circle cx="210.000" cy="387.000" r="8" stroke="#ffffff" stroke-width="2" fill="#a44929"/>
+<circle cx="210.000" cy="387.000" r="5.2" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="915.00" y="394.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="end">0.0%</text>
+<text x="1022.00" y="394.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="700" text-anchor="end">0.0%</text>
+<text x="8.00" y="436.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="700" text-anchor="start">Phoenix</text>
+<text x="173.00" y="436.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="19" font-weight="400" text-anchor="end">ring</text>
+<line x1="428.549" y1="429.000" x2="697.568" y2="429.000" stroke="#8ca29f" stroke-width="4"/>
+<circle cx="428.549" cy="429.000" r="8" stroke="#ffffff" stroke-width="2" fill="#a44929"/>
+<circle cx="697.568" cy="429.000" r="8" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="915.00" y="436.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="end">29.9%</text>
+<text x="1022.00" y="436.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="700" text-anchor="end">66.8%</text>
+</svg>

@@ -1,0 +1,406 @@
+{
+  "wheel": "qiskit_ibm_runtime-0.53.0-py3-none-any.whl",
+  "sha256": "16cfbfaf0cf8fba52d21441afe6cc6d96c8f7f1b26065ab9555bdf2001ef0744",
+  "interleaved": {
+    "trials": 500,
+    "critical": 473,
+    "power90_min_ppm": 956821
+  },
+  "optimized": {
+    "trials": 500,
+    "critical": 462,
+    "power90_min_ppm": 937085
+  },
+  "private": {
+    "trials": 64,
+    "critical": 53,
+    "power90_min_ppm": 874407,
+    "margin": "1/100"
+  },
+  "devices": {
+    "aachen": {
+      "last_update": "2026-04-17",
+      "layout": "line",
+      "embeddings": 1072,
+      "valid": 1026,
+      "interleaved": {
+        "eligible": 1026,
+        "power90": 28,
+        "median_ppm": 931972,
+        "best_ppm": 967372,
+        "best_layout": [
+          24,
+          23,
+          16,
+          3,
+          4,
+          5
+        ]
+      },
+      "private": {
+        "eligible": 1026,
+        "power90": 912,
+        "median_ppm": 933195,
+        "best_ppm": 967696,
+        "best_layout": [
+          5,
+          4,
+          3,
+          16,
+          23,
+          24
+        ]
+      },
+      "optimized": {
+        "eligible": 1026,
+        "power90": 380,
+        "median_ppm": 932244,
+        "best_ppm": 967392,
+        "best_layout": [
+          5,
+          4,
+          3,
+          16,
+          23,
+          24
+        ]
+      }
+    },
+    "berlin": {
+      "last_update": "2026-04-17",
+      "layout": "ring",
+      "embeddings": 2136,
+      "valid": 1860,
+      "interleaved": {
+        "eligible": 1860,
+        "power90": 0,
+        "median_ppm": 847919,
+        "best_ppm": 925135,
+        "best_layout": [
+          28,
+          27,
+          17,
+          7,
+          8,
+          18
+        ]
+      },
+      "private": {
+        "eligible": 1836,
+        "power90": 497,
+        "median_ppm": 853383,
+        "best_ppm": 928719,
+        "best_layout": [
+          28,
+          18,
+          8,
+          7,
+          17,
+          27
+        ]
+      },
+      "optimized": {
+        "eligible": 1860,
+        "power90": 0,
+        "median_ppm": 848907,
+        "best_ppm": 925801,
+        "best_layout": [
+          28,
+          27,
+          17,
+          7,
+          8,
+          18
+        ]
+      }
+    },
+    "boston": {
+      "last_update": "2026-04-17",
+      "layout": "line",
+      "embeddings": 1072,
+      "valid": 1004,
+      "interleaved": {
+        "eligible": 1004,
+        "power90": 293,
+        "median_ppm": 952165,
+        "best_ppm": 971237,
+        "best_layout": [
+          21,
+          22,
+          23,
+          16,
+          3,
+          4
+        ]
+      },
+      "private": {
+        "eligible": 952,
+        "power90": 924,
+        "median_ppm": 953920,
+        "best_ppm": 971765,
+        "best_layout": [
+          21,
+          22,
+          23,
+          16,
+          3,
+          4
+        ]
+      },
+      "optimized": {
+        "eligible": 1004,
+        "power90": 773,
+        "median_ppm": 952388,
+        "best_ppm": 971305,
+        "best_layout": [
+          21,
+          22,
+          23,
+          16,
+          3,
+          4
+        ]
+      }
+    },
+    "chicago": {
+      "last_update": "2026-11-10",
+      "layout": "ring",
+      "embeddings": 2136,
+      "valid": 1728,
+      "interleaved": {
+        "eligible": 1728,
+        "power90": 257,
+        "median_ppm": 932144,
+        "best_ppm": 968089,
+        "best_layout": [
+          98,
+          88,
+          87,
+          86,
+          96,
+          97
+        ]
+      },
+      "private": {
+        "eligible": 1656,
+        "power90": 1459,
+        "median_ppm": 933529,
+        "best_ppm": 969226,
+        "best_layout": [
+          98,
+          88,
+          87,
+          86,
+          96,
+          97
+        ]
+      },
+      "optimized": {
+        "eligible": 1728,
+        "power90": 748,
+        "median_ppm": 932212,
+        "best_ppm": 968295,
+        "best_layout": [
+          98,
+          88,
+          87,
+          86,
+          96,
+          97
+        ]
+      }
+    },
+    "kingston": {
+      "last_update": "2026-04-15",
+      "layout": "line",
+      "embeddings": 1072,
+      "valid": 872,
+      "interleaved": {
+        "eligible": 872,
+        "power90": 0,
+        "median_ppm": 885277,
+        "best_ppm": 945740,
+        "best_layout": [
+          152,
+          151,
+          150,
+          149,
+          148,
+          147
+        ]
+      },
+      "private": {
+        "eligible": 872,
+        "power90": 556,
+        "median_ppm": 891542,
+        "best_ppm": 946913,
+        "best_layout": [
+          152,
+          151,
+          150,
+          149,
+          148,
+          147
+        ]
+      },
+      "optimized": {
+        "eligible": 872,
+        "power90": 10,
+        "median_ppm": 886603,
+        "best_ppm": 945825,
+        "best_layout": [
+          147,
+          148,
+          149,
+          150,
+          151,
+          152
+        ]
+      }
+    },
+    "miami": {
+      "last_update": "2026-04-17",
+      "layout": "ring",
+      "embeddings": 2136,
+      "valid": 1740,
+      "interleaved": {
+        "eligible": 1740,
+        "power90": 0,
+        "median_ppm": 862740,
+        "best_ppm": 920224,
+        "best_layout": [
+          5,
+          4,
+          3,
+          13,
+          14,
+          15
+        ]
+      },
+      "private": {
+        "eligible": 1718,
+        "power90": 668,
+        "median_ppm": 866246,
+        "best_ppm": 924483,
+        "best_layout": [
+          14,
+          13,
+          3,
+          4,
+          5,
+          15
+        ]
+      },
+      "optimized": {
+        "eligible": 1740,
+        "power90": 0,
+        "median_ppm": 863398,
+        "best_ppm": 921053,
+        "best_layout": [
+          14,
+          13,
+          3,
+          4,
+          5,
+          15
+        ]
+      }
+    },
+    "phoenix": {
+      "last_update": "2026-11-22",
+      "layout": "ring",
+      "embeddings": 2136,
+      "valid": 1620,
+      "interleaved": {
+        "eligible": 1620,
+        "power90": 485,
+        "median_ppm": 946541,
+        "best_ppm": 974954,
+        "best_layout": [
+          85,
+          95,
+          105,
+          106,
+          96,
+          86
+        ]
+      },
+      "private": {
+        "eligible": 1524,
+        "power90": 1426,
+        "median_ppm": 946433,
+        "best_ppm": 974299,
+        "best_layout": [
+          85,
+          95,
+          105,
+          106,
+          96,
+          86
+        ]
+      },
+      "optimized": {
+        "eligible": 1620,
+        "power90": 1082,
+        "median_ppm": 946145,
+        "best_ppm": 974784,
+        "best_layout": [
+          85,
+          95,
+          105,
+          106,
+          96,
+          86
+        ]
+      }
+    },
+    "pittsburgh": {
+      "last_update": "2026-04-17",
+      "layout": "line",
+      "embeddings": 1072,
+      "valid": 890,
+      "interleaved": {
+        "eligible": 890,
+        "power90": 296,
+        "median_ppm": 948480,
+        "best_ppm": 970570,
+        "best_layout": [
+          55,
+          59,
+          75,
+          74,
+          73,
+          79
+        ]
+      },
+      "private": {
+        "eligible": 888,
+        "power90": 794,
+        "median_ppm": 948753,
+        "best_ppm": 970173,
+        "best_layout": [
+          17,
+          27,
+          28,
+          29,
+          38,
+          49
+        ]
+      },
+      "optimized": {
+        "eligible": 890,
+        "power90": 602,
+        "median_ppm": 948447,
+        "best_ppm": 970380,
+        "best_layout": [
+          55,
+          59,
+          75,
+          74,
+          73,
+          79
+        ]
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Compile the six proof files against a prepared Mathlib checkout.
+"""Compile the fourteen proof files against a prepared Mathlib checkout.
 
 No network access, package installation or changes to the checkout are
 performed by this script. See README.md for the pinned versions and cache.
@@ -10,15 +10,16 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
-STD = ("Sweep", "Allocation")
-MATH = ("Extraction", "Endpoint", "Probability", "Activation")
+STD = ("Sweep", "Allocation", "Labels")
+MATH = ("Extraction", "Endpoint", "Probability", "Activation", "Network", "Prices", "Cone", "Spin", "Channel",
+        "Interpolation", "Optimized")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--mathlib", type=Path, help="path to Mathlib 4.28.0 with required modules built")
-    mode.add_argument("--std", action="store_true", help="only the two standard-library proofs")
+    mode.add_argument("--std", action="store_true", help="only the three standard-library proofs")
     parser.add_argument("--lean", default="lean", help="Lean 4.28.0 executable")
     args = parser.parse_args()
     version = subprocess.check_output([args.lean, "--version"], text=True, cwd=ROOT)

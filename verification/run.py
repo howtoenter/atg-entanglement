@@ -22,6 +22,15 @@ from exact import verify_all
 from geometry import verify_geometry
 from quantum import verify_quantum
 from noise import verify_noise
+from routing_cone import verify_cone
+from routing_pairs import verify_pairing
+from routing_exact import verify_routing
+from routing_prices import verify_prices
+from routing_experiment import verify_experiment
+from routing_impact import verify_impact
+from audit_tests import verify_audit
+from snapshot_check import synthetic
+from optimal_audit import verify_optimal
 from extraction import CZ, contract_rows, require
 
 
@@ -49,7 +58,15 @@ def main():
               "circuit": verify_circuit(), "activation": verify_activation(args.full),
               "noise": verify_noise(args.full),
               "allocations": compare(6 if args.full else 4),
-              "geometry": verify_geometry(args.full)}
+              "geometry": verify_geometry(args.full),
+              "routing_cone": verify_cone(), "routing_pairs": verify_pairing(),
+              "routing_circuits": verify_routing(args.full),
+              "routing_prices": verify_prices(args.full),
+              "eight_experiment": verify_experiment(args.full),
+              "routing_impact": verify_impact(args.full),
+              "source_audit": verify_audit(args.full),
+              "optimized_audit": verify_optimal(),
+              "snapshot_formula": synthetic()}
     if args.reference:
         saved = json.loads((HERE/"report.json").read_text(encoding="utf8"))
         require(result == saved, "results differ from report.json")

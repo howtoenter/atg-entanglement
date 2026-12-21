@@ -10,6 +10,14 @@ The files use Lean 4.28.0. They encode selected finite mathematical statements. 
 | [Endpoint](Endpoint.lean) | `fourier_block`, `normalization`, `parameters` | A complex Fourier block with orthogonality of the filter rows, output coefficients, the probability calculation and codebook parameters. This imports Extraction. |
 | [Probability](Probability.lean) | `success_times_fidelity`, `tensor_converse` | The finite product-Kraus inequality on tensor powers, given column orthogonality and a bound on the diagonal of the sum of the effects. |
 | [Activation](Activation.lean) | `local_mass`, `mixed_bound`, `phase` | The two-laboratory contraction on each side, the mixed-assignment converse from the contracted diagonal constraint, and phase cancellation for arbitrary finite groups of assignments over any commutative ring. The record-dependent estimate and summation are `record_bound` and `adaptive_sum`. This imports Probability. |
+| [Labels](Labels.lean) | `triple`, `halves`, `tight` | Integer slack, tie and parity arguments in GHZ allocation, after clearing denominators. |
+| [Network](Network.lean) | `orthogonal`, `mediator`, `eight`, `bridge`, `shift` | Character sums and algebraic identities for routing, with the stated character assumptions. |
+| [Cone](Cone.lean) | `halfspace` | A replacement criterion for additive monoids. The concrete generator sets and finite pair conditions are checked separately by Python. |
+| [Prices](Prices.lean) | `sliced`, `shared`, `conditional` | Matrix and shared-label contractions and scalar inequalities for a related eigenvalue grouping argument. |
+| [Interpolation](Interpolation.lean) | `separate`, `remove_loss`, `interpolate` | The polynomial interpolation lemma of routing §7.6, including Fourier coefficient recovery and removal of polynomial overhead. It imports Endpoint. The boundary estimates in the physical application are inputs. |
+| [Spin](Spin.lean) | `groupedLaw`, `odd`, `overlap`, `auditBound`, `threeBits` | Determinant covariance, vanishing and overlap implications of the spin form, a scalar block bound and the seven parity equations. |
+| [Channel](Channel.lean) | `unflipped`, `phase`, `traceBound`, `eigenvalue`, `rigid` | Moment, row-sum, eigenvalue and equality steps of the channel cost bound. The decoder identities, the product form and the Choi–Gram relation remain written arguments or separate tests. |
+| [Optimized](Optimized.lean) | `alternatives`, `cover`, `compress`, `resolvent`, `optimum` | Arithmetic of the seven alternatives, the three-subspace bound, the weighted sum and the best source weight. |
 
 The interpretation of coefficient identities as protocols, asymptotic limits, classification of three-copy maps, matrix optimization, comparison of spectra and the general stabilizer theorem are mathematical arguments in the [papers](../paper/README.md). None of these files asserts that an entire manuscript has been formalized.
 
@@ -21,7 +29,7 @@ Run from the repository root. With [elan](https://github.com/leanprover/elan) on
 python formal/check.py --std
 ```
 
-The first two files need only the standard library. For all six, use [Mathlib v4.28.0](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365) with its dependencies and compiled modules. A full cache works. To fetch just the required modules in a fresh sibling directory, use the following commands in a POSIX shell.
+Sweep, Allocation and Labels need only the standard library. For all fourteen, use [Mathlib v4.28.0](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365) with its dependencies and compiled modules. A full cache works. To fetch just the required modules in a fresh sibling directory, use the following commands in a POSIX shell.
 
 ```sh
 git clone --depth 1 --branch v4.28.0 https://github.com/leanprover-community/mathlib4.git ../mathlib4
@@ -30,7 +38,8 @@ git clone --depth 1 --branch v4.28.0 https://github.com/leanprover-community/mat
   lake exe cache get Mathlib.LinearAlgebra.Vandermonde Mathlib.Combinatorics.Pigeonhole \
     Mathlib.Data.Fintype.BigOperators Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity \
     Mathlib.Tactic.FieldSimp Mathlib.Tactic.NormNum Mathlib.Analysis.Complex.Basic \
-    Mathlib.RingTheory.RootsOfUnity.Complex
+    Mathlib.RingTheory.RootsOfUnity.Complex Mathlib.Analysis.SpecificLimits.Normed \
+    Mathlib.Data.Finset.Max Mathlib.Tactic.Ring Mathlib.Data.Nat.Find
 )
 python formal/check.py --mathlib ../mathlib4
 ```

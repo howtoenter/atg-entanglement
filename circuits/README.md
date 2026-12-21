@@ -1,8 +1,89 @@
-# Five-link experiment
+# Circuits and experimental assumptions
+
+Start with a design that matches what can actually be trusted. The measurement versions consume the outputs. All commands run from the repository root. Every destination for generated files must be new.
+
+| Intended question | Inputs and assumptions | Circuit | Study |
+| --- | --- | --- | --- |
+| Did both B and C need joint operations on their ports? | Six delivered qubits in an arbitrary state, with a trusted verifier and no additional quantum side information | [Ring](ring.qasm) or [line](line.qasm) | [Six-port paper](../paper/audit.pdf), §§1–6 |
+| Was processing in fixed groups of at most four sources enough? | Five independent clusters, trusted preparations or randomly interleaved input checks | [Eight pairs](eight_pairs.qasm) | [Routing](../paper/routing.pdf), §9 |
+| Did more than two laboratories mix their sources? | Three different cluster assignments with a trusted preparation or input checks | [Five pairs](five_pairs.qasm) | [Distillation](../paper/activation.pdf), §7 |
+| Can three identical assignments supply four pairs exactly on some records? | Three identically assigned clusters | [Postselected](cluster.qasm) | [LOCC](../paper/locc.pdf) |
+
+Only the last row uses postselection. The tests in the first three rows count all scheduled trials, including loss and failure. In all designs the processor must lock its output, port assignment and classical frame before the verifier chooses the output basis. A static circuit file does not enforce timing, trusted measurements, isolation or secrecy. A compiler with the entire circuit in view might change the common prefix or reveal later choices.
+
+## Six ports, arbitrary source
+
+![Ring preparation, two local gates and two Bell outputs](../paper/figures/audit-ring.svg)
+
+In logical order the qubits are A, B, b, c, C, D. A and D have one each, B and C have two each. The null permits at most one of B and C to apply a joint operation to its two ports on each refined branch. Arbitrary classical communication is allowed. A separated site can adaptively keep either output port. The test uses no assumption of independent preparation within the delivered six qubits. It excludes unlisted shared quantum systems, including side information retained by the source and accessible to the processor.
+
+### Interleave input and output checks
+
+The **optimized** design avoids a private quantum intervention. The source must relinquish all six qubits *before* the independent random decision to inspect or process them. The processor may know it has been invoked. The input inspection is destructive. Its results are never used for selecting output trials.
+
+```sh
+python audit.py 6 --optimized --circuits ring_checks
+python audit.py 6 --optimized --line --circuits line_checks
+python audit.py 6 --optimized --model .0002 .003 .005
+python audit.py 6 --optimized --trials 500 --records trials.csv
+```
+
+1. Predeclare a design and trial count. For each trial independently draw a source check with probability 7/15. Otherwise process the state and then draw the measurement axis uniformly from X, Y, Z.
+2. Conditional on a source check, draw one of S01 to S12. Give S03 and S04 two tickets each, and every other input setting one ticket, out of fourteen. Equivalently the marginal weights are six for S03 and S04, three for every other input setting and sixteen per output axis, out of ninety. Keep the output basis concealed through the locking step.
+3. Measure the indicated bases. Enter all six bits, including flags. Use the setting ID printed in each file. The tool handles the sign of each parity and the output frame. A lost trial has its assigned setting and the word `lost`. Draw the setting even if a trial fails early.
+4. Under the stated ideal assumptions the worst-case pass probability is below 0.889814. With 500 trials, at least 462 passes give a one-sided false-positive bound of 1%. This benchmark has 12 input settings and three output settings.
+
+The simpler interleaved design drops `--optimized`. Choose L and R with probability 2/7 each, X, Y and Z with probability 1/7 each. This has ceiling 0.916317 and needs at least 473 passes in 500 trials. The same five-setting option is available for 12 or 20 wires through `audit.py 12` or `audit.py 20`, with the different null models and ceilings in Table 3 of the six-port paper.
+
+### A trusted private layer
+
+```sh
+python audit.py 6 --private --circuits private_checks
+python audit.py 6 --private --margin .0025 --trials 64 --records private.csv
+```
+
+A controller independent of the processor and the source secretly draws a fresh uniform integer in 0–7 on every trial. Apply the corresponding product Pauli between delivery and processing. The processor cannot know the integer through the filename, pulse schedule, timing, register labels or other side information. The delivered quantum state after randomization can be measured by the processor. After locking outputs, independently choose X, Y or Z with equal probability. The 24 files are **reference variants for simulation and separated control**. Submitting them as named jobs to the processor does not implement the secrecy requirement. Never reuse a key across trials or include it in the processor's record.
+
+The ideal ceiling is 2/3. A declared additive allowance of 0.0025, if justified on each trial, gives a 52-of-64 threshold at 1%. An allowance of 0.01 gives 53-of-64. The allowance must cover deviations affecting the null, including possible information leakage. The program cannot estimate it from the experiment.
+
+### Records and readout
+
+Use a CSV with the exact header `setting,record`. A record is a bit string with the highest numbered output bit first. Keep leading zeros. In the six-wire case, a string is thus ordered D, C, c, b, B, A. Use the single axis letter on output trials and no key field. The fixed-sample calculations assume a conditional null bound on every trial given its history. They do not permit choosing the sample size or the analysis after seeing scores.
+
+For the optional bit-flip averaging in the offline study, draw six independent fresh fair bits. In Python, `audit.qasm(6, setting, key=None, line=False, read_mask=mask)` inserts the corresponding X gates just before terminal measurement. Pass the secret variant only on private trials. XOR the measured word with the same mask **before** writing it to the CSV, retaining six bits. Never apply the mask twice. The default CLI export has no mask. The snapshot comparison assumes bit-flip averaging, single-pulse Hadamards with virtual Z rotations, ideal initial zeros and independent gate faults. It omits idle and correlated errors. See [§8](../paper/audit.pdf) for all assumptions.
+
+### Reproduce the offline comparison
+
+The optional calculation reads a fixed public wheel as an archive. It neither installs the package nor connects to a device. The [report](../verification/snapshots.json) includes the digest, all denominators, best physical-qubit orderings and design thresholds. The second program independently propagates individual faults on the selected layouts.
+
+```sh
+python -m pip download --only-binary=:all: --no-deps qiskit-ibm-runtime==0.53.0
+python verification/snapshots.py qiskit_ibm_runtime-0.53.0-py3-none-any.whl --reference
+python verification/snapshot_check.py qiskit_ibm_runtime-0.53.0-py3-none-any.whl
+```
+
+The wheel is available directly from [PyPI](https://pypi.org/project/qiskit-ibm-runtime/0.53.0/). These [backend snapshots](https://quantum.cloud.ibm.com/docs/en/api/qiskit-ibm-runtime/fake-provider) are historical parameters. No trials on the physical devices are reported.
+
+## Five-source processing
+
+```sh
+python routing.py 2 2 1 --target AB=2 CD=2 AC=2 BD=2 --qasm my_eight.qasm
+python eight_experiment.py --circuits eight_checks
+python eight_experiment.py --model .0001 .002 .002
+python eight_experiment.py --records twenty.csv
+```
+
+Use a fixed partition of the inputs for the restricted alternative. The bound allows arbitrary communication, local processing within each laboratory–group cell and record-dependent output assignment. Exclude quantum memory connecting cells, data-dependent regrouping and extra entanglement. Preparing the circuit on a single device requires a trusted implementation of this boundary.
+
+The output-only test requires the prescribed independent sources, allowing Pauli errors as specified in the paper. Sample X, Y or Z independently and uniformly per trial. All eight corrected pair parities must pass. Report 20 bits including the flags, highest index first, in the chronological CSV format above. This design uses an anytime test with null ceiling 0.862468 and fixed alternative 0.91. The program checks its proposed crossing with integer arithmetic. An optional `--read-floor` requires an independently justified, predeclared **minimum** setting-independent symmetric error on every data readout and independence of the errors. An average or an upper bound cannot justify that option.
+
+If the source preparation cannot be trusted, the interleaved 20-wire test uses a different ceiling of 0.968829. None of the three illustrative 20-wire noise scenarios in the six-port paper exceeds this higher threshold.
+
+## Three-source experiments
 
 The experiment tests a restriction on how the inputs are processed under trusted assumptions. It requires a prepared state equivalent to three specified four-qubit clusters, trusted local Pauli measurements, and no extra entanglement. The record-dependent upper bound also allows mixtures of local Pauli errors on the inputs. See [Section 7 of the distillation paper](../paper/activation.pdf) for the proof.
 
-## Two different source layouts
+### Two different source layouts
 
 | Input assignments | Circuit | Successful output |
 | --- | --- | --- |
@@ -11,7 +92,7 @@ The experiment tests a restriction on how the inputs are processed under trusted
 
 The first section of each file prepares the input state. Only operations after its barrier are charged to the distillation protocol. Cluster phases are in the repeated-letter basis of the papers. The layouts are different even though all three individual states are four-qubit linear clusters up to labelling and local basis changes.
 
-## Pre-specify a measurement test
+### Pre-specify a measurement test
 
 From the repository root, the following command writes OpenQASM 3 files to a *new* directory. The single-letter labels refer to Pauli observables. The two ends of each pair are measured on the same axis.
 
@@ -36,7 +117,7 @@ python experiment.py --settings three --records trials.csv
 
 An alternative uses only XZXZZ and ZXZXX with equal probabilities (`--settings two`). The `uniform` mode uses XXXXX and ZZZZZ. Choose the mode and sample size before observing results. The one-sided p-values apply only to their stated designs.
 
-### Reading the result
+#### Reading the result
 
 A laboratory mixes inputs if it can process registers from different sources coherently. Among the three incoming qubits, combining two into one quantum block counts as one join. A block using all three counts as two. Classical communication is free. These restrictions may be chosen adaptively subject to the indicated bound on every refined record.
 
@@ -47,7 +128,7 @@ A laboratory mixes inputs if it can process registers from different sources coh
 
 The two rows are separate study designs. The tail calculation requires the corresponding conditional pass bound to hold given all past trials. If only the total counts are available, the second row's threshold can be checked with `python witness.py --settings three --score 289 400`. These counts illustrate the decision rule. They do not represent a measurement.
 
-## Noise and rate calculations
+### Noise and rate calculations
 
 ```sh
 python witness.py --noise 1/100
