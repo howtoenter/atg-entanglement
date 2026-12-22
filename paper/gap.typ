@@ -59,13 +59,13 @@
 #block(width:100%, inset:(y:7pt), above: 9pt, below: 7pt,
   stroke:(top:.65pt+teal,bottom:.65pt+teal))[
   #set text(size:10.9pt)
-  How much non-Clifford processing can help when both ends of a distributed conversion are pure stabilizer states? For qubits, four additional qubits in arbitrary local states cannot improve the best squared fidelity, even with postselection. Five standard $T$ states can. We give a universal multiplicative bound and a second bound that accounts for probability. A network with eight input qubits attains both at once. Its best five-$T$ conditional fidelity rises from the stabilizer value $1/2$ to $0.660189$ with maximum probability $0.323223$ at this fidelity (rounded). Any improvement requires nonstabilizer operations at three specific laboratories on a common record. More generally, in prime dimension even two unrestricted laboratories cannot improve a stabilizer conversion if all others use only stabilizer operations.
+  How much magic can first improve a conversion between pure stabilizer states? Four extra qubits in arbitrary local states cannot help, even if one keeps only selected outcomes. Five standard $T$ states can help even when one must always deliver. We bound the gain and its probability for all qubit networks. For an eight-qubit input we determine the entire tradeoff, allowing adaptive measurements, feedback and a choice of where to spend the five states. The maximum squared fidelity rises from $1/2$ to $0.660189$ at acceptance $0.323223$, or to $0.506797$ at unit acceptance. The same five-state threshold governs every improvable member of an infinite family of Bell-link requests. In prime dimension, relaxing the stabilizer restriction at any two laboratories alone can never help.
 ]
-#image("figures/five-gain.svg", width:100%,alt:"An eight-qubit source and an upper bound on improvement from five T states as a function of success probability.")
-#cap[*Figure 1.* (a) A controlled sign between two Bell pairs forms the four-qubit cluster $P$. Two additional links end at $D$. The small numbers give the local $T$ budgets. (b) For five $T$ states the conditional gain is at most $min(g,1+delta/p)$. The marked point and the horizontal part at positive $p$ are attainable. Tightness of the descending part is open.]
+#image("figures/five-gain.svg", width:100%,alt:"A four-laboratory conversion and the exact curve of conditional fidelity at each acceptance probability.")
+#cap[*Figure 1.* (a) A controlled sign joins two Bell pairs to form $P$. Two more pairs end at $D$. Small numbers give one local $T$ allocation. (b) Each dot has a circuit. Mixing adjacent protocols linearly interpolates $p F$, giving the curved segments for $F$. The general bound is attained through $p=0.573223$ and continues as the dashed line.]
 
 #wide[
-= A cost invisible at the endpoints
+= When does a network need magic?
 In a four-laboratory network, $A$ and $B$ want two Bell pairs, $C$ and $D$ one more. A fully stabilizer protocol can deliver two and replace the third by a product. Can a small amount of magic raise the overlap with the complete request?
 
 This question separates two issues. The stabilizer description makes many protocols efficiently simulable. It need not make those protocols optimal. #arc("2608.18440")[Li et al.] show a striking separation for asymptotic bipartite distillation of mixed states. #arc("2608.24299")[Yuan et al.] treat distributed entanglement and magic as joint resources. Here we ask how much magic can first change a _pure-state_ fidelity, on even one measurement record.
@@ -76,12 +76,12 @@ Why is this hard to infer from individual cuts? The input has sufficient Schmidt
 = Operational convention
 There is no additional shared quantum resource. Each laboratory can jointly process all its ports. The baseline allows local Clifford gates, local stabilizer ancillas, Pauli measurements, discards and adaptive classical communication (#LS). Let $F_0$ be the best deterministic squared fidelity in this class.
 
-For a protocol with an acceptance flag, write $p$ for its probability and $F$ for the target projector expectation on accepted outputs. Random rejection can reduce $p$ at fixed $F$. All counts below are worst-case counts along a record. A free classical choice of locations or of the final corrections is allowed.
+For a protocol with an acceptance flag, write $p$ for its probability and $F$ for the target projector expectation on accepted outputs. Random rejection can reduce $p$ at fixed $F$. All resource counts are worst-case counts along a record. A free classical choice of locations or of the final corrections is allowed.
 
 == The size of the effect
-For Fig. 1 the best conditional $F$ rises from $0.5$ to $0.660189$ at five $T$ states. Keeping every attempt changes the comparison. Even with five $T$ states, the unconditional fidelity cannot exceed $0.551777$. We give a circuit with arbitrary rotations that achieves $0.598076$ without discarding any outcomes.
+For Fig. 1 the largest increase is 16.02 percentage points. Requiring delivery on every attempt leaves just 0.68 points. A protocol using arbitrary rotations gives $F=0.598076$ without discarding any outcomes.
 
-The distinction is measurable. A test retaining only the announced successes can certify the cost of a favorable record. A test counting every attempt also constrains how much of that advantage can survive averaging.
+Recovering poor outcomes matters even in an ideal circuit. At five $T$ states the circuit giving the best selected output and the one giving the best average use different filters.
 ]
 
 #pagebreak()
@@ -93,7 +93,7 @@ $
   p F <= F_0 min(g p, p+delta), quad
   g=(5+3 sqrt(2))/7 , quad delta=(sqrt(2)-1)/4 .
 $
-Both terms are equal at $p_★=(4-sqrt(2))/8$. The network of Fig. 1 attains this point. In every prime dimension even two laboratories with arbitrary local maps, with all remaining local maps stabilizer, give $F<=F_0$.
+The terms meet at $p_★=(4-sqrt(2))/8$. The network of Fig. 1 attains this bound for $0<p<=(6-sqrt(2))/8$. In every prime dimension even two laboratories with arbitrary local maps, with all remaining local maps stabilizer, give $F<=F_0$.
 ]
 
 #wide[
@@ -126,7 +126,7 @@ The largest gain $g$ can occur on a sign choice of two commuting checks. Reversi
   top([Extra local resources],[Bound on $F/F_0$]),
   [Four arbitrary qubits],[$1$],
   [Five $T$ states],[$1.320378$],
-  [Five $T$ states, $p=1$],[$1.103554$],
+  [Five $T$, universal at $p=1$],[$1.103554$],
   [Any two active labs],[$1$],
 )
 ]
@@ -167,15 +167,23 @@ This proves the claimed attainability. Without the conditional Hadamard, retaini
 S6–S8 prove the remaining claims. S16 gives an equivalent implementation with two helpers. In particular, if a fraction $w$ of accepted records has all three required nonstabilizer maps, then $F<=1/2+w/4$. A gain on an average therefore witnesses simultaneous use on a positive fraction of records.
 ]
 
+== Keeping some of the other outcomes
+#result[Theorem 2b. Exact tradeoff][With up to five $T$ states, the upper boundary in $(p,p F)$ consists of the segments from $(0,0)$ through the following vertices in order. Write $t=sqrt(2)$.]
 #smalltab[
-#table(columns:(1.2fr,1fr,1fr,1fr,1fr,1fr,1fr,1fr,1fr),align:center,
-  top([$i a b$], [000], [001], [010], [011], [100], [101], [110], [111]),
-  [Weight], [$v^2$], [$4v^2$], [$1$], [$0$], [$1$], [$0$], [$v^2$], [$0$],
-  [Contributes], [No], [*Yes*], [*Yes*], [—], [*Yes*], [—], [No], [—])
+#table(columns:(1.1fr,1.2fr,.9fr,1.45fr),align:center,
+  top([Acceptance $p$],[Joint score $p F$],[$F$ rounded],[Circuit]),
+  [$(4-t)/8$],[$(2+t)/16$],[0.660189],[#source("circuits/five_grid.qasm")[five_grid]],
+  [$(6-t)/8$],[$(4+t)/16$],[0.590326],[#source("circuits/five_reuse.qasm")[five_reuse]],
+  [$(30-t)/32$],[$9(2+t)/64$],[0.537469],[#source("circuits/five_split.qasm")[five_split]],
+  [$1$],[$19(2+t)/128$],[0.506797],[#source("circuits/five_all.qasm")[five_all]])
 ]
-#cap[Weights omit a common factor. For each surviving odd word the two pairs of output indices agree, and both values of $j$ contribute with the same sign.]
-#align(center,image("figures/five-feedback.svg", width:96%,alt:"A first outcome at D interchanges plus and zero. A Hadamard corrects this before the row test."))
-#cap[*Figure 2.* The two branches are equiprobable. Numbers at the right are unconditional probabilities, rounded. The row test is a controlled addition from $a$ followed by a computational measurement. See #source("circuits/five_t.qasm")[the circuit].]
+#cap[The second circuit recovers probability $1/4$ at $F=1/2$. The third isolates a rare record of fidelity $1/4$. See S17 for the operations.]
+
+Theorem 1 gives the first two segments. For the other two, S18–S22 prove
+$
+  p F <= min( (4t-3)/6 p+(19-12t)/24, quad p/4+(6+19t)/128 ) .
+$
+The key is that a record beating $1/2$ restricts what can be done with the opposite measurement outcome. The improving record fixes five local readouts up to changes of basis. We bound how much entanglement can still be recovered from the state on the opposite branch, including protocols that change course there.
 
 #pagebreak()
 #label[IMPLICATIONS AND LIMITS]
@@ -193,14 +201,14 @@ The verifier must control the readout and enforce laboratory isolation. With an 
 
 #colbreak()
 == More than five T gates
-An unrestricted rotation protocol delivers $F=3sqrt(3)/2-2=0.598076$ on every run. This beats the all-attempt five-$T$ ceiling of $0.551777$. The protocol is optimal for the order of operations $A B -> C D -> A B$, allowing arbitrary separable instruments within each stage. For general separable operations we obtain
+An unrestricted rotation protocol delivers $F=3sqrt(3)/2-2=0.598076$ on every run, exceeding the five-$T$ optimum of $0.506797$. The protocol is optimal for the order of operations $A B -> C D -> A B$, allowing arbitrary separable instruments within each stage. For general separable operations we obtain
 $
    0.6264445 < F_"SEP"^* < 0.6294096 .
 $
 Whether classical interaction alone can reach even the lower endpoint is open. With heralding, a continuous family instead approaches the unrestricted conditional bound $3/4$. S9–S12 give the bounds and protocols.
 
 == Beyond a single network
-The same eight-qubit example resolves a rounding obstruction for the entire family $P^n, (A D)^a, (B D)^b$ with requests on $A B,C D$. In prime dimension $d$, the optimal stabilizer fidelity is $d^(-ceil(L))$ for an explicit half-integral loss $L$. In every case with nonintegral loss, local operations can beat that value. The gain factor can grow as $sqrt(d)$, even though the asymptotic rate is unchanged (S13–S15).
+The same eight-qubit example resolves a rounding obstruction for the entire family $P^n, (A D)^a, (B D)^b$ with requests on $A B,C D$. In prime dimension $d$, the optimal stabilizer fidelity is $d^(-ceil(L))$ for an explicit half-integral loss $L$. For qubits, deterministic improvement is possible exactly when $L$ is half-integral but nonintegral. Each such instance needs and admits five $T$ states, independently of the inventory size (S13–S15, S17).
 
 == Relation to earlier separations
 #arc("0709.1266")[The failure of LU–LC] concerns exact local unitary equivalence. Here each laboratory can measure, condition, discard and broadcast. Even the best fully stabilizer approximation can be strictly suboptimal. #arc("1904.01124")[Magic-state lower bounds] for circuit synthesis address a different task. Our observable is a projector on a stabilizer target, and the conversion has a matching small example.
@@ -208,9 +216,13 @@ The same eight-qubit example resolves a rounding obstruction for the entire fami
 These features suggest two tests of generality. Can one determine the full cost curve at six or more $T$ states? Can one characterize when the first non-Clifford advantage also changes a rate? Neither follows from the five-state calculation.
 ]
 
-#sub[*Evidence.* Two exact calculations agree, one using Pauli labels and one using amplitudes in cyclotomic integers. The latter checks 31,990,464 oriented cases. Lean verifies selected inequalities including the adaptive sign analysis. Both algorithms have the same origin. All text, arguments and software were produced by OpenAI Codex (GPT-6). This is an AI-generated draft for review, with no human validation, peer review, journal submission or assertion of established priority. #source("paper/priority.md")[Literature comparison] · #link(repo)[Code and reproducibility materials].]
+#sub[*Evidence.* Two exact calculations agree on the universal bound. The network-specific proof also uses a finite recursion and integer matrix tests. Lean checks selected proof steps. All methods have the same origin. All text, arguments and software were produced by OpenAI Codex (GPT-6). This is an AI-generated draft for review, with no human validation, peer review, journal submission or assertion of established priority. #source("paper/priority.md")[Literature comparison] · #link(repo)[Code and reproducibility materials].]
 
 #pagebreak()
+#set text(size:11.85pt)
+#set par(leading:.64em, spacing:.87em)
+#show heading.where(level: 2): it => block(above:10pt, below:4pt, sticky:true)[
+  #text(size:12.3pt, weight:"bold", fill:ink, it.body)]
 #label[SUPPLEMENTARY MATERIAL]
 = S1. From a network to a pair of stabilizer spaces
 == Conventions and scope
@@ -476,6 +488,9 @@ $
 $
 Each of the eight records has the same probability by relabeling. The column index $b$ is still coherent.
 
+#image("figures/five-feedback.svg",width:100%,alt:"A Hadamard corrects the second column order so both measurement results can contribute to acceptance.")
+#cap[*Figure 2.* For each value of the column flag, the conditional gate restores the same order before the row test. The displayed accept and reject probabilities are joint weights including the probability of that flag. Keeping only the top row would halve the delivery probability.]
+
 #pagebreak()
 == The adaptive column interchange
 At $D$ add $b$ into the second qubit of $W$ on 11,12. Measure qubit 12, obtaining $l'$. The two columns of $W$ have equal norm $1/sqrt(2)$ and normalized states $|+⟩,|0⟩$. The retained column is $b xor l'$. For $l'=1$, apply $H$ to qubit 11. This exchanges both normalized states with no relative phase. Thus for either outcome the conditional first-qubit vector, before normalization, is column $b$ of $W$.
@@ -497,7 +512,7 @@ $
 $
 All gates between distinct laboratories in the file are in the initial source preparation. Replacing the five $T$ gates on fresh $|+⟩$ registers by five local copies of $|T⟩$ gives the resource-state implementation. The two classical bits read at $D$ are internal to its test. The final two erasure bits must be sent to $A,B$. The ready flag has to be committed before a verifier chooses its random settings.
 
-#sub[*What is sharp.* Four extra local qubits are insufficient for any improvement. Five $T$ states give the optimal conditional fidelity for that budget. The probability above is maximal at this fidelity by S5. Random rejection also attains the constant conditional ceiling for any smaller positive probability. The protocol makes no claim to attain the probability-weighted bound at larger $p$.]
+#sub[*What is sharp.* Four extra local qubits are insufficient for any improvement. Five $T$ states give the optimal conditional fidelity for that budget. The probability above is maximal at this fidelity by S5. Random rejection also attains the constant conditional ceiling for any smaller positive probability. Section S17 recovers more outcomes with a different acceptance rule. Sections S18–S22 prove the remaining bounds for larger $p$.]
 
 #pagebreak()
 = S7. Which laboratories must act beyond stabilizers?
@@ -971,7 +986,7 @@ pairs of opposite stock types for swaps. This reservation leaves at least $min(t
 == Isolating one three-source problem
 A nonintegral loss requires $z>0$ odd, $abs(a-b)<t$ and $x>f$. In particular $a,b,t>=1$ and $x>=2$. Put aside one cluster, one of each stock and the request for two $A B$ and one $C D$ links. The remaining instance has $z'=z-1$, $t'=t-1$, $f'=f-3/2$ and $L'=L-1/2$. To check the active minimum use $abs(a-b)<=t-1$. The integer schedule on the rest is now tight. On the reserved problem the rounded baseline is $1/d$, while the bound from S13 is $1/sqrt(d)$.
 
-For $d=2$ the deterministic protocol of S9 strictly improves the baseline. For $d>=3$ we give a different construction. Let $R_i times C_i$ be pairwise disjoint squares of sides $h_i>=1$ in the $d times d$ grid of stock letters, one for each $i in ZZ_d$. The sets of rows and columns are ordered, but need not be intervals. Write $H=sum_i h_i$. The achieved squared fidelity will be $H/d^2$.
+For $d=2$ one can use the rotations in S9 or just five $T$ states as in S17. In particular the smallest sufficient supply of $T$ states for a deterministic improvement is exactly five, by S3. The gain at every $p<=(6-sqrt(2))/8$ is also exactly the universal one. Tensor the S17 protocol with the tight integer schedule. This multiplies both $F$ and its baseline by $2^(-L')$. For $d>=3$ we give a different construction. Let $R_i times C_i$ be pairwise disjoint squares of sides $h_i>=1$ in the $d times d$ grid of stock letters, one for each $i in ZZ_d$. The sets of rows and columns are ordered, but need not be intervals. Write $H=sum_i h_i$. The achieved squared fidelity will be $H/d^2$.
 
 #sub[*Why the square is useful.* Both stock addresses are at $D$. Their joint value identifies $i$ without reading either copy at the other sites. Once the phase has been removed, the local coordinates within the square form two equal-size links. Their common dimension is the amount available for swapping.]
 
@@ -1063,7 +1078,7 @@ Linearity gives the effect $(I+2|Omega⟩⟨Omega|)/3$ for any state. This speci
 
 #pagebreak()
 == Statistical specification
-For the five-$T$ null use $(4+sqrt(2))/7$ on ready outputs. Counting every attempt, including losses, gives the stronger ceiling $(1+2(3+sqrt(2))/8)/3$ by S5. In fact the unconditioned pass weight is bounded by $(p+2p F)/3$ even when a processor declines to deliver some outputs. These ceilings refer to $T$ states with otherwise stabilizer processing. The three-stage and general rotation protocols are outside that null.
+For the five-$T$ null use $(4+sqrt(2))/7$ on ready outputs. Counting every attempt, including losses, gives the stronger ceiling $(1+2 dot 19(2+sqrt(2))/128)/3 approx 0.671198$ by Theorem 2b. In fact the unconditioned pass weight is bounded by $(p+2p F)/3$ even when a processor declines to deliver some outputs. These ceilings refer to $T$ states with otherwise stabilizer processing. The three-stage and general rotation protocols are outside that null.
 
 Predeclare the null, a nonnegative error allowance $epsilon$, the number of trials $r$ and, for a heralded test, a maximum number of attempts $N$. The allowance must upper bound any increase in conditional pass probability due to verifier imperfections. For example a uniform total variation bound on the distribution of the complete readout and postprocessing, conditional on the committed state and history, suffices. In a heralded experiment an unconditioned calibration error alone need not justify the same allowance after conditioning. The values below are illustrative choices, not measured error budgets.
 
@@ -1098,8 +1113,468 @@ Model each single- and two-qubit gate, including preparation, by an independent 
 ]
 The table compares fixed designs at the same attempt cap. Only the middle two have the exact five-$T$ budget. The last row is useful when the objective is a violation with fewer attempts. It does not test the exact cost of a specified physical gate. The best design can change under different noise and timing budgets.
 
+== A stronger null on the same ports
+To test the five-$T$ budget itself, take deterministic rotations as the alternative. Theorem 2b lowers the all-attempt ceiling from the S5 estimate of $0.701184$ to $0.671198$. At 1% significance and $epsilon=0.01$, with 1,200 attempts the threshold drops from 891 to 856 passes. Ideal power rises from $0.21689$ to $0.93197$. At the noise point above, power with the new threshold is only $0.04338$. With 2,600 attempts the new threshold is 1,827. Power is then $0.08643$ at that point and $0.93118$ for $(p_1,p_2,e)=(0.0001,0.001,0.002)$. Both triples are illustrative. The power gain from the sharper theorem does not guarantee a feasible test on a particular device.
+
 #pagebreak()
-= S17. Reproducibility and relation to other work
+= S17. Circuits for the complete tradeoff
+== What is optimized
+Throughout S17–S22 the source and the order are the eight input and six output qubits of Theorem 2. Put $t=sqrt(2)$, $v=t-1$, $Z=8(1+v^2)$. Write $q=p F$ for the probability-weighted target overlap. Rejecting everything gives $(0,0)$. Number the four nonzero points in the table of Theorem 2b in order of increasing $p$. The endpoints of every segment are feasible. To obtain an intermediate point, choose the whole protocol by an independent coin before the run. If a segment starts at $p_i$ and ends at $p_(i+1)$, use its right endpoint with probability $(p-p_i)/(p_(i+1)-p_i)$.
+
+There is no expectation-value budget. Even the least likely path may consume at most five copies of $|T⟩$. The locations can depend on the transcript. All branches return ordinary classical information, and an acceptance decision precedes any verifier choice.
+
+== Recovering a further quarter of the runs
+The first vertex uses #source("circuits/five_grid.qasm")[the grid circuit] of S16. Its first three flags set local frames. Write the six output labels as $|i alpha⟩_A |i b⟩_B |j⟩_C |j⟩_D$. For each of the eight frame choices the other value of the row flag gives, up to a common phase and scale,
+$
+ sum_(i,j) (-1)^i ( |i 0, i 0,j,j⟩ - v (-1)^j |i 1, i 0,j,j⟩ )
+ + 2 sum_j (-1)^j |0 0, 0 1,j,j⟩ .
+$
+For a direct check, at the row test the $b=0$ amplitudes acquire opposite signs on the two row values. Their relative sign is $(-1)^(i+alpha)$. The earlier phase removal leaves $(-1)^(alpha j)$ on these terms. At $b=1$ the only surviving word has $i=alpha=0$. These expressions also follow by applying the gates in file order.
+
+In #source("circuits/five_reuse.qasm")[five_reuse], measure $alpha$ and $b$ on this path and accept also when $b=0$. Apply $Z$ to the first qubit of $A$ and, when $alpha=1$, flip the measured $A$ output and apply $Z$ to the output of $D$. The first $A B$ pair and the $C D$ pair are perfect. The other two qubits are $|0 0⟩$. The contribution is
+$
+ Delta p=(2+2v^2)/Z=1/4, quad Delta q=1/8 .
+$
+The remaining weight $4/Z$ is rejected. No further entangling gates are needed. Since $Delta q=Delta p/2$, the full second segment attains the general bound of Theorem 1.
+
+#pagebreak()
+== A different pair of filters for frequent delivery
+Use #source("circuits/five_all.qasm")[five_all] or #source("circuits/five_split.qasm")[five_split]. The layout has eleven occupied sites on three rows of four, with wire labels and local sites given by
+$
+ mat(10,1,6,8; 4,0,5,7; dot,2,9,3) quad
+ mat(A,A,D,D; C,A,D,D; dot,B,B,B).
+$
+The preparation reuses wire 0 first for $j$ and then for $i$. A Hadamard between the two uses creates $(-1)^(i j)$. This costs five nearest-neighbor two-qubit gates before handoff. The new helpers at $D,B,A$ are wires 8, 9 and 10.
+
+First $D$ prepares $|1⟩$ for $a=0$ or $|+⟩$ for $a=1$ on a helper, coherently. Add $b$ into the helper and measure. A one result is corrected by flipping both copies of $b$. Then $B$ prepares $|0⟩$ for $b=0$ or $|+⟩$ for $b=1$, adds $i$ into the helper and measures. A one result requires flipping both copies of $i$ and removing $(-1)^j$ at $D$. Each conditional preparation uses a $T^dagger$, a controlled sign and a $T$ with Clifford basis changes. Their amplitude tables, suppressing a factor $1/t$ at each, are
+$
+ D_(a b)=mat(0,t;1,1), quad B_(i b)=mat(t,1;0,1) .
+$
+At $A$ replace $a$ by $r=i xor a$ on the second output. Add $r$ to a helper prepared with one $T$ in the normalized state proportional to $(1,v)$ and measure, obtaining $m$. In the original order $i,a,b$ the resulting arrays are
+#smalltab[
+#table(columns:(1.25fr,1fr,1fr,1fr,1fr,1fr,1fr,1fr,1fr),align:center,
+  top([$m$],[000],[001],[010],[011],[100],[101],[110],[111]),
+  [0],[0],[$t$],[$t v$],[$v$],[0],[$t v$],[0],[1],
+  [1],[0],[$t v$],[$t$],[1],[0],[$t$],[0],[$v$])
+]
+Each word still carries $(-1)^(i j)$. Summing over the two earlier flags, each squared array entry has probability equal to that entry squared divided by $Z$. The first path has probability $(3+5v^2)/Z=(8-t)/16$.
+
+If $m=0$, flip $r$, add phase $(-1)^(j(1+a+b))$ at $D$, and measure its two stock qubits in $X$. Correct the signs on the other copies. This aligns precisely the odd words. Their sum is $t+t v+1=3$, so this path gives $9/(4Z)$ in joint score.
+
+#pagebreak()
+== Separating one low-fidelity outcome
+If $m=1$, measure $r$ at $A$ and restore its wire to zero. Since $i=a xor r$, applying $(-1)^(j(a+r))$ at $D$ frees the $C D$ pair. Erase $b$ in $X$ at $B$ and reset its wire. Its sign can be removed at $D$. Erase the stocks at $D$ in $X$. The $a$ sign is known on $i$ up to the measured bit $r$. The last $b$ sign is considered below. Two qubits now carry the product $|0 0⟩$. For coherent amplitudes $(u_0,u_1)$ on the remaining $A B$ pair, the joint numerator in units of $1/(4 Z)$ is $|u_0+u_1|^2$, averaging any remaining Fourier signs with their original common scale.
+
+*Return every output.* At $r=0$ the two amplitudes are $(t v,v)$ up to phase. The numerator is one. At $r=1$ the two possible signs give $(t+1,t)$ and $(t-1,t)$ after correction. The two unnormalized scores average to $((2t+1)^2+(2t-1)^2)/2=9$. The sum over all paths is
+$
+ q_4=(9+1+9)/(4 Z)=19(2+t)/128>1/2.
+$
+The two sign probabilities need not agree. The average just taken is of squared _unnormalized_ contractions including the Fourier factors.
+
+*Split the last path.* When $r=1$, before erasing $b$, let $B$ measure $i xor b$ using its reset helper. The even outcome has equal weights $(t,t)$ and the odd one has only a unit entry for $i=0$. The same corrections work up to a global phase. Rejecting the latter removes probability $1/Z$ and score $1/(4 Z)$. Thus
+$
+ (p_3,q_3)=(1-1/Z,18/(4 Z)).
+$
+The last slope is $1/4$. The worst-case numbers of two-qubit gates after handoff are eight for the all-attempt circuit and nine for the split circuit. Each gate joins adjacent sites of one laboratory.
+
+#sub[*Implication for the inventory in S13.* In dimension two an integral loss $L$ leaves no deterministic gap, even for separable operations. For nonintegral $L$, S14 isolates the eight-qubit order. Five $T$ states improve the deterministic value by a factor of at least $2 q_4$. Four arbitrary local qubits cannot help. For $0<p<=p_2$, multiplying this instance by the exact schedule on the remaining inventory attains the upper bound of Theorem 1. The two later slopes in Theorem 2b are specific to the stated eight-qubit input.]
+
+#pagebreak()
+= S18. Reducing an adaptive protocol to two checks
+== Why a finite problem is possible
+A coordinate useful for the converse is $q-l p$, for $0<=l<=1/2$. Rejecting an outcome sets its contribution to zero. A protocol in which no refined record has $F>1/2$ scores at most $1/2-l$. Call a nonzero refined record with $F>1/2$ _improving_. Location choices and later settings may depend on all earlier classical messages.
+
+Apply the isometry description of S5 at each laboratory separately. Treat its original data as an open input, alongside any extra $T$ states supplied so far. Include the known local stabilizer ancillas in the isometry. A measurement either has a fixed outcome on its local code, gives an independent fair bit with a Clifford change of isometry, or adds one commuting Pauli check on the local inputs. Newly requested resource wires extend earlier checks by identities. Refine all discards. This is the local version of the stabilizer measurement normal form. Compare #arc("2011.11651")[Heimendahl et al., Theorem 4] and #arc("0908.0838")[Campbell and Browne].
+
+This also gives a general finiteness observation. For fixed input and output dimensions and a fixed budget from a finite list of resource states, resample locally fair bits classically and absorb Clifford changes into later checks and terminal maps. Along a record, the number of checks added is at most the total number of original qubits plus supplied qubits. There are finitely many actions of this kind, including resource assignments. Terminal Clifford isometries between the finite codes and the prescribed outputs form a finite set up to scalar phase. Conversely these trees use local code measurements, Clifford decoding and classical communication. Thus the region of $(p,q)$ with free classical mixing is a polygon. For stabilizer endpoints and $T$ states its vertices lie in $QQ(sqrt(2))$. This observation alone gives an impractically large search.
+
+== Structure on an improving record
+Let $m_L$ denote the number of $T$ slots at laboratory $L$ along this record. All five slots must be used by S3, with $A,B,D$ nonempty by S7. Put
+$
+ d=(2,2,1,3), quad d'=(2,2,1,1).
+$
+The local output maps, with the slots open, must have full row rank. Otherwise stabilizer flatness and the target cut at that laboratory give $F<=1/2$. Thus their signed input checks $R_L$ have ranks $d_L+m_L-d'_L$. Work with binary Pauli labels except when choosing eigenvalues.
+
+#pagebreak()
+== Two restrictions and a way to force outcomes
+No nonzero member of $R_L$ can be supported just on the resource slots. Such a check would project the local resource onto a nonzero code. Decoding that code and supplying its state on at most $m_L-1$ qubits, with a Clifford encoder, would reproduce the same refined output. One may fix the resource placement on this path and postselect the path. This contradicts S3. Consequently restriction of $R_L$ to its data labels is injective.
+
+Let $R=⨁_L R_L$ and $G$ be the data stabilizer of $Psi$. For a prefix group $R'$ of the local checks define
+$
+ K(R')={u in R' : u_"data" in G}.
+$
+Project these labels onto the resource slots, taking signs from the known data state. The resulting checks are exactly the global logical checks of S5. Indeed expansion of the commuting projectors and expectation over $Psi$ kill every other Pauli. A pure data relation in $K(R')$ contributes an identity. Its sign must be consistent for a nonzero path. If the image is $S'$, the compressed effect is
+$
+ 2^(dim K(R')-dim R') P_(S')
+$
+apart from the scalars of the fair outcomes. This gives the same rule when all unused slots are formally present with identity action.
+
+At the end, S4 forces $eta=1$, $dim S=2$. In fact the rank-one row requires $h=2$ and cannot have $eta 2^(-h)=1/2$. For a rank-two improving row $h=1$. Thus the target belongs to the global image, and the preimage ray $t_0$ gives the target exactly on this record.
+
+#sub[*Forcing lemma.* Suppose we first impose just a subspace $J$ of $R'$ containing $K(R')$. The remaining signs can be forced locally on the resulting state. In fact, modulo already imposed checks, any next independent check has data label outside $G$ plus the span of their data restrictions. Since $G=G^perp$ for the symplectic form, a member of $G$ commutes with all imposed checks and anticommutes with the new one. It fixes the preceding state and its Pauli factors are local. They exchange the two outcomes. The same argument, or the dual linear system, relates sign assignments on $J$ that agree on $K(R')$. This works on the actual input without any operation on an unrequested resource.]
+
+Equivalently, write $f(g,u)$ for the commutation sign of $g in G$ with $u in R'$. It is multiplicative in each input. A desired change of signs is a character $chi$ on $R'$ trivial on $K(R')$. Sum $f(g,u) chi(u)$ over both inputs. Summing over $g$ first gives $|G| dot |K(R')|>0$. Summing over $u$ first would give zero if no $g$ implemented $chi$. See #source("formal/Projection.lean")[Projection.lean] for this argument.
+
+#pagebreak()
+== Retaining physical siblings
+Consider a node immediately before the second global logical check, with an improving descendant. Pick a descendant of maximum refined fidelity, across both signs. Use the signed local groups on that path through the check. Lift the first logical check from its own prefix and a second independent check from this one. The lifts are elements of the corresponding $K(R')$. Their data labels $k_1,k_2$ are independent in $G$ by local injectivity. Write
+$
+ K=Span(k_1,k_2).
+$
+We show in S19 that, on $A,B,C$, the restrictions of these lifts to the slots span dimension $m_L$. This uses only the terminal two-check flag. There is then no kernel on these laboratories for the projection from local checks to slots. A pure data relation could be supported only on $D$. The data state is maximally mixed at $D$, so it has no such relation. The two lifts therefore span $K(R')$.
+
+Form $J$ from the individual local factors of the two lifts. They are commuting elements of the local groups. All five slots must already be present, since the two checks together touch every slot. For either sign, impose only $J$ with the specified global signs. The forcing lemma lets us implement the rest of the original prefix at no cost on this state, followed by the local Clifford isometries. The sign probabilities at the split are proportional to the two projected squared norms. This follows from the compressed effect, since the two projectors at the measurement have the same prefactor. Neither this argument nor the bound on recovery requires the original protocol to have used a particular ordering of local measurements.
+
+On the chosen sign, all further refined fidelities are bounded by the chosen maximum. We may credit that value on the whole sign since it exceeds $l$. On its sibling we allow an arbitrary free continuation on the state just constructed, including different local settings and rejection. S20 bounds this continuation.
+
+At the *first* logical check we will use the same argument with just one lift if it is visible on all five slots. These statements concern actual subtrees. We average over earlier fair choices. We do not condition the recovery bound on any later favorable coin. Branches with no improving descendants cost at most $1/2-l$ per unit of probability. This convention also covers stopping before either check.
+
+#pagebreak()
+= S19. Which physical filters survive?
+== Group the five slots before lifting
+This section gives two small finite checks. #source("verification/five_labs.py")[five_labs.py] implements both using binary spaces. First take each of the 126 oriented rank-two improvements of S4, including multiplicity. Partition the five slots among three or four nonempty sites. The target ray in the slots has checks $T_0$.
+
++ If a three-dimensional complement of $S$ in $T_0$ has commuting restrictions at every site, exclude the partition. Indeed complete these restrictions locally to maximal commuting groups. Choose signs giving a product of local stabilizer rays with nonzero overlap with $t_0$ by taking a nonzero coefficient in that basis. Imposing $S$ leaves exactly $t_0$, contradicting $F_0=1/2$ by S1.
++ In the remaining 324 cases with some noncommuting restrictions of $S$, there are at least two sites with just one slot and a noncommuting pair. A site of $A,B,C$ with one slot has only one local check, so this is impossible.
++ In all other cases the restrictions of $S$ at each site span a commuting space of dimension $m_L$. For each of the three nonzero elements of $S$, record its weight on that site, negating the weight if the local expectation vanishes. Omit zero restrictions. The only lists are $(1,1)$, $(1,1,2)$ and $(-2,2,2)$. These correspond respectively to a single axis, two separate axes, and a Bell basis.
+
+#smalltab[
+#table(columns:(1.3fr,2.1fr,1fr),align:center,
+ top([Slot sizes],[Bases at two-slot sites],[Count]),
+ [$2,2,1$],[Bell, Bell],[72],
+ [$2,2,1$],[Bell, separate],[180],
+ [$2,1,1,1$],[Bell],[60])
+]
+For the last row, each of the three single sites has a different nonzero kernel in $S$. Write $L_0$ for the direct sum of the local commuting spaces. Checking all 32 members of $T_0$ gives $dim(T_0 inter L_0)=3$. Each nonidentity member of this intersection has weight at least three. Hence the ray has four terms of equal modulus on an affine plane in the local readout coordinates. Its projection onto any paired site is bijective. Otherwise a nonzero diagonal constraint would be supported on that pair alone.
+
+#pagebreak()
+== Lifting to the data
+At laboratory $L$ let $U_L$ span the data restrictions of $K$ and put $U=⨁_L U_L$. Each $U_L$ is commuting because the factors including the slots commute and so do the slot restrictions. By injectivity, $dim U_L=m_L$ on $A,B,C$. At $D$ the dimension can be larger by one, in which case the local lifts contain a unique data-only check $h$. Otherwise write $h=0$ for the identity. We have $U inter G=K$ by the absence of pure data relations in S18.
+
+In simultaneous local eigenbases, the checks of $J$ read out the slots coherently. With $h$ imposed when present, every assignment of the five data readouts satisfying the two relations in $K$ occurs with equal squared mass in the source. This is the projector expansion or, equivalently, the uniform stabilizer measurement rule. At a given data label, the joint checks fix a complete local basis vector in the slots. Copy its label back by a local Clifford to clear those slots. This leaves the original data weighted by the corresponding slot amplitudes.
+
+Now use $t_0$ as the slot input. The two global relations agree with its signs. Its four terms impose just one more parity $pi in U$ modulo $K$ and $h$. The phases are removable by a diagonal Clifford on one paired site. In fact stabilizer amplitudes on two independent binary coordinates have phases $upright(i)^(c_0+c_1 x+c_2 y+2c_3 x y)$, as follows from two Pauli translations of the affine support. That site's readouts give both coordinates. This correction only changes the choice of subsequent Clifford isometries.
+
+Thus $Psi$ projected by $h$ and $pi$ must admit the exact target on the chosen record. On $A,B,C$ the local checks already exhaust $R_L$. The remaining maps there are Clifford unitaries. Every nonidentity data stabilizer supported on $A B C$ after the projections must therefore be trivial on $C$ and nontrivial on both $A,B$. It survives any map at $D$. In particular $pi$ must anticommute with $X_(A i) X_(B i) Z_C$ and commute with $Z_(A i) Z_(B i)$, since both stabilizers involving $C$ from this pair and its product must disappear.
+
+#sub[*Why use the preimage?* The code test gives a necessary exact conversion on a fictitious stabilizer input. The physical input need only beat fidelity $1/2$. The exact test removes configurations without assuming the protocol outputs a perfect state on any physical trial.]
+
+#pagebreak()
+== Reproducible plane census
+Order the data wires as $i,a;i,b;j;j,a,b$. Use the eight generators
+#align(center)[#text(font:"DejaVu Sans Mono",size:10pt)[
+  ZIZIIIII   XIXIZIII   IIIIZZII   ZIIIXXII \
+  IZIIIIZI   IXIIIIXI   IIIZIIIZ   IIIXIIIX
+]]
+Enumerate two-planes of their span by ordered nonzero labels $u<w<u xor w$ with a fixed binary encoding. Require local commutation. Form $U$ from the restrictions. Its dimension is five or six. Require nonzero restrictions at $A,B,D$ and $U inter G=K$. For dimension six require dimension two at $D$ and try every nonidentity $h$ in that local space. Compute the slot sizes by subtracting the possible extra dimension at $D$. Distinct single sites must have distinct kernels after quotient by $h$.
+
+Try one representative of every nonzero coset for $pi$ and use the two commutation tests above. For an unsigned stabilizer space $G'$ and a measured label $v'$ the new space is $(G' inter (v')^perp)+Span(v')$. Apply this twice and test the restrictions of all elements supported on $A B C$. The census starts with 10,795 planes. It tests 1,548 parities after the two commutation rules and leaves exactly the following orbits.
+#smalltab[
+#table(columns:(.62fr,1.15fr,1.15fr,1.15fr,1.15fr,.57fr),align:center,
+ top([Single],[First in $K$],[Second in $K$],[$pi$],[$h$],[Size]),
+ [A],[ZZZIIIZI],[IIIZIIIZ],[ZZIZIIII],[I],[9],
+ [B],[IZIIIIZI],[ZIZZIIIZ],[IZZZIIII],[I],[9],
+ [D],[ZIZIIIII],[IZIZIIZZ],[ZZIZIIII],[I],[9],
+ [D],[ZZZZIIZZ],[XXXXIZXX],[YYXXIIII],[IIIIIIZZ],[36])
+]
+Here strings are unsigned. The orbit check tries the six permutations of the three axes on each stock link, acting at both ends. A Clifford and its complex conjugate preserve that Bell pair. Signs are absorbed into readout labels. Compare the entire set of triples $(K,h,pi mod (K+Span(h)))$, not just its size.
+
+For the first three rows write the data labels as $x,y,z$, a permutation of $i,a,b$. The single site reads $x xor y$. The paired sites read $(x,z)$ and $(y,z)$ up to invertible local coordinate changes. For example with single $A$ use $x=i,y=a,z=b$. The selected parity is $x xor y xor z$ up to a constant.
+
+#pagebreak()
+== The fourth row and its extra bit
+This row needs care before the first check. Use Bell coordinates at $A$ and $B$. The first local bits are $r=i xor a$ and $beta=i xor b$. Fourier transform the remaining $i$ at each end with output bits $s,u$. At $D$ compute $e=a xor b$ and Fourier transform $a$. Its transformed label is fixed to $j xor s xor u$. Add $j$ to this label. After removing the local phases $(-1)^(r s+beta u)$ the result, up to normalization, is
+$
+ sum_(r,s,u,e,j) (-1)^(r j+e u)
+ |r s⟩_A |(r xor e) u⟩_B |j⟩_C |j,(s xor u),e⟩_D .
+$
+Indeed substitute $i=a xor r$ and sum over $a$ in the three Fourier factors. The two local Pauli coordinates at the paired sites are $Z Z$ and $X X$. The data-only check reads $e$.
+
+After both lifts we may fix $e=0$ by the sign rule of S18. The readouts have the previous form with $x=s,y=u,z=r$ and lone site $D$. The remaining state differs from the ordinary $D$ row by keeping just $s xor u$ at $D$ in place of both $s,u$. The ordinary row can simulate this after *any* weighting on $r,s,u$. Compute the parity at $D$, erase the extra copy of $s$ by measuring in $X$ and correct its sign at $A$. Consequently every recovery bound for the ordinary row applies. Before fixing the second lift one cannot assume that $e$ has been measured. S21 keeps its coherence.
+
+== Amplitude lists
+The three kinds of readout in the partition census give, up to a common factor for each list and permutations,
+$
+ (1,v), quad (1,v,v,v^2), quad (0,1,1,t).
+$
+A visible single axis can be taken to $Z$ with the other visible component along $X$, giving the first list. For a Bell basis take the two visible products to $X X,Y Y$ by local coordinate changes. The Bell coefficients of two $T$ states are proportional to $1,-upright(i),t,0$ after a common phase. The three nonzero phases can be cleared by a diagonal Clifford. All permutations of four labels are affine. The readouts are local linear functions of the data, so these phases can be removed on either sign without extra magic.
+
+#pagebreak()
+= S20. A bound on every second split
+== Mark the first check
+Use the three local lists $a,b,c$ of S19, with $a$ the single and at least one of $b,c$ from a Bell basis. Put
+$
+ w_(x y z)=a_(x xor y) b_(x z) c_(y z), quad
+ n(w)=sum_(x,y,z) w_(x y z)^2 .
+$
+The slot ray has equal moduli on the four terms of the prescribed parity. Its overlap formula in S1 gives the following bound by the triangle inequality,
+$
+ f(w) = 1/(4 n(w)) max_(k=0,1) (sum_(x xor y xor z=k) w_(x y z))^2 .
+$
+We keep all permutations for which $f(w)>1/2$, even if some omitted phase condition would exclude them. The counts sorted by increasing $f(w)$ are $16,32,48,8$. These four values agree with the four improving fidelities of S4 for $F_0=1/2$.
+
+Let $r,(x,z),(y,z')$ be the readouts before imposing the relations. Up to known offsets the two relations are $z=z'$ and $r=x xor y$. There are three possible nonzero first checks. Preserve its sign and reverse the other independent sign by a translation of local list indices as follows.
+#smalltab[
+#table(columns:(.45fr,1.6fr,1.8fr),align:center,
+  top([Type],[First relation],[Translation for the sibling]),
+  [0],[$z=z'$],[Flip $r$ in $a$],
+  [1],[$r=x xor y$],[Flip $z'$ in $c$],
+  [2],[$r=x xor y xor z xor z'$],[Flip both bits in $c$])
+]
+All choices giving those global signs are equivalent by S18. Write $w'$ for the resulting opposite array. The share of the chosen sign is $s=n(w)/(n(w)+n(w'))$. The expectation of the signed first check is
+$
+ (2(n(w)+n(w')))/(norm(a)^2 norm(b)^2 norm(c)^2)-1 .
+$
+Indeed the full slot basis has 32 labels, and the two eight-label slices exhaust the first sign. Translate the three bits and exchange $A,B$ when identifying opposite states. These changes preserve the task, with a $Z$ correction for a change of $i$. Trying all choices for which bit is $i$ gives 59 distinct marked cases with 50 different opposite arrays.
+
+#pagebreak()
+== The recovery problem
+For an opposite array put the indices back in data order $i,a,b$ and write its entries as $u_(i a b)$. It suffices to start from
+$
+ |psi(u)⟩=sum_(i,a,b,j) (-1)^(i j) u_(i a b) |i a,i b,j,j a b⟩ ,
+ quad N_0=2 n(u) .
+$
+Here and below we use unnormalized states. For each $l in {0,1/4,(4t-3)/6}$ compute an upper bound $U_l(u)$ on the best $q-l p$ after dividing by $N_0$. The second split contributes at most
+$
+ s (f(w)-l)+(1-s) U_l(w') .
+$
+The physical argument for this expression is S18. In particular the second term charges for the whole adaptive protocol on that sign. Assigning full credit on one sign does not give the other sign another resource budget.
+
+== States of the recursion
+Use local commuting input checks at each site as in S18. At $A,B$ keep the unmeasured code or one signed Pauli check. At $D$ keep zero, one or two checks. At $C$ initially keep the full qubit. Later rank losses are bounded below. At each state a next measurement may be any independent commuting Pauli at any of the three stored sites. Add its two signed descendant values. Maximize over all choices, including a terminal decision. Ignore deterministic outcomes. Locally fair outcomes give convex mixtures and cannot raise this maximum.
+
+The table sizes are $31 times 31$ at each of $1+126+1260$ stored $D$ spaces. To construct the last group, for a signed first check use every commuting independent label modulo it. There are 15 choices with two signs. Each final group has three possible first checks. All choices are retained in the recursion. The common indexing gives no advantage to a preferred measurement order.
+
+For a terminal record let $N$ be the squared norm after the stored projectors. The value of accepting with joint numerator $Q$ is $Q-l N$, and rejection gives zero. An accepted output on $D$ needs at least two checks since its output dimension is two. At two checks the free maps of full local rank just choose Clifford frames on the codes. The next two pages give the terminal rules including every possible loss of rank.
+
+#pagebreak()
+== Terminal frames
+Suppose $C,D$ have full output rank and both $A,B$ are unmeasured or both have one check. In ket conventions, let $U$ and $V$ be the unnormalized input arrays obtained by pulling the two Bell targets back through their Clifford frames. The Bell normalization factors are separated. The score is the maximum of
+$
+ Q=1/8 abs(sum_(i,a,b,j) (-1)^(i j) u_(i a b) U_(i a,i b) V_(j,j a b))^2 .
+$
+Conjugating the entire scalar does not affect the answer. For $C D$ use an orthonormal pair of logical codewords at $D$ and any one-qubit relative Clifford, 24 choices. At full $A B$ rank $U$ ranges over the 11,520 two-qubit Cliffords modulo global phase. They can be enumerated as the maximally entangled four-qubit stabilizer rays.
+
+For one check at each of $A,B$ insert a one-qubit relative Clifford between the two code isometries. To see sufficiency, examine the $2 times 2$ contraction of the two output embeddings on the unnormalized Bell bra. It has operator norm at most one and stabilizer vectorization when nonzero. At rank two it is proportional to a Clifford. At rank one it is proportional to an outer product of stabilizer vectors. The latter, with unit norm, is a Clifford on each side of $(I+Z)/2$ and hence an average of two Cliffords. The squared modulus of a linear functional cannot exceed its maximum on these alternatives. The projected mass $N$ is independent of the frames.
+
+When only one of $A,B$ has made a check, measure the matching transposed output Pauli at the other end before scoring. Taking the matching outcome preserves the overlap and can only decrease the cost $l N$. The other outcome can be rejected. This option is already included in the recursion. The argument requires $l>=0$.
+
+#sub[*Local code construction.* Choose a commuting logical $Z$ outside the checks. One of its eigenstates in the code and the result of applying an anticommuting logical $X$ form the two columns. All changes of logical Pauli coordinates and signs are included in the relative Clifford. #source("verification/five_codes.py")[five_codes.py] checks the column projectors and enumerates signed codes directly.]
+
+#pagebreak()
+== Rank losses and the last two sites
+If either $A,B$ drops to rank one, the target overlap is at most $1/4$ times that record's mass. The same holds if at least one of $A,B$ has rank at most two and at least one of $C,D$ has rank one. To see the product of the two losses, project the target onto the corresponding local output spaces on the two disjoint Bell factors. Thus $(1/4-l)_+ N$ bounds any continuation after either loss. A constant times mass has the same sum after any complete measurement. It suffices to include this bound at the nodes with one check at each of $A,B$ and two at $D$.
+
+If the $C D$ pair loses rank while both $A,B$ remain full, match the one-dimensional stabilizer output on the other end as in the preceding page. The two local input bras are stabilizer bras. On summing out $j$, the scalar multiplying $u_(i a b)$ is
+$
+ sum_j (-1)^(i j) c_j d_(j a b) .
+$
+This is a stabilizer tensor on $i,a,b$ up to scale, hence flat in modulus on an affine support $L$. If zero it contributes nothing. Otherwise the $A B$ labels are mutually orthogonal for distinct words. The triangle inequality and the Bell normalization give the ceiling
+$
+ c(u)=max(1/4, max_(L,U)
+ (sum_((i,a,b) in L) u_(i a b) abs(U_(i a,i b)))^2 /
+ (8 sum_((i,a,b) in L) u_(i a b)^2)) .
+$
+Skip zero denominators. There are 51 nonempty affine supports and 35 distinct restricted Clifford modulus patterns. Round $c(u)$ *up* to the next multiple of $1/2048$, allowing equality. Insert the corresponding $(c(u)-l)_+ N$ at the full $A B$, two-check $D$ nodes. It covers earlier rank loss at $C$ as well, by the same mass identity. This rule includes subsequent losses at $A,B$.
+
+In particular the recursion need not enumerate further measurements on the lost subspaces, and imposes no deadline on classical communication. At a given price the result is a certified upper bound. Individual recovery entries need not be attainable. The four circuits establish tightness only after the aggregate comparison.
+
+#sub[*A cross-check.* At price zero the cases attaining the claimed global ceiling all have first type 0, first tag zero, $s=(8-t)/16$, $f=(81+45t)/248$ and recovery bound $(35+15t)/124$. Their weighted average is $19(2+t)/128$. A separate bound is needed on one type of first check.]
+
+#pagebreak()
+= S21. The opposite sign of the first measurement
+== When this estimate is needed
+No improving leaf has first tag $+5$ by S5. Its opposite, of tag $-5$, can have improving descendants of first types 1 and 2. If type 1 occurs anywhere below this particular first split, use one such descendant to choose coordinates. Type 1 acts on all five slots in this case, so the placement is fixed already. The following estimate also covers a different choice of second check on another branch. If only type 2 occurs, the trivial ceiling on the positive sign will suffice in S22.
+
+Choose the local slot axes of the first check to be $Z$, with positive expectation, and clear phases by Clifford changes. Each resource has coordinates $(1,v)$ up to scale. One slot is read against the single data bit $x xor y$. On each paired site only a parity of two slots is read, against $x$ or $y$. The forcing lemma allows the local signs on the global $+5$ branch to be chosen as all agreements. Decode the parity on two slots and factor out $v$. The unmeasured qubit is then in the unnormalized vector
+$
+ d_0=(1+t,t-1)^T, quad d_1=(1,1)^T, quad
+ norm(d_0)^2=6, quad norm(d_1)^2=2 .
+$
+In particular the first readout leaves a coherent attachment at *each* paired site. The other weight is $w_(x y)=v^(x xor y)$. Put $T'=10+6v^2$, so $sum_(x,y) w_(x y)^2 norm(d_x)^2 norm(d_y)^2=4 T'$.
+
+== A comparison for an arbitrary acceptance decision
+Let $rho$ be this normalized state in the coordinates used below. For a positive comparison operator $tau$, let $b_tau$ denote the mass of a fine product record on $tau$. We prove that on the actual state the joint numerator $Q$ for this record is at most $b_tau/4$ and that $tau>=c rho$. With $b=tr(tau)/4$, summing on accepted records and charging for rejected mass gives
+$
+ q<=min(p/2, b-c(1-p)/4) .
+$
+Here $p,q$ are conditional on the first sign, and the first term uses S5 for the actual continuations. Include all discarded outputs in a trace-preserving completion. These comparisons need no fixed continuation or bound on the number of later rounds.
+
+#pagebreak()
+== A lone slot at A or B
+By symmetry use $A$ and $x=i,y=a$. Give $B,D$ arbitrary local operations so they can recreate the normalized attachments from the data labels. It now suffices to use the original data words of $Psi$, with amplitudes $(-1)^(i j) u_(i a)/(2 sqrt(T'))$, where
+$
+ u=mat(3,s;s,1), quad s=sqrt(3) v.
+$
+In this representation dephase $i,j$ but retain the pure stock on $b$. In each block replace $u_i u_i^T$ on the repeated $a$ label by $M_i$, using the two rows of $u$ as column vectors. Use the same overall density factor $1/(4 T')$. Set
+$
+ R=12.730, quad H=2.306, quad W=3.414, quad
+ M_0=mat(R,R s/3;R s/3,H), quad M_1=mat(H,W s;W s,W).
+$
+Both matrices are positive definite, with $u_0^T M_0^(-1) u_0=9/R$ and $u_1^T M_1^(-1) u_1=1/W$. The trace is $(R+2H+W)/T'=20.756/T'$. For the normalized source vector $psi$, $⟨psi|tau^(-1)|psi⟩=2(9/R+1/W)<2$ on the support. The factor two counts $j$. Hence $tau>=rho/2$.
+
+Use the maps $A_i,B_i,C_j,D_j$ of S11, and write $X_i=A_i^dagger A_i$, $Y_i=B_i^dagger B_i$. With $∘$ denoting entrywise product put
+$
+ K=sum_i (M_i ∘ X_i) tensor Y_i, quad
+ h_i=Vect(I_4)^T (A_i tensor B_i) "diag"(u_i tensor bold(1)_2) .
+$
+Here $h_i$ is a row. The definition of $tau$ gives
+$
+ 4 T' b_tau=sum_j norm(C_j)^2 norm(sqrt(K) D_j^T)^2 , quad
+ 32 T' Q=abs(sum_(i,j) (-1)^(i j) h_i D_j^T C_j)^2.
+$
+Cauchy–Schwarz and the two Fourier signs yield
+$
+ Q<=b_tau/4 sum_i norm(h_i K^(-1/2))^2 .
+$
+Use inverses on supports. The terms of $K$ contain the corresponding rows in their supports, as is also seen in the two cases that follow.
+
+#pagebreak()
+== Two possibilities at the single site
+The input effect at $A$ is proportional to a stabilizer projector. Fixing $i$ in both indices of that projector retains only group elements acting as $I,Z$ on this qubit and substitutes $(-1)^i$ for $Z$. The nonzero compressions have the same rank since only signs can change. Thus either both $X_i$ have rank at most one, or each is scalar times identity, possibly zero.
+
+*Rank at most one.* For a given $i$ keep just its term in $K$, which can only increase the squared dual norm. Write $A_i$ as a unit column times a row. Its row entries act diagonally on $M_i$ in the retained term and occur also in $h_i$. Cancelling them bounds the dual norm squared by
+$
+ u_i^T M_i^(-1) u_i .
+$
+Indeed the remaining contraction on $b$ is the pairing of the unit column with the columns of $B_i Y_i^(-1/2)$, of norm at most one. Zero diagonal entries merely restrict the dual optimization to a subspace. Summing gives $9/R+1/W<1$.
+
+*Scalar effects.* Absorb each positive scalar into $Y_i$ and normalize the $A_i$ columns. Diagonalize the two $Y_i$ by simultaneous congruence on the $b$ stock as in S11. Only the diagonal entries of $M_i$ survive. The squared column pairings are bounded using a permutation for each $i$, exactly as in S11. For the same permutation the bound is at most $9/R+1/W$, since each matched position gives a weighted average of the two corresponding ratios. For crossed permutations let $x,y$ be the two ratios of the eigenvalues at $i=0$ to those at $i=1$. The bound is at most
+$
+ underbrace((9x)/(R x+H)+1/(H x+W), <=0.7767)
+ +underbrace(s^2 (y/(H y+W)+1/(R y+H)), <=0.2233) .
+$
+For the first inequality clear both denominators. The resulting quadratic has positive leading coefficient and negative discriminant. For the second all three coefficients are positive, using $s^2=3v^2$. Singular cases follow by continuity in the scalar effects and the $B_i$ maps in the original record inequality. These tests use exact decimal rationals. #source("formal/Projection.lean")[Projection.lean] also proves the two scalar bounds.
+
+This proves the comparison at $A$ and $B$. The erasure of the normalized attachments in this argument is only a mathematical change of representation. To bound the $+5$ sign by $1/2$ per accepted record we still use S5 on the original protocol.
+
+#pagebreak()
+== A lone slot at D
+Write $s,u$ for the paired labels and $r$ for the common bit (formerly $a,b,i$ in the ordinary row). On the ordinary row the source after the first sign is proportional to
+$
+ sum_(r,s,u,j) (-1)^(r j) w_(s u)
+ |r s,d_s⟩_A |r u,d_u⟩_B |j⟩_C |j,s,u⟩_D .
+$
+On the fourth row of S19 use the analogous expression with an extra sum over $e$, second label $|beta u,d_u⟩_B$ with $beta=r xor e$, last label $|j,e,s xor u⟩_D$ and extra phase $(-1)^(e u)$. The squared normalization constants before division are $16 T'$ and $32 T'$, respectively.
+
+Keep the attachments in both states. In their density operators replace $w w^T$ on the four labels $s u=00,01,10,11$ by
+$
+ M=1/100 mat(142,48,48,116;48,77,36,138;48,36,77,138;116,138,138,342).
+$
+In the ordinary case also dephase $r$. In the fourth case keep every coherence. In both cases $tr(tau)=20.82/T'$, since the relative trace weights of the four diagonal entries are $9,3,3,1$. The leading principal minors verify $M >= (4/3) w w^T$. For any positive operator, dephasing a binary label retains at least half that operator in positive order, by averaging with a sign conjugation. These comparisons give $tau>=(2/3)rho$.
+
+== The last two output qubits
+For a fixed product map define, with $a$ now the pair of remaining data labels at $D$,
+$
+ V_r(a)=sum_j (-1)^(r j) C_j tensor D_(j,a), quad
+ g_r(a)=⟨Phi_2| V_r(a)⟩ .
+$
+The array $g$ is zero or proportional to a three-qubit stabilizer ray. It is a contraction of stabilizer maps and a binary Fourier transform. For full rank $C$, the change $r mapsto r xor 1$ is a traceless Pauli on the $C$ output since $C$ is proportional to a Clifford. Project $V$ onto the Bell vector and its orthogonal Pauli translate. Its Gram matrix therefore dominates the sum of the Gram matrices of $g_r(a)$ and $g_(r xor 1)(a)$, jointly on all indices. At rank one of $C$ the Bell bra has norm $1/sqrt(2)$ on the output support, so twice the Gram matrix of $g$ alone is a lower bound.
+
+#pagebreak()
+== Matrix comparison on the ordinary row
+For fixed $r$ the columns of $A_r$ and $B_r$ include the attachments. For example column $s$ is $A|r s,d_s⟩$. Write $X=A_r^dagger A_r$ and $Y=B_r^dagger B_r$. Each is, up to scale, a two-qubit stabilizer projector compressed onto the two columns $|s,d_s⟩$. Fixing $r$ is a stabilizer contraction. Allow the two sites and both values of $r$ to choose independently.
+
+For a matrix $N$ on the two output label sets put
+$
+ J(X,Y,N)=norm(A_r N B_r^T)_"tr"^2 .
+$
+Here the trace norm is the sum of singular values. This bounds $|tr(A_r N B_r^T)|^2$, the unnormalized $A B$ contraction. It depends only on $X,Y$, since the squared singular values are the eigenvalues of $X N Y^T N^dagger$. In dimension two this gives
+$
+ J=tr(X N Y^T N^dagger)+2 abs(det N) sqrt(det X det Y).
+$
+For $a=(s,u)$, $a'=(s',u')$, define
+$
+ E(X,Y;g)=sum_(a,a') M_(a a') X_(s s') Y_(u u')
+ sum_(k=0)^1 overline(g_k(a)) g_k(a') .
+$
+By the Gram bound and positivity this is a lower bound on the comparison weight of the block, with the common normalization omitted.
+
+For each $g$ find the smallest $alpha_r$ on the grid $0,1/1000,dots,1$ such that for *all* $X,Y$
+$
+ J(X,Y,w ∘ g_r) <= alpha_r E(X,Y;g).
+$
+There are 39 nonzero compressed matrices up to positive scale. The largest $alpha_0+alpha_1$ over the 1,080 joint rays is $998/1000$. No division by a possibly zero response is required. Clear the square root by testing the sign of the proposed remainder and then squaring. When $C$ has rank one use the single-slice test with the other slice zero. These rays also occur on the list. The factor of two in the Gram bound then allows $alpha_r=1/2$ for each slice.
+
+Cauchy–Schwarz applied to the sum of the two contractions, with these $alpha_r$, gives $Q<=b_tau/4$. The factor $1/4$ is the squared Bell normalization at $A B$. Normalizations of $C D$ are already included in $g$.
+
+#pagebreak()
+== Matrix comparison with the extra bit
+Now retain $e$ coherently. The two column indices of the local maps are $r s$ and $beta u$, with $e=r xor beta$. Their Gram matrices $X,Y$ are compressions of three-qubit stabilizer projectors onto $|r s,d_s⟩$ or its analogue. Keep all projector ranks up to four. Define two $4 times 4$ matrices
+$
+ (E_k)_(r s,beta u)=(-1)^(e u) g_(r xor k)(e,s xor u), quad k=0,1.
+$
+If $C$ has rank one replace $E_1$ by $E_0$. Put $N_(r s,beta u)=w_(s u) (E_0)_(r s,beta u)$. Use $J$ with these full column sets. The exact check is
+$
+ J(X,Y,N) <= sum_(a,a') M_(s u,s' u') X_(r s,r' s') Y_(beta u,beta' u')
+ sum_(k=0)^1 overline(E_k(a)) E_k(a') ,
+$
+where $a=(r,s,beta,u)$ and likewise for $a'$. The right side follows from the Gram bound, now across *all* the labels. This one inequality gives $Q<=b_tau/4$. The trace norm bounds only the scalar contraction with the $A B$ Bell vector, so allowing arbitrary relative output frames here is valid.
+
+The 1,173 distinct nonzero compressed effects up to scale have ranks one through four with counts $516,602,12,43$. We can omit rank one on either side. Then trace norm squared is Frobenius norm squared, which is bounded by the $E_0$ term since $M>=w w^T$.
+
+== Reducing the 1,080 rays
+For fixed $s,u$ write $(E_0)^(s u)$ as a matrix on $r,beta$. Flipping both fixed bits conjugates this matrix by $Z$. Thus we can act on $r$ by $U_s=Z^s U Z^s$, or on $beta$ by the corresponding $U_u$. This preserves the defining relation, and the full action is Clifford since $Z U Z U^dagger$ is a Pauli up to a power of $upright(i)$. It permutes the allowed compressed effects. For two distinct Gram components require $U X U^dagger=plus.minus X$ in single-qubit Pauli notation, since the second component simultaneously flips $r,beta$. The sign cancels. At rank one of $C$ this restriction is unnecessary.
+
+#pagebreak()
+== Orbit and trace-norm checks
+Generate the restricted group using $X,Z,(I+upright(i) X)/sqrt(2)$ and the full group using the Hadamard and phase gates. We also allow interchange of $A,B$, common conjugation of all entries, and multiplication by $(-1)^(s+u)$. The comparison matrix has the required interchange symmetry. #source("verification/five_compare.py")[five_compare.py] maps back to the ray labels using the blocks with $u=0$ and checks closure on the 1,080 rays. This gives 38 orbits for two Gram components and 12 for the repeated component. In each orbit test all $657^2$ pairs of retained effects.
+
+Let $z$ be the proposed right side for $J$. Write $p_0,q_0,r_0,d^2$ for the four elementary symmetric functions of the squared singular values, with $d>=0$. They can be obtained by contracting the corresponding minors of $X$ and $N Y^T N^dagger$, by Cauchy–Binet. Let $m$ be the minimum rank of $X,Y,N$. Test $z>=m p_0$ first. If this fails put $x=(z-p_0)/2$. Check $x>=0$. It suffices that $x^2 >= binom(m,2) q_0$ by Cauchy–Schwarz on pair products. Of the full table, 307,074 cases need this second test and 5,968 need the next step.
+
+Write $y$ for the sum of all six pair products of the four nonnegative singular values, including zeros. The desired inequality is $y<=x$. The elementary identities give
+$
+ y^2=q_0-2d+2 sqrt((p_0+2y)(r_0+2d y)), quad q_0>=6d .
+$
+For example the radical is the product of the sum of the singular values and the sum of their triple products. Squaring that product gives the expression shown. If $q_0=0$ there is nothing to check. Otherwise the right side is nonnegative and concave for $y>=0$ and strictly positive at zero. Hence it suffices to test
+$
+ x^2-q_0+2d>=0, quad
+ (x^2-q_0+2d)^2>=4 z (r_0+2d x).
+$
+Both are comparisons of $a+b d$ with zero in which $a,b,d^2 in QQ(sqrt(2))$. Resolve signs before squaring. All tests pass. #source("formal/Comparator.lean")[Comparator.lean] checks the scalar implication, including zero singular values.
+
+#pagebreak()
+= S22. Assembling the upper boundary
+== Integer computation
+The terminal Bell scores of S20 have denominator dividing 256 over $ZZ[sqrt(2)]$. To reproduce them, restrict the $A B$ arrays to $U_(i a,i b)$ and the $C D$ arrays to $V_(0,0a b)+(-1)^i V_(1,1a b)$. Each eight-entry pattern, with its common phase removed, consists of Gaussian units and zeros times one scalar. The squared entry moduli are integral multiples of $1/8$ and $1/4$, respectively. This follows also by flat support of the projected stabilizer tensors. There are 1,081 normalized patterns including zero on each side. The score uses the product of the squared entry scales divided by eight.
+
+The mass has denominator dividing 16 from the three commuting projectors, and just four for unmeasured $A,B$. Thus the rounded support rule with denominator 2,048 fits a common scale of 8,192. Clear the denominator of $l$ separately. #source("verification/five_recovery.py")[five_recovery.py] uses only signed integer arrays for the Bell maximizations. The coefficient magnitudes of the eight input entries are at most ten. Before squaring, each of the real and imaginary parts of the phase-pattern dot product has both coefficients bounded by 80. The largest extra multiplier after forming a squared modulus is $(8192/256) dot 8 dot 16$.
+
+For additions and comparisons encode $a+b sqrt(2)$ by $a D+b N$ with
+$
+ (N,D)=(768398401,543339720), quad N^2-2D^2=1 .
+$
+This order test is exact on the required range. At both embeddings the squared mass of every input is below 1,024. In either embedding a score before price subtraction lies between zero and the corresponding mass, by the same projector calculations with conjugated real weights. For the price $(4t-3)/6$, clearing the denominator gives a factor at most $6+3+4t<16$ in absolute value. The same bounds survive summation over disjoint outcomes and selection of a candidate, including the constant-times-mass rules.
+
+Consequently each scaled coefficient has magnitude at most $16 dot 8192 dot 1024<D/2$. In a difference the error of the integer encoding relative to $D$ times the exact number is below $1/2$, since $|N-D sqrt(2)|=1/(N+D sqrt(2))$. Distinct pairs cannot tie by coprimality. The coefficients can be recovered by reducing modulo $D$. No floating-point maximum is used.
+
+#pagebreak()
+== Exact maxima for a marked second split
+Use $[a,b,d]=(a+b t)/d$, $t=sqrt(2)$, $l_*=(4t-3)/6$. The table gives the maximum of the S20 bound over each type and signed tag. The counts are for distinct marked cases after the specified symmetries. Each entry conditions on the first sign.
+#smalltab[
+#table(columns:(.38fr,.38fr,.43fr,1.65fr,1.3fr),align:center,
+ top([Type],[Tag],[No.],[$l=1/4$],[$l=l_*$]),
+ [0],[$-4$],[6],[$[3729,1792,24576]$],[$[90,-53,192]$],
+ [0],[0],[11],[$[6,19,128]$],[$[19,-12,24]$],
+ [0],[$+4$],[4],[$[11702,4827,81920]$],[$[422,-279,480]$],
+ [1],[$-5$],[7],[$[845,1055,7936]$],[$[34,-19,62]$],
+ [1],[$-4$],[6],[$[3729,1792,24576]$],[$[90,-53,192]$],
+ [1],[0],[8],[$[3718,3261,32768]$],[$[100,-61,192]$],
+ [2],[$-5$],[7],[$[3763,8263,63488]$],[$[154,-97,186]$],
+ [2],[$-4$],[3],[$[1101,1408,12288]$],[$[132,-79,288]$],
+ [2],[0],[7],[$[2583,896,16384]$],[$[132,-85,192]$])
+]
+The type 0, tag zero row gives the two desired supporting values. All other rows with first tag different from $-5$, and the option $1/2-l$, lie below them. It remains to average the two signs of a visible weight-five first measurement. The negative sign has probability $P=(8-t)/16$.
+
+If type 1 is possible, its row dominates the negative side. On the positive side maximize $min(p/2,b-c(1-p)/4)-l p$ as in S21. Both prices lie between $c/4$ and $1/2$. The maximum occurs at the intersection $p=(b-c/4)/(1/2-c/4)$. The larger of the two comparison bounds comes from lone $A$ or $B$. The two resulting averages over the signs are
+$
+ [52766,55633,512000] < [6,19,128], quad
+ [7626,-4063,24000] < [19,-12,24] .
+$
+If only type 2 is possible on the negative side, combine the better of its row and $1/2-l$ with $1/2-l$ on the positive side. The averages are at most $1/4$ and $[43,-28,48]$, respectively. Thus the two supporting inequalities hold at every first split and after averaging. With S5 and S17 this proves Theorem 2b. At $p=1$ the last support gives $19(2+t)/128$ directly.
+
+#pagebreak()
+= S23. Reproducibility and relation to other work
 == Checks that address different failure modes
 #smalltab[
 #table(columns:(1.1fr,2.65fr),align:left,
@@ -1110,12 +1585,33 @@ The table compares fixed designs at the same attempt cap. Only the middle two ha
  [#source("verification/gap.py")[Finite instances]],[32,768 small inventory and order vectors, 159 packing dimensions, 18,009 integer-rank tests, both separable seeds, the 24 triangles and the readout rules.],
  [#source("verification/qiskit_eight.py")[Qiskit branches]],[All recorded mid-circuit outcomes on the ideal source for each circuit and each of the 27 basis settings, including a predetermined mask per setting. Checks 6,720 unnormalized vectors across the four circuits.],
  [#source("verification/eight_density.py")[Forward densities]],[Full density-matrix propagation entered separately from the OpenQASM files. All masks and both true and recorded outcomes are integrated. Forty comparisons with #source("eight_noise.py")[reverse Pauli propagation] agreed to within $5 times 10^(-14)$.],
- [#source("formal/README.md")[Lean files]],[FiveT, ParityNorm, StockWeights, Triangles and IntegerRank address selected steps in S5 and S10–S13. No claim is made that all reductions or the full paper are formalized.])
+ [#source("formal/README.md")[Lean files]],[FiveT, ParityNorm, StockWeights, Triangles, IntegerRank, Frontier, Comparator and Projection address selected steps in S5, S10–S13 and S17–S22. No claim is made that all reductions or the full paper are formalized.])
 ]
 The reference run requires only the Python standard library. State-vector and density comparisons, the separate graph basis calculation and Lean are additional runs. See the repository instructions for versions and commands. All artifacts share an AI origin. Agreement between methods is not an independent human review.
 
 == How arithmetic enters
 The method here treats a network contraction as a multilinear map on local tensors. In the small-resource regime, contracting all fixed stabilizer factors leaves an incident pair of binary subspaces and a short list of signed quadratic-field amplitudes. A second integer effect is visible in S13–S15. The continuous bound for a contraction can have a half-integer exponent, whereas a realizable stabilizer overlap has an integer exponent. The routing protocol exploits this gap. This is the connection with the arithmetic tensor geometry project. The original #link("https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026")[spectral results] enter other papers in the series. The proofs here use the specified contractions, standard symplectic methods and the inequalities given here directly.
+
+#pagebreak()
+== Rebuilding the five-state boundary
+The four vertices provide both quantitative predictions and checks on normalizations. Use #source("five_frontier.py")[five_frontier.py] for the optimal conditional fidelity at a specified delivery rate or the largest delivery rate at a fidelity threshold. For instance, $F>=3/5$ gives $p<=5(sqrt(2)-1)/4$. The bound is attained by choosing the first two circuits before the run, with probability $(11sqrt(2)-14)/2$ on the second. Decisions use arithmetic in $QQ(sqrt(2))$. Decimal entries are for display.
+
+#smalltab[
+#table(columns:(1.1fr,2.65fr),align:left,
+ top([Boundary check],[What to reproduce]),
+ [#source("verification/five_exact.py")[Amplitudes]],[All 368 fine records from five programs, keeping the subnormalized vector of every nonzero result. Verify the masses, joint scores and resource counts.],
+ [#source("verification/qiskit_all.py")[Separate simulation]],[Three new programs. Compare 224 ideal records, then 4,968 ready vectors over 27 measurement settings.],
+ [#source("verification/five_labs.py")[Physical restrictions]],[Check the possible laboratory assignments and the two-dimensional subspaces in the source. Rebuild the marked arrays and the list of 50 recovery problems.],
+ [#source("verification/five_codes.py")[Frames] and #source("verification/five_recovery.py")[recursion]],[Generate signed codes and Clifford frames. Check both sibling signs, all available local measurement orders and each price in S22.],
+ [#source("verification/five_compare.py")[First measurement]],[Rebuild the comparisons at the positive sign. Check the compressed operators, orbit covers and polynomial tests of S21.],
+ [#source("verification/five_optimum.py")[Final bounds]],[Combine the two sides at each node and compare the resulting supporting lines with the delivered scores.])
+]
+The default test suite requires only the standard library and uses the #source("verification/five_bounds.json")[stored table] for the two large computations. To reproduce the full upper bound run #raw("python verification/five_optimum.py") separately with NumPy. It regenerates those entries from the definitions and checks equality with the table. The separate #source("verification/five_audit.py")[numerical audit] derives frames from 36,720 affine four-qubit rays. Given the 50 input arrays, it reproduces all 150 recovery bounds within $3 times 10^(-15)$ and checks 932,361,840 coherent matrix inequalities without orbit reduction. It uses singular values directly in 10,826,800 cases. The Qiskit comparison also requires additional packages. The reductions that justify finiteness and the admissible histories in S18–S21 remain written proofs.
+
+== Closely related optimizations
+#arc("1803.10111")[Rozpędek et al.] study fidelity versus success probability in practical distillation. #arc("2111.12646")[Kondra, Datta and Streltsov] analyze stochastic approximate conversion, including pure bipartite entanglement. Our four-site optimization imposes a fixed local resource budget on each history. Its terminal recovery problem involves a second physical measurement outcome that cannot be chosen independently of the first.
+
+#arc("0908.0838")[Campbell and Browne] study code projections in magic distillation. #arc("2011.11651")[Heimendahl, Heinrich and Gross] give a normal form for stabilizer operations. We use projections and Clifford frames to keep track of which codes can arise jointly at different laboratories, and which alternative outcomes are still available in the same adaptive protocol.
 
 #pagebreak()
 == Selected references and the boundary of the claims

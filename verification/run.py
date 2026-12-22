@@ -39,6 +39,8 @@ from bridge_moment import verify_moment
 from pair_measurements import verify_pairs
 from magic import verify_magic
 from gap import verify_gap
+from five_exact import verify as verify_five_programs
+from five_optimum import stored as stored_five_bounds
 from extraction import CZ, contract_rows, require
 
 
@@ -82,6 +84,8 @@ def main():
               "pair_measurements": verify_pairs(args.full),
               "magic_threshold": verify_magic(args.full),
               "small_network": verify_gap(args.full),
+              "five_programs": verify_five_programs(),
+              "five_upper_assembly": stored_five_bounds() if args.full else None,
               "snapshot_formula": synthetic()}
     if args.reference:
         saved = json.loads((HERE/"report.json").read_text(encoding="utf8"))

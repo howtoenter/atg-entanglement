@@ -14,6 +14,7 @@ sys.path[:0] = [str(ROOT), str(ROOT/"verification")]
 import eight
 import eight_noise
 from four_ports import verify_ports
+import five_frontier as trade
 import stabilizer_gap as net
 
 
@@ -61,6 +62,10 @@ def schedules(limit):
     for d in range(2, 7):
         for n in range(1, 101):
             a = net.solve(n, n, n, 2*n, n, d)
+            if d == 2:
+                check(a["deterministic_improvement_possible"] == bool(n % 2)
+                      and a["minimum_T_count_for_deterministic_improvement"] == (5 if n % 2 else None)
+                      and a["five_T_deterministic_exact"] == (n == 1 or not n % 2), "magic price")
             check(a["exact"] == (n % 2 == 0 or d == 4), "unit deliveries")
     check(net.is_prime(2) and net.is_prime(97) and not net.is_prime(1) and not net.is_prime(25),
           "prime dimensions")
@@ -222,7 +227,7 @@ def gates_and_scores(full):
         raise ArithmeticError("malformed log accepted")
     counts = [(16, None, "four"), (24, 50, "five-t"), (40, None, "five-t")]
     if full:
-        counts += [(200, 500, "four"), (300, 1100, "four"), (900, 2000, "four"),
+        counts += [(1200, None, "five-t"), (2000, None, "five-t"), (200, 500, "four"), (300, 1100, "four"), (900, 2000, "four"),
                    (2000, None, "four"), (600, 2000, "four"), (1800, 6000, "four")]
     thresholds = []
     for r, t, null in counts:
@@ -234,12 +239,41 @@ def gates_and_scores(full):
             check(expected == k, "exact binomial tail")
         thresholds.append(k)
     if full:
-        check(thresholds[-6:] == [151, 223, 642, 1403, 433, 1265], "critical values")
+        check(thresholds[-8:] == [856, 1412, 151, 223, 642, 1403, 433, 1265], "critical values")
     return {"circuits": len(cases), "settings_times_words": words, "thresholds": thresholds}
 
 
+def frontier():
+    pts = trade.VERTICES
+    Q2 = trade.Quad
+    for k, (p, q) in enumerate(pts[1:], 1):
+        check(trade.acceptance(p) == (q, {k: Q2(1)}) and trade.max_acceptance(q/p) == p,
+              "exact vertex and inverse")
+        check((ROOT/trade.protocol(k)["file"]).is_file(), "circuit path")
+    check(trade.max_acceptance(0) == 1 and trade.max_acceptance(1) == 0
+          and trade.max_acceptance("0.6") == Q2(-5, 5, 4), "extremes and inverse")
+    check(trade.exact(eight.cap(0, "five-t", False)) > (1+2*pts[-1][1])/3
+          and trade.exact(eight.cap(0, "five-t", True)) > (1+2*pts[1][1]/pts[1][0])/3,
+          "safe ceiling rounding")
+    for i in range(1, 101):
+        p = Q2(i, 0, 100)
+        q, weights = trade.acceptance(p)
+        check(1 <= len(weights) <= 2 and min(weights.values()) > 0 and sum(weights.values()) == 1
+              and sum(w*pts[k][0] for k, w in weights.items()) == p
+              and sum(w*pts[k][1] for k, w in weights.items()) == q
+              and trade.max_acceptance(q/p) == max(p, pts[1][0]), "attaining mixtures")
+    for fn, value in [(trade.acceptance, 0), (trade.acceptance, -1), (trade.acceptance, 2),
+                      (trade.max_acceptance, -1), (trade.max_acceptance, 2)]:
+        try:
+            fn(value)
+        except ValueError:
+            continue
+        raise ArithmeticError("invalid requested operating point")
+    return {"vertices": 4, "mixtures_and_inverse": 100}
+
+
 def verify_gap(full=False):
-    return {"prices": schedules(7 if full else 4), "rectangle_dimensions": packing(160 if full else 30),
+    return {"five_T_frontier": frontier(), "prices": schedules(7 if full else 4), "rectangle_dimensions": packing(160 if full else 30),
             "integer_effective_rank": integer_bound(9 if full else 5), "completion": completion(),
             "triangles": triangles(), "D_classification": verify_ports(), "readout": gates_and_scores(full)}
 

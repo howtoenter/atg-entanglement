@@ -20,17 +20,24 @@ Read [the four-page letter and S16](../paper/gap.pdf) for the state definitions 
 | Processor | Wires | Two-qubit gates | Ready event | Ideal conditional pass probability |
 | --- | ---: | ---: | --- | ---: |
 | [Five T gates on a grid](five_grid.qasm) | 10 | 14 | `f[3] = 0` | 0.773459 |
+| [Five T with a second acceptance rule](five_reuse.qasm) | 10 | 14 | `f[5] = 0` | 0.726884 |
+| [Five T with another parity check](five_split.qasm) | 11 | up to 14 | `f[7] = 0` | 0.691646 |
+| [Five T with deterministic delivery](five_all.qasm) | 11 | up to 13 | Every attempt | 0.671198 |
 | [Explicit injection of five states](five_t.qasm) | 13 | 16 | `f[5] = 0` | 0.773459 |
 | [Heralded rotations](herald.qasm) | 12 | 19 | `f[5] = 0` | 0.795082 |
 | [Deterministic rotations](eight.qasm) | 11 | 17 | Every attempt | 0.732051 |
 
 ![Ten active grid sites, including helpers 8 and 9](../paper/figures/five-grid.svg)
 
+The three additional five-T files and the grid circuit are the four nonzero vertices of the optimal $(p,pF)$ boundary in S17–S22. Their placements appear as comments in the files. Branch flags that are never written keep their initial zero value. In the split circuit the extra parity uses a previously measured helper. The first barrier in each file ends the source preparation, which uses seven two-qubit gates in the ten-wire versions and five in the eleven-wire versions.
+
+Run `python five_frontier.py --acceptance 3/4` or `python five_frontier.py --fidelity .60` to obtain the weights of two adjacent vertices, or a single vertex at a corner. Probabilities refer to choices **before** attempting delivery. Add `--draw` for one offline choice using fair bits. A declined attempt still counts in the denominator. The calculator assumes ideal gates. The three new circuits have exact branch and numerical state-vector checks. The noise simulations below refer only to the four original processors.
+
 ### Choose the claim and sampling rule
 
 The default null allows four arbitrary additional local qubits, with arbitrary entanglement inside a laboratory, and otherwise local stabilizer processing with classical communication. The same pass ceiling of 2/3 applies if only two laboratories have access to operations beyond that class. The eight-port result also rules out a protocol in which at least one of A, B and D is stabilizer on every fine record, even if the choice depends on that record.
 
-Use `--ceiling five-t` for a different null, allowing up to five standard T states. The ceiling before the margin is about 0.773459 for ready trials and 0.701184 when counting every attempt. The five-T processors attain the former in the ideal model. Testing for a violation of their own ceiling with those processors would have little power. The rotation circuits have a different budget.
+Use `--ceiling five-t` for a different null, allowing up to five standard T states. The ceiling before the margin is about 0.773459 for ready trials and 0.671198 when counting every attempt. The grid and explicit-injection processors attain the former and the deterministic five-T processor attains the latter in the ideal model. A valid test of their own null rejects these processors with probability at most the significance level. The rotation circuits have a different budget.
 
 - Predeclare the ceiling, one-sided significance level of 1%, error allowance and number of trials. A heralded test also fixes an attempt cap. Take the first required ready trials. If the cap is reached first, return no rejection. The guarantee is unconditional, including incomplete runs. Do not condition on acquiring enough trials.
 - Use independent fresh quantum inputs. Enforce isolation of the laboratories after handoff, including classical control and hidden ancillas. No other quantum access or retained entanglement or magic between trials is allowed. For an arbitrary source on the specified eight ports, apply the secret Pauli layer `eight.secret_layer(key)` with a fresh uniform eight-bit key before processing. Keep the control confidential. A trusted source prepared exactly as specified can omit the layer.
@@ -44,11 +51,15 @@ python eight.py --design --grid --attempts 6000 --trials 1800 --margin .01
 python eight_noise.py --grid --attempts 6000 --trials 1800 --margin .01 --model .0002 .003 .005
 python eight.py --design --five-t --attempts 1100 --trials 300 --margin .01
 python eight_noise.py --attempts 2000 --trials 900 --margin .01 --model .0002 .003 .005
-python eight.py --design --trials 2000 --margin .01 --ceiling five-t
+python eight.py --design --trials 1200 --margin .01 --ceiling five-t
+python eight_noise.py --model .0002 .003 .005 --trials 1200 --margin .01 --ceiling five-t
+python eight_noise.py --model .0001 .001 .002 --trials 2600 --margin .01 --ceiling five-t
 python eight.py --sample offline.qasm --grid
 ```
 
-The first design requires 1,265 passes and gives predicted power 0.91519 with the indicated noise. The third command uses ideal gates and needs 223 passes. The fourth gives the rotation example with power 0.92267. The fifth counts all attempts. The sample in the last command includes private choices for offline checks. **Never give that complete sample to the processor under test.**
+The first design requires 1,265 passes and gives predicted power 0.91519 with the indicated noise. The third command uses ideal gates and needs 223 passes. The fourth gives the rotation example with power 0.92267. The sample in the last command includes private choices for offline checks. **Never give that complete sample to the processor under test.**
+
+Commands five to seven compare **deterministic rotations with the five-T null**. With all 1,200 attempts counted, 856 passes suffice at 1% significance and margin 0.01. Power is 0.93197 for ideal rotations and 0.04338 under the first noise profile. With 2,600 attempts and the second, lower noise profile, the threshold is 1,827 and power is 0.93118. Under the first profile those same 2,600 attempts give power 0.08643. This sensitivity matters when deciding whether to run the test.
 
 For a heralded log use `python eight.py --records attempts.csv --attempts 6000 --trials 1800 --margin .01` with the predeclared cap, count, allowance and null. Use neither `--grid` nor `--five-t` when scoring. The file uses six corrected bits in order q5 through q0. The following is a format example with a pre-readiness skip, a measurement and a post-readiness loss.
 

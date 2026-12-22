@@ -16,9 +16,13 @@
 | --- | ---: | ---: |
 | 稳定子操作 | 0.500000 | 1 |
 | 五个 T 门，按记录选择 | 0.660189 | 此时至多 0.323223，电路恰好达到 |
-| 五个 T 门，每轮交付 | 至多 0.551777 | 1 |
+| 五个 T 门，[多保留四分之一的尝试](circuits/five_reuse.qasm) | 0.590326 | 0.573223 |
+| 五个 T 门，[再测一次奇偶性](circuits/five_split.qasm) | 0.537469 | 0.893306 |
+| 五个 T 门，[每轮交付](circuits/five_all.qasm) | 0.506797 | 1 |
 | 可连续旋转，三阶段处理 | 0.598076 | 1 |
 | 任意局部滤波 | 上确界 0.750000 | 给出的逼近方案交付概率趋于零 |
+
+**这个八比特任务已经得到五个 T 门下的完整最优曲线。** 以交付概率 $p$ 为横轴，以 $pF$ 为纵轴，把原点与表中五个 T 门的四个点依次连接。给定 $p>0$，将纵轴数值除以 $p$ 就得到最优条件平方保真度。每次都交付时恰好达到 $19(2+\sqrt{2})/128$。[计算器](five_frontier.py)可以反向求解。例如要求 $F\ge 0.60$，最大交付概率是 $5(\sqrt{2}-1)/4\approx 51.78\%$，它也会给出尝试开始前各选哪种电路的概率。
 
 **前两行之间的门槛适用于任意规模的纯量子比特稳定子态转换。** 基准操作允许局部 Clifford 门、稳定子辅助态、泡利测量和自适应经典通信。额外提供至多四个任意状态的局部资源比特，即使保留最有利的记录也不能改善最优值。资源在同一实验室内部可以纠缠，不允许额外的跨实验室量子资源。用五份标准 T 态时，条件平方保真度相对基准的倍数至多为 $(5+3\sqrt{2})/7$，达到该倍数时成功概率至多为 $(4-\sqrt{2})/8$。上例同时达到两者。
 
@@ -26,6 +30,8 @@
 
 ```sh
 python stabilizer_gap.py 1 1 1 2 1
+python five_frontier.py --acceptance 3/4
+python five_frontier.py --fidelity 0.60
 python eight.py --design --grid --trials 1800 --attempts 6000 --margin .01
 python eight_noise.py --grid --model .0002 .003 .005 --trials 1800 --attempts 6000 --margin .01
 ```
@@ -185,7 +191,11 @@ python verification/cluster.py
 
 五个 T 门的定理有两套精确枚举。[泡利算法](verification/magic.py)已纳入主测试。安装 NumPy 后，可用 `python verification/five_basis.py` 从图态本征基复算 31,990,464 种情况。`python verification/gap.py` 检查 32,768 组库存和订单等有限实例。`python verification/eight_density.py` 和 `python verification/qiskit_eight.py` 分别用于检查完整密度矩阵和电路分支。两套算法都来自本项目。
 
-27 份 Lean 文件证明了[清单](formal/README.md)中的具体命题，包括有限多项式插值。它们只覆盖部分证明，量子操作的建模、部分矩阵估计、催化极限和实验假设仍需独立复核。
+完整曲线的[上界复算](verification/five_optimum.py)分为物理约束枚举、恢复策略递推和第一次测量的另一结果比较。主测试重算枚举、用[已存结果](verification/five_bounds.json)复核各段上界，并以[精确算术](verification/five_exact.py)检验 368 条电路记录。**要重算两项较大的整数计算，需安装 NumPy 并另行运行 `python verification/five_optimum.py`**。另用 `python verification/qiskit_all.py` 独立模拟三份新电路。
+
+另有[数值复核](verification/five_audit.py)，只需 NumPy。运行 `python verification/five_audit.py` 从仿射支撑和二次相位生成 36,720 个四比特稳定子态，复算表中的 150 项恢复上界，并在全部 1,080 个方向上核对比较矩阵，不使用对称性缩减。它有助于发现程序错误，证明仍以整数判定和文中论证为准。
+
+30 份 Lean 文件证明了[清单](formal/README.md)中的具体命题，包括有限多项式插值。它们只覆盖部分证明，量子操作的建模、部分矩阵估计、催化极限和实验假设仍需独立复核。
 
 | 命令 | 用途 |
 | --- | --- |

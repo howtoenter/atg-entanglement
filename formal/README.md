@@ -4,6 +4,9 @@ The files use Lean 4.28.0. They encode selected finite mathematical statements. 
 
 | File | Main results | Scope |
 | --- | --- | --- |
+| [Frontier](Frontier.lean) | `order`, `lines`, `interpolate`, `circuits`, `crossing`, `comparisons`, `mix`, `charge` | Ordering, supporting lines, attainability by mixing, and scalar comparisons for the five-T frontier in gap S17–S22. The physical reductions and finite enumerations are external. |
+| [Projection](Projection.lean) | `force`, `low`, `high` | Existence of a correction for a consistent sign character in S18 and the two crossed scalar bounds of S21. The stabilizer identification of the invisible subgroup is external. |
+| [Comparator](Comparator.lean) | `supersolution`, `symmetric`, `nuclear` | Scalar tests for the eigenvalue and trace norm bounds in gap S21. The operator construction and the input polynomials are external. |
 | [FiveT](FiveT.lean) | `rows`, `excess`, `visible`, `siblings`, `tree`, `sharp`, `knee` | Given the five-row list and its sign patterns in gap S4–S5, bounds the contributions from both sides of a logical measurement, proves the scalar adaptive bound and checks the equality constants. The census and circuit reduction are external. |
 | [ParityNorm](ParityNorm.lean) | `identity`, `interior`, `quadratic`, `optimize`, `bound` | Parity tensor identity, scalar estimates and optimization used in gap S10 after reducing to the two cases. |
 | [StockWeights](StockWeights.lean) | `coefficient`, `aligned`, `zeroEnd`, `infEnd`, `endpoint`, `crossed` | Scalar bound on two choices of permutations for gap S11. The operator reductions precede these estimates. |
@@ -42,7 +45,7 @@ Run from the repository root. With [elan](https://github.com/leanprover/elan) on
 python formal/check.py --std
 ```
 
-Sweep, Allocation, Labels and Pencils need only the standard library. For all twenty-seven, use [Mathlib v4.28.0](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365) with its dependencies and compiled modules. A full cache works. To fetch just the required modules in a fresh sibling directory, use the following commands in a POSIX shell.
+Sweep, Allocation, Labels and Pencils need only the standard library. For all thirty, use [Mathlib v4.28.0](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365) with its dependencies and compiled modules. A full cache works. To fetch just the required modules in a fresh sibling directory, use the following commands in a POSIX shell.
 
 ```sh
 git clone --depth 1 --branch v4.28.0 https://github.com/leanprover-community/mathlib4.git ../mathlib4

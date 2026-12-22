@@ -18,14 +18,20 @@ With at most five standard T states, the ratio of conditional fidelity to $F_0$ 
 | --- | ---: | ---: |
 | Stabilizer processing | 0.500000 | 1 |
 | Five T gates, best selected outputs | 0.660189 | 0.323223 at most, attained |
-| Five T gates, all attempts | at most 0.551777 | 1 |
+| Five T gates, [recover another quarter](circuits/five_reuse.qasm) | 0.590326 | 0.573223 |
+| Five T gates, [select by a further parity](circuits/five_split.qasm) | 0.537469 | 0.893306 |
+| Five T gates, [all attempts](circuits/five_all.qasm) | 0.506797 | 1 |
 | Continuous rotations, three stages | 0.598076 | 1 |
 | Arbitrary local filters | supremum 0.750000 | the exhibited sequence tends to zero |
+
+**The four five-T rows determine the entire optimum for these eight qubits.** Interpolate $(p,pF)$ between neighboring rows and the origin, then divide by the delivery probability $p$. At $p=1$ the exact value is $19(2+\sqrt{2})/128$. The [calculator](five_frontier.py) returns the probabilities for choosing complete circuits before a run. For example, requiring $F\ge 0.60$ permits at most $5(\sqrt{2}-1)/4\approx 51.78\%$ delivery. The threshold for *any* improvement extends to the inventory family in S14, with the first two segments exact in every improvable qubit instance.
 
 Any improvement in this example needs nonstabilizer maps at A, B and D on the same refined record. For **any** pure stabilizer conversion in prime dimension, granting arbitrary operations to only two laboratories gives no improvement. The [ten-wire grid circuit](circuits/five_grid.qasm) uses five phase gates and fourteen nearest-neighbor two-qubit gates, including preparation.
 
 ```sh
 python stabilizer_gap.py 1 1 1 2 1
+python five_frontier.py --acceptance 3/4
+python five_frontier.py --fidelity 0.60
 python eight.py --design --grid --trials 1800 --attempts 6000 --margin .01
 python eight_noise.py --grid --model .0002 .003 .005 --trials 1800 --attempts 6000 --margin .01
 ```
@@ -179,7 +185,9 @@ python verification/cluster.py
 - Optional numerical checks use Qiskit 2.6.3 with the QASM importer and SciPy 1.18.1. Run `python verification/qiskit_routing.py`, `python verification/qiskit_audit.py` and `python verification/scipy_routing.py`. The last script compares 4,400 independently formulated linear programs against the rational results.
 - The [group-size calculation](verification/processing_check.py) checks 323 physical columns and the finite obstruction lists. Run [Normaliz](verification/normaliz_check.py) independently from the starting inequalities. The [price checks](verification/price_tests.py) reduce two finite lists to their analytic cases. See the [bridge estimates](verification/bridge_moment.py), [one-branch examples](verification/adaptive_bridge.py) and [measurement checks](verification/pair_measurements.py). Run `python verification/qiskit_grid.py` for both grids and `python verification/qiskit_blocks.py` for the joint test.
 - [Two exact enumerations](paper/gap.pdf) compare stabilizer codes and rays on five resource qubits. [Pauli enumeration](verification/magic.py) is in the main suite. Run `python verification/five_basis.py` with NumPy to recompute the 31,990,464 cases in the graph eigenbasis. [Inventory and readout checks](verification/gap.py) include 32,768 order vectors and 1,728 basis and word combinations. Also run `python verification/eight_density.py` and `python verification/qiskit_eight.py` for forward noise and state-vector comparisons.
-- [Twenty-seven Lean files](formal/README.md) cover selected mathematical statements, including polynomial interpolation. See the file-level descriptions for the many parts that remain written proofs.
+- The [five-T frontier](verification/five_optimum.py) uses a physical lift census, a recovery recursion and first-sign comparisons. The main suite recomputes the census, checks the support lines using the [stored recovery and comparison results](verification/five_bounds.json), and checks 368 circuit records in [exact arithmetic](verification/five_exact.py). **Run `python verification/five_optimum.py` with NumPy to recompute both large integer bounds.** Run `python verification/qiskit_all.py` for the three new circuits.
+- The optional [numerical audit](verification/five_audit.py) imports no proof routines. Run `python verification/five_audit.py` with NumPy. It reconstructs the 150 recovery bounds from the listed inputs, generates 36,720 affine stabilizer rays on four qubits and checks both coherent Gram tests on all 1,080 directions without orbit reduction. Use one BLAS thread for small matrix products if available.
+- [Thirty Lean files](formal/README.md) cover selected mathematical statements, including polynomial interpolation. See the file-level descriptions for the many parts that remain written proofs.
 
 ## Calculators
 
@@ -202,6 +210,6 @@ python atg_bound.py --graph examples/pentagon.json
 
 ## Open questions
 
-Can one resolve all single-batch orders without clusters? What is the best unconditional fidelity with five T states? For groups of three or four, what is the sharp bridge overlap for an odd number of batches at nonsquare dimension above the reliable rate? For groups of two, [S15](paper/gap.pdf) gives the exact value at every dimension. Do the other prices give optimal decay exponents for varying groups? Can the six-port test be realized with independently controlled timing and characterized imperfections? See the [scope assessment](paper/priority.md).
+Can one resolve all single-batch orders without clusters? How large can the deterministic five-T advantage be across all pure stabilizer conversions? The eight-port instance is solved in [S17–S22](paper/gap.pdf). For groups of three or four, what is the sharp bridge overlap for an odd number of batches at nonsquare dimension above the reliable rate? For groups of two, [S15](paper/gap.pdf) gives the exact value at every dimension. Do the other prices give optimal decay exponents for varying groups? Can the six-port test be realized with independently controlled timing and characterized imperfections? See the [scope assessment](paper/priority.md).
 
 Can interactive LOCC improve on 1/4 for the small circuit task? The draft bounds the optimum for complete separable instruments between $168/361$ and $7/15$. The lower bound uses a separable instrument whose LOCC implementation is unknown. The five-cycle rate and the best finite overhead for removing arbitrary nonzero weights are also open.

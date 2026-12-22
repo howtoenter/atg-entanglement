@@ -95,7 +95,7 @@ def solve(n, a, b, x, y, d=2):
             technique = "disjoint stock rectangles"
     if d == 2 and (n, a, b, x, y) == (1, 1, 1, 2, 1):
         upper = "1/2 + (sqrt(6) - sqrt(2))/8"
-    return {"local_dimension": d, "P_AD_BD": [n, a, b], "AB_CD": [x, y],
+    out = {"local_dimension": d, "P_AD_BD": [n, a, b], "AB_CD": [x, y],
             "price_loss": str(Q(m2, 2)),
             "Clifford_optimum_in_prime_dimension": str(cliff) if is_prime(d) else None,
             "two_source_construction": str(cliff),
@@ -103,6 +103,16 @@ def solve(n, a, b, x, y, d=2):
             "construction": technique,
             "two_source_plan": plan(n, a, b, x, y, False),
             "LOCC_plan": plan(n, a, b, x, y, True)}
+    if d == 2:
+        out["deterministic_improvement_possible"] = bool(m2 % 2)
+        out["minimum_T_count_for_deterministic_improvement"] = 5 if m2 % 2 else None
+        out["five_T_deterministic_achieved"] = (f"({base}) * 19*(2+sqrt(2))/128"
+                                                if m2 % 2 else str(cliff))
+        out["five_T_deterministic_exact"] = (not m2 % 2 or (n, a, b, x, y) == (1, 1, 1, 2, 1))
+        if m2 % 2:
+            out["five_T_optimal_ratio_through_p=(6-sqrt(2))/8"] = (
+                "min((5+3*sqrt(2))/7, 1+(sqrt(2)-1)/(4*p)), p>0")
+    return out
 
 
 def main():

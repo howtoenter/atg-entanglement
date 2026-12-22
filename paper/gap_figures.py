@@ -9,9 +9,9 @@ from figures import Plot, INK, GREEN, PALE, RUST, LIGHT, GREY, WHITE
 
 
 def source_gain():
-    p = Plot(1200, 384, "A three-source network and a universal upper bound on the five-T gain")
+    p = Plot(1200, 384, "A three-source network and the exact five-T tradeoff between acceptance and fidelity")
     p.text(16, 29, "a", 28, INK, "start", 700)
-    p.text(141, 31, "Eight input qubits", 26, INK, weight=700)
+    p.text(156, 31, "Eight input qubits", 26, INK, weight=700)
     p.text(436, 31, "Bell targets", 26, INK, weight=700)
     p.line(561, 3, 561, 375, LIGHT, 2)
     rows = (101, 167, 245, 311)
@@ -39,33 +39,47 @@ def source_gain():
         p.text(x, y, s, 22, RUST, weight=700)
     p.text(273, 368, "Local T states at A, B, D", 24, RUST)
     p.text(587, 29, "b", 28, INK, "start", 700)
-    p.text(655, 30, "Conditional fidelity / stabilizer optimum", 25, INK, "start", 700)
+    p.text(646, 30, "Best conditional fidelity with five T states", 25, INK, "start", 700)
 
     def xy(x, y):
-        return 667+x*477, 314-(y-1)*662
+        return 672+x*472, 312-(y-.5)*1320
 
     for j in range(4):
-        z = 1+j/10
+        z = .5+j/20
         y = xy(0, z)[1]
         p.line(*xy(0, z), *xy(1, z), LIGHT, 2)
-        p.text(651, y+7, f"{z:.1f}", 21, GREY, "end")
+        p.text(657, y+7, f"{z:.2f}", 21, GREY, "end")
     for j in range(5):
         x = j/4
-        p.line(*xy(x, 1), *xy(x, .99), INK, 1.5)
-        p.text(xy(x, 1)[0], 343, f"{x:g}", 21, GREY)
-    r = (4-sqrt(2))/8
-    g = (5+3*sqrt(2))/7
-    limit = [(0, g), (r, g)]+[(x/400, 1+(sqrt(2)-1)/(4*(x/400))) for x in range(130, 401)]
-    p.poly([xy(*v) for v in [(0, 1), *limit, (1, 1)]], "none", fill=PALE, closed=True)
-    p.line(*xy(0, 1), *xy(0, 1.36), INK, 2)
-    p.line(*xy(0, 1), *xy(1, 1), INK, 2)
-    p.poly([xy(*v) for v in limit], GREEN, 4.3)
-    p.line(*xy(r, 1), *xy(r, g), RUST, 2, "7 6")
-    p.disk(*xy(r, g), 9, RUST)
-    p.text(849, 90, "Attained by the circuit", 23, RUST, "start")
-    p.text(748, 244, "0.3232", 22, RUST, weight=700)
-    p.text(1094, 181, "Upper bound", 23, GREEN)
-    p.text(910, 378, "Probability of acceptance", 23, INK)
+        p.line(*xy(x, .5), *xy(x, .494), INK, 1.5)
+        p.text(xy(x, .5)[0], 341, f"{x:g}", 21, GREY)
+    t = sqrt(2)
+    vertices = [(0, 0), ((4-t)/8, (2+t)/16), ((6-t)/8, (4+t)/16),
+                ((30-t)/32, 9*(2+t)/64), (1, 19*(2+t)/128)]
+    limit = []
+    for (x, y), (a, b) in zip(vertices, vertices[1:]):
+        for j in range(81):
+            u = j/80
+            z = x+u*(a-x)
+            limit.append((z, (y+u*(b-y))/z if z else (5+3*t)/14))
+    p.poly([xy(*v) for v in [(0, .5), *limit, (1, .5)]], "none", fill=PALE, closed=True)
+    p.line(*xy(0, .5), *xy(0, .683), INK, 2)
+    p.line(*xy(0, .5), *xy(1, .5), INK, 2)
+    z = vertices[2][0]
+    while z < 1:
+        a = min(z+.021, 1)
+        p.line(*xy(z, .5+(t-1)/(8*z)), *xy(a, .5+(t-1)/(8*a)), GREY, 3)
+        z = a+.014
+    p.poly([xy(*v) for v in limit], GREEN, 4.5)
+    for (x, y), (dx, dy) in zip(vertices[1:], [(11, -12), (-75, 30), (-74, 29), (0, -24)]):
+        a, b = xy(x, y/x)
+        p.disk(a, b, 8.3, RUST)
+        p.text(a+dx, b+dy, f"{y/x:.3f}", 21, RUST, "start" if dx else "middle", 700)
+    p.text(750, 286, "F = 0.5 with 0–4 T states", 20, INK, "start")
+    p.text(1057, 142, "Universal", 20, GREY)
+    p.text(1057, 165, "bound", 20, GREY)
+    p.line(1050, 173, 1060, 220, GREY, 1.5)
+    p.text(905, 376, "Probability of acceptance", 23, INK)
     p.save("five-gain")
 
 

@@ -1558,6 +1558,10 @@
     }
   },
   "small_network": {
+    "five_T_frontier": {
+      "vertices": 4,
+      "mixtures_and_inverse": 100
+    },
     "prices": {
       "inventories_and_orders": 32768,
       "half_integer": 756
@@ -1585,7 +1589,9 @@
       "thresholds": [
         16,
         24,
-        36,
+        35,
+        856,
+        1412,
         151,
         223,
         642,
@@ -1594,6 +1600,451 @@
         1265
       ]
     }
+  },
+  "five_programs": {
+    "five_t": {
+      "branches": 128,
+      "accepted_branches": 64,
+      "p": [
+        "1/2",
+        "-1/8"
+      ],
+      "pF": [
+        "1/8",
+        "1/16"
+      ]
+    },
+    "five_grid": {
+      "branches": 16,
+      "accepted_branches": 8,
+      "p": [
+        "1/2",
+        "-1/8"
+      ],
+      "pF": [
+        "1/8",
+        "1/16"
+      ]
+    },
+    "five_all": {
+      "branches": 80,
+      "accepted_branches": 80,
+      "p": [
+        "1",
+        "0"
+      ],
+      "pF": [
+        "19/64",
+        "19/128"
+      ]
+    },
+    "five_split": {
+      "branches": 112,
+      "accepted_branches": 80,
+      "p": [
+        "15/16",
+        "-1/32"
+      ],
+      "pF": [
+        "9/32",
+        "9/64"
+      ]
+    },
+    "five_reuse": {
+      "branches": 32,
+      "accepted_branches": 24,
+      "p": [
+        "3/4",
+        "-1/8"
+      ],
+      "pF": [
+        "1/4",
+        "1/16"
+      ]
+    }
+  },
+  "five_upper_assembly": {
+    "census": {
+      "partitions": {
+        "BBS": 72,
+        "BPS": 180,
+        "BSSS": 60,
+        "excluded": 324
+      },
+      "planes": 10795,
+      "parities_tested": 1548,
+      "survivors_A_B_D_Dextra": [
+        9,
+        9,
+        9,
+        36
+      ],
+      "arrays": 104,
+      "marked_types": 59,
+      "sibling_arrays": 50
+    },
+    "from_stored_recoveries_and_comparison": [
+      {
+        "price": [
+          0,
+          0,
+          1
+        ],
+        "support": [
+          38,
+          19,
+          128
+        ],
+        "classes": [
+          {
+            "first": 0,
+            "tag": -4,
+            "count": 6,
+            "conditional_ceiling": [
+              9873,
+              1792,
+              24576
+            ]
+          },
+          {
+            "first": 0,
+            "tag": 0,
+            "count": 11,
+            "conditional_ceiling": [
+              38,
+              19,
+              128
+            ]
+          },
+          {
+            "first": 0,
+            "tag": 4,
+            "count": 4,
+            "conditional_ceiling": [
+              32182,
+              4827,
+              81920
+            ]
+          },
+          {
+            "first": 1,
+            "tag": -5,
+            "count": 7,
+            "conditional_ceiling": [
+              2829,
+              1055,
+              7936
+            ]
+          },
+          {
+            "first": 1,
+            "tag": -4,
+            "count": 6,
+            "conditional_ceiling": [
+              9873,
+              1792,
+              24576
+            ]
+          },
+          {
+            "first": 1,
+            "tag": 0,
+            "count": 8,
+            "conditional_ceiling": [
+              11910,
+              3261,
+              32768
+            ]
+          },
+          {
+            "first": 2,
+            "tag": -5,
+            "count": 7,
+            "conditional_ceiling": [
+              19635,
+              8263,
+              63488
+            ]
+          },
+          {
+            "first": 2,
+            "tag": -4,
+            "count": 3,
+            "conditional_ceiling": [
+              4173,
+              1408,
+              12288
+            ]
+          },
+          {
+            "first": 2,
+            "tag": 0,
+            "count": 7,
+            "conditional_ceiling": [
+              6679,
+              896,
+              16384
+            ]
+          }
+        ],
+        "opposite_ceiling": [
+          7287,
+          3123,
+          24800
+        ],
+        "type_1_possible": [
+          33206,
+          12853,
+          102400
+        ],
+        "type_2_only": [
+          1,
+          0,
+          2
+        ],
+        "ties": 3
+      },
+      {
+        "price": [
+          1,
+          0,
+          4
+        ],
+        "support": [
+          6,
+          19,
+          128
+        ],
+        "classes": [
+          {
+            "first": 0,
+            "tag": -4,
+            "count": 6,
+            "conditional_ceiling": [
+              3729,
+              1792,
+              24576
+            ]
+          },
+          {
+            "first": 0,
+            "tag": 0,
+            "count": 11,
+            "conditional_ceiling": [
+              6,
+              19,
+              128
+            ]
+          },
+          {
+            "first": 0,
+            "tag": 4,
+            "count": 4,
+            "conditional_ceiling": [
+              11702,
+              4827,
+              81920
+            ]
+          },
+          {
+            "first": 1,
+            "tag": -5,
+            "count": 7,
+            "conditional_ceiling": [
+              845,
+              1055,
+              7936
+            ]
+          },
+          {
+            "first": 1,
+            "tag": -4,
+            "count": 6,
+            "conditional_ceiling": [
+              3729,
+              1792,
+              24576
+            ]
+          },
+          {
+            "first": 1,
+            "tag": 0,
+            "count": 8,
+            "conditional_ceiling": [
+              3718,
+              3261,
+              32768
+            ]
+          },
+          {
+            "first": 2,
+            "tag": -5,
+            "count": 7,
+            "conditional_ceiling": [
+              3763,
+              8263,
+              63488
+            ]
+          },
+          {
+            "first": 2,
+            "tag": -4,
+            "count": 3,
+            "conditional_ceiling": [
+              1101,
+              1408,
+              12288
+            ]
+          },
+          {
+            "first": 2,
+            "tag": 0,
+            "count": 7,
+            "conditional_ceiling": [
+              2583,
+              896,
+              16384
+            ]
+          }
+        ],
+        "opposite_ceiling": [
+          6941,
+          5189,
+          62000
+        ],
+        "type_1_possible": [
+          52766,
+          55633,
+          512000
+        ],
+        "type_2_only": [
+          1,
+          0,
+          4
+        ],
+        "ties": 3
+      },
+      {
+        "price": [
+          -3,
+          4,
+          6
+        ],
+        "support": [
+          19,
+          -12,
+          24
+        ],
+        "classes": [
+          {
+            "first": 0,
+            "tag": -4,
+            "count": 6,
+            "conditional_ceiling": [
+              90,
+              -53,
+              192
+            ]
+          },
+          {
+            "first": 0,
+            "tag": 0,
+            "count": 11,
+            "conditional_ceiling": [
+              19,
+              -12,
+              24
+            ]
+          },
+          {
+            "first": 0,
+            "tag": 4,
+            "count": 4,
+            "conditional_ceiling": [
+              422,
+              -279,
+              480
+            ]
+          },
+          {
+            "first": 1,
+            "tag": -5,
+            "count": 7,
+            "conditional_ceiling": [
+              34,
+              -19,
+              62
+            ]
+          },
+          {
+            "first": 1,
+            "tag": -4,
+            "count": 6,
+            "conditional_ceiling": [
+              90,
+              -53,
+              192
+            ]
+          },
+          {
+            "first": 1,
+            "tag": 0,
+            "count": 8,
+            "conditional_ceiling": [
+              100,
+              -61,
+              192
+            ]
+          },
+          {
+            "first": 2,
+            "tag": -5,
+            "count": 7,
+            "conditional_ceiling": [
+              154,
+              -97,
+              186
+            ]
+          },
+          {
+            "first": 2,
+            "tag": -4,
+            "count": 3,
+            "conditional_ceiling": [
+              132,
+              -79,
+              288
+            ]
+          },
+          {
+            "first": 2,
+            "tag": 0,
+            "count": 7,
+            "conditional_ceiling": [
+              132,
+              -85,
+              192
+            ]
+          }
+        ],
+        "opposite_ceiling": [
+          67,
+          1685,
+          46500
+        ],
+        "type_1_possible": [
+          7626,
+          -4063,
+          24000
+        ],
+        "type_2_only": [
+          43,
+          -28,
+          48
+        ],
+        "ties": 5
+      }
+    ]
   },
   "snapshot_formula": {
     "model_ppb_floor": [

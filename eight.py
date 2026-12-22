@@ -222,7 +222,7 @@ def cap(margin, ceiling="four", heralded=False):
     if ceiling == "five-t":
         # Round the irrational null UP. All attempts must count to
         # use the stronger unheralded bound.
-        fid = (5+3*SQRT2_HI)/14 if heralded else (3+SQRT2_HI)/8
+        fid = (5+3*SQRT2_HI)/14 if heralded else 19*(2+SQRT2_HI)/128
     elif ceiling == "four":
         fid = Q(1, 2)
     else:
