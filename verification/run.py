@@ -43,6 +43,8 @@ from sep_split import verify_split
 from likelihood import verify as verify_likelihood
 from cycle_exact import verify as verify_cycle
 from rounds_exact import verify as verify_rounds
+from limit_game import verify as verify_limit_game
+from limit_net import verify as verify_limit_net
 from five_exact import verify as verify_five_programs
 from five_optimum import stored as stored_five_bounds
 from extraction import CZ, contract_rows, require
@@ -91,6 +93,8 @@ def main():
               "separable_and_local": verify_split(args.full),
               "likelihood": verify_likelihood(args.full),
               "unbounded_cycle": verify_cycle(args.full),
+              "limits_game": verify_limit_game(args.full),
+              "limits_network": verify_limit_net(args.full),
               "broadcasts": verify_rounds(args.full),
               "five_programs": verify_five_programs(),
               "five_upper_assembly": stored_five_bounds() if args.full else None,

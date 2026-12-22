@@ -1626,6 +1626,33 @@
     "tail_terms": 256,
     "symmetry_minor_mod_11": 1
   },
+  "limits_game": {
+    "subroutines": 1056,
+    "doubling_steps": 13824,
+    "longest_recursion": 68,
+    "largest_coordinate": 99,
+    "reconstructed_cases": 21600,
+    "paired_row_samples": 13860,
+    "outer_exits": 66,
+    "outer_pairs": 32
+  },
+  "limits_network": {
+    "local_dimension": 363588,
+    "visible_bits": 355,
+    "hidden_bits": 3661,
+    "full_adders": 1097,
+    "phase_registers": 11338,
+    "wire_variables": 21982,
+    "ternary_equations": 126799,
+    "rigid_edges": 485293,
+    "strict_diagonal_dominance_margin_above": "1/4",
+    "phase_table_triples": 27,
+    "signed_means": 201,
+    "admissible_samples": 210,
+    "rejected_samples": 210,
+    "correction_replays": 3,
+    "lower_triangle_entries": 695124
+  },
   "broadcasts": {
     "support_instances": 20544,
     "distinct_products": 78125,

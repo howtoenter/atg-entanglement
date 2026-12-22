@@ -4,7 +4,24 @@
 
 [Literature comparison](paper/priority.md) · [Experiment guide](circuits/README.md) · [Snapshot study](verification/snapshots.json)
 
-Twelve AI-generated research manuscripts, updated 22 December 2026. They are open for independent review. The circuit studies combine exact checks, ideal simulation and stated error models. No priority claim has been established.
+Thirteen AI-generated research manuscripts, updated 22 December 2026. They are open for independent review. The circuit studies combine exact checks, ideal simulation and stated error models. No priority claim has been established.
+
+## Can every arbitrarily accurate conversion be approached by one protocol?
+
+[Pure-state conversion at the boundary of LOCC](paper/limits.pdf) proposes a three-party counterexample. The two specified pure states have full local ranks. For every positive error tolerance a finite local protocol works. The paper shows that no single sequence of linked local instruments converges to the required output on this input. A compatible history matters because the next instrument must extend what has already happened.
+
+Even the mean number of broadcasts grows as $\log(1/\epsilon)$ when every run must deliver and squared fidelity is at least $1-\epsilon$. If the deadline grows without bound but more slowly than this logarithm, the optimal probability of still running tends to **9/16**. This is an asymptotic result. The proof gives no practical accuracy threshold.
+
+![A dyadic sequence and the exact probability of following its central path](paper/figures/limits-mass.svg)
+
+The [generator](limits.py) describes the two states via sparse local matrices of dimension 363,588. S4 and S10 explain the file format. The construction is theoretical. The numerical replays with NumPy use smaller instances of the encoding.
+
+```sh
+python limits.py --export limits.json.gz
+python verification/limit_game.py --full
+python verification/limit_net.py --full
+python verification/limit_physical.py
+```
 
 ## Can a fixed pure-state conversion require unbounded communication?
 
@@ -23,11 +40,11 @@ python infinite.py --export cycle.npz
 
 The last two commands use NumPy. They replay every local branch. The export creates a new file with both state vectors and all instruments needed for a cycle. See [S4](paper/infinite.pdf) for the array layout.
 
-The construction and the next paper address the two questions in [Hebenstreit et al., Fig. 1 and Sec. V](https://arxiv.org/abs/1911.00004). For deterministic transformations of full pure states at matching dimensions, the proposed relations are
+The twelve-level construction and [the channel result](paper/closure.pdf) address the two questions in [Hebenstreit et al., Fig. 1 and Sec. V](https://arxiv.org/abs/1911.00004). For deterministic transformations of full pure states at matching dimensions, the proposed relations are
 
-$\mathrm{LOCC}_{N} \subsetneq_T \mathrm{LOCC} \subseteq_T \overline{\mathrm{LOCC}} \subsetneq_T \mathrm{SEP}_1 \subsetneq_T \mathrm{SEP}$.
+$\mathrm{LOCC}_{N} \subsetneq_T \mathrm{LOCC} \subsetneq_T \overline{\mathrm{LOCC}} \subsetneq_T \mathrm{SEP}_1 \subsetneq_T \mathrm{SEP}$.
 
-Here $N$ denotes the union over finite round bounds, the bar allows arbitrary approximation, and the subscript 1 requires invertible product Kraus operators. The last strict inclusion was already known. The distinction between composable protocols and arbitrary approximation is left open by these papers.
+Here $N$ denotes the union over finite round bounds, the bar allows arbitrary approximation, and the subscript 1 requires invertible product Kraus operators. The last strict inclusion was already known. The new claim about the second inclusion uses [LOCC-linked instruments](https://arxiv.org/abs/1210.4583). The three new strictness arguments use different pairs of states.
 
 ## What can arbitrarily long local protocols do?
 
@@ -150,6 +167,7 @@ This probability is optimal if classical messages between the two links are rest
 
 | Question | Result in the draft | Where to look |
 | --- | --- | --- |
+| Can arbitrarily accurate conversion require changing the protocol? | A fixed full-rank pair separating linked instruments from the closure, with a sharp limiting unfinished fraction. | [Limits, Theorems 1–2](paper/limits.pdf) |
 | Can a fixed pure conversion require an unbounded number of broadcasts? | Two filtered GHZ states with minimum expected count three, an exact geometric tail and a unique implementing separable channel. | [Unbounded rounds, Theorems 1–3](paper/infinite.pdf) |
 | Can singular records be needed in the limit of local protocols? | They can be eliminated for a deterministic pure conversion to a full target at the same local dimensions. | [Closure, Theorems 1 and 4](paper/closure.pdf) |
 | How much interaction can a pure transformation require? | A shortest schedule rule under commuting symmetry actions and examples requiring any prescribed number of broadcasts. | [Rounds, Theorems 1–2](paper/rounds.pdf) |
@@ -232,11 +250,12 @@ python verification/cluster.py
 - [Two exact enumerations](paper/gap.pdf) compare stabilizer codes and rays on five resource qubits. [Pauli enumeration](verification/magic.py) is in the main suite. Run `python verification/five_basis.py` with NumPy to recompute the 31,990,464 cases in the graph eigenbasis. [Inventory and readout checks](verification/gap.py) include 32,768 order vectors and 1,728 basis and word combinations. Also run `python verification/eight_density.py` and `python verification/qiskit_eight.py` for forward noise and state-vector comparisons.
 - The [five-T frontier](verification/five_optimum.py) uses a physical lift census, a recovery recursion and first-sign comparisons. The main suite recomputes the census, checks the support lines using the [stored recovery and comparison results](verification/five_bounds.json), and checks 368 circuit records in [exact arithmetic](verification/five_exact.py). **Run `python verification/five_optimum.py` with NumPy to recompute both large integer bounds.** Run `python verification/qiskit_all.py` for the three new circuits.
 - The optional [numerical audit](verification/five_audit.py) imports no proof routines. Run `python verification/five_audit.py` with NumPy. It reconstructs the 150 recovery bounds from the listed inputs, generates 36,720 affine stabilizer rays on four qubits and checks both coherent Gram tests on all 1,080 directions without orbit reduction. Use one BLAS thread for small matrix products if available.
+- [Classical splits](verification/limit_game.py) check 13,824 dyadic steps at 32 scales. [Encoding tests](verification/limit_net.py) exercise 210 accepted and 210 rejected records, then check 695,124 entries across three phase corrections. The optional [physical replay](verification/limit_physical.py) tests small instances with NumPy, using complete vectors for dimension 106 and inner products for dimension 319.
 - [The 12-level protocol](verification/cycle_exact.py) checks all 64 label assignments in fifth-root arithmetic, all 20,736 joint effect entries, a nonzero twelve-dimensional minor and the first 256 tail terms. Run `python infinite.py --verify` separately for full-vector replay.
 - [Likelihood checks](verification/likelihood.py) use rational weights on 48 successive filters and a variant with null records. [Round tests](verification/rounds_exact.py) compare subgroup enumeration on 20,544 families and propagate the full four-triple circuit over 81 transcripts.
 - The [separable sign proof](verification/sep_bound.py) is a **separate required computation for the noncommuting upper bound**. Run `python verification/sep_bound.py --cc clang` with NumPy and a C11 compiler supporting signed 128-bit integers. This recomputes both determinant expansions and the integer interval check on 36 orders of spectra and 45 noncorner angular terms. The standard-library suite verifies the [primitive expansions](verification/sep_polynomial.py), [minors and qutrit example](verification/sep_split.py).
 - A [numerical check of the separable derivation](verification/sep_audit.py) uses full state vectors and complex rotations of both equality cases. Run `python verification/sep_audit.py` with NumPy. The sign checker separately cross-checks its compiled routines on signed test inputs using Python integers.
-- [36 Lean files](formal/README.md) cover selected mathematical statements, including polynomial interpolation. See the file-level descriptions for the many parts that remain written proofs.
+- [40 Lean files](formal/README.md) cover selected mathematical statements, including polynomial interpolation. See the file-level descriptions for the many parts that remain written proofs.
 
 ## Calculators
 

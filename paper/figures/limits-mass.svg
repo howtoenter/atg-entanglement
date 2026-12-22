@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 350" width="1250" height="350" role="img"><title>The dyadic construction and the fraction still on the central path</title>
+<rect width="1250" height="350" fill="#ffffff"/>
+<line x1="601.000" y1="5.000" x2="601.000" y2="342.000" stroke="#e6ecec" stroke-width="2"/>
+<text x="12.00" y="27.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="26" font-weight="700" text-anchor="start">a</text>
+<text x="296.00" y="27.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="26" font-weight="700" text-anchor="middle">Two steps halve the parameter</text>
+<text x="620.00" y="27.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="26" font-weight="700" text-anchor="start">b</text>
+<text x="930.00" y="27.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="26" font-weight="700" text-anchor="middle">Probability of reaching pair N + 1</text>
+<circle cx="80.000" cy="130.000" r="36" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="80.00" y="138.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="700" text-anchor="middle">D(t)</text>
+<line x1="118.000" y1="130.000" x2="240.000" y2="130.000" stroke="#006961" stroke-width="3"/>
+<polygon fill="#006961" stroke="#006961" stroke-width="2" stroke-linejoin="round" points="242.000,130.000 229.000,124.000 229.000,136.000"/>
+<text x="182.00" y="108.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">1 − p</text>
+<line x1="80.000" y1="168.000" x2="80.000" y2="245.000" stroke="#a44929" stroke-width="3"/>
+<polygon fill="#a44929" stroke="#a44929" stroke-width="2" stroke-linejoin="round" points="80.000,252.000 74.000,237.000 86.000,237.000"/>
+<text x="99.00" y="212.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="24" font-weight="400" text-anchor="middle">p</text>
+<text x="80.00" y="285.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="24" font-weight="700" text-anchor="middle">B(t)</text>
+<text x="185.00" y="65.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">X speaks</text>
+<circle cx="286.000" cy="130.000" r="36" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="286.00" y="138.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="700" text-anchor="middle">L(t)</text>
+<line x1="324.000" y1="130.000" x2="446.000" y2="130.000" stroke="#006961" stroke-width="3"/>
+<polygon fill="#006961" stroke="#006961" stroke-width="2" stroke-linejoin="round" points="448.000,130.000 435.000,124.000 435.000,136.000"/>
+<text x="388.00" y="108.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">1 − p</text>
+<line x1="286.000" y1="168.000" x2="286.000" y2="245.000" stroke="#a44929" stroke-width="3"/>
+<polygon fill="#a44929" stroke="#a44929" stroke-width="2" stroke-linejoin="round" points="286.000,252.000 280.000,237.000 292.000,237.000"/>
+<text x="305.00" y="212.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="24" font-weight="400" text-anchor="middle">p</text>
+<text x="286.00" y="285.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="24" font-weight="700" text-anchor="middle">C(t/2)</text>
+<text x="391.00" y="65.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">Y speaks</text>
+<circle cx="495.000" cy="130.000" r="36" stroke="#006961" stroke-width="2" fill="#d9eee9"/>
+<text x="495.00" y="138.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="700" text-anchor="middle">D(t/2)</text>
+<text x="486.00" y="226.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">Repeat or</text>
+<text x="486.00" y="253.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">finish as at O</text>
+<text x="285.00" y="334.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">Start at t = 1/4,   p = t / (2 − t)</text>
+<line x1="706.000" y1="60.480" x2="1178.000" y2="60.480" stroke="#e6ecec" stroke-width="2"/>
+<text x="681.00" y="66.48" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="20" font-weight="400" text-anchor="end">100%</text>
+<line x1="706.000" y1="150.280" x2="1178.000" y2="150.280" stroke="#e6ecec" stroke-width="2"/>
+<text x="681.00" y="156.28" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="20" font-weight="400" text-anchor="end">80%</text>
+<line x1="706.000" y1="240.080" x2="1178.000" y2="240.080" stroke="#e6ecec" stroke-width="2"/>
+<text x="681.00" y="246.08" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="20" font-weight="400" text-anchor="end">60%</text>
+<line x1="706.000" y1="256.918" x2="1207.500" y2="256.918" stroke="#a44929" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="1050.00" y="139.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="27" font-weight="700" text-anchor="middle">Limit   9/16</text>
+<text x="1050.00" y="168.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">56.25% of all runs</text>
+<line x1="1137.000" y1="181.000" x2="1137.000" y2="248.000" stroke="#a44929" stroke-width="1.5"/>
+<polyline fill="none" stroke="#006961" stroke-width="4" stroke-linejoin="round" points="706.000,60.480 765.000,179.602 824.000,222.120 883.000,240.360 942.000,248.836 1001.000,252.924 1060.000,254.933 1119.000,255.928 1178.000,256.423"/>
+<circle cx="706.000" cy="60.480" r="7" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="706.00" y="302.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">0</text>
+<circle cx="765.000" cy="179.602" r="7" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="765.00" y="302.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">1</text>
+<circle cx="824.000" cy="222.120" r="7" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="824.00" y="302.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">2</text>
+<circle cx="883.000" cy="240.360" r="7" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="883.00" y="302.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">3</text>
+<circle cx="942.000" cy="248.836" r="7" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="942.00" y="302.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">4</text>
+<circle cx="1001.000" cy="252.924" r="7" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="1001.00" y="302.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">5</text>
+<circle cx="1060.000" cy="254.933" r="7" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="1060.00" y="302.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">6</text>
+<circle cx="1119.000" cy="255.928" r="7" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="1119.00" y="302.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">7</text>
+<circle cx="1178.000" cy="256.423" r="7" stroke="#ffffff" stroke-width="2" fill="#006961"/>
+<text x="1178.00" y="302.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">8</text>
+<text x="945.00" y="334.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">Pairs of splits completed, N</text>
+</svg>

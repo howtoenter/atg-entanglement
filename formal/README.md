@@ -1,9 +1,13 @@
 # Formal checks
 
-The files use Lean 4.28.0. They encode selected finite mathematical statements. The scope of each statement is important for interpreting a successful run.
+The files use Lean 4.28.0. They encode selected mathematical statements, including countable sums for stopped histories. The scope of each statement is important for interpreting a successful run.
 
 | File | Main results | Scope |
 | --- | --- | --- |
+| [Stopping](Stopping.lean) | `classify`, `zero_pair`, `upper_region`, `zero_transfer`, `at_prefix`, `obstruction` | Classification when all rows hold and impossibility of stopping in the two curves or the origin in limits. The last result assumes the prefix mean identities as sums over stopped histories. |
+| [Deadline](Deadline.lean) | `left_read`, `right_read`, `step`, `steps`, `split_x`, `split_y`, `mass_step`, `lower_fraction` | Positive-coordinate readout comparisons given the mixed-moment and squared Cauchy inequalities, the propagation of error, the two outer splits and a finite mass bound. The semialgebraic estimates and protocol reduction in limits remain external. |
+| [FlatBlock](FlatBlock.lean) | `extract`, `expand`, `single` | A flat vector cannot have two nonzero coefficients at an ordered pair of distinct phases with a unique ratio in the stated frequency list. The support and permutation arguments in limits S4 remain external. |
+| [PhaseLogic](PhaseLogic.lean) | `mask`, `ordered`, `add`, `selector`, `predicate` | All ternary phase choices, distinct ordered differences and the finite adder and selection identities of limits. This does not verify the whole compiler. |
 | [Cycle](Cycle.lean) | `count`, `unique`, `ratio`, `flat`, `rotate`, `invariant`, `center`, `line`, `split`, `vertical`, `tail` | The four allowed count pairs, one-step potential estimates and survival bound in infinite. The reduction to two coordinates, classification of the channel and approximate error bound are external. |
 | [Likelihood](Likelihood.lean) | `crossing`, `one_step`, `shrink`, `charge`, `estimate` | The bound in closure Lemma 2 on arbitrary finite trees, given the local step and continuation hypotheses. |
 | [FullRank](FullRank.lean) | `jump`, `effect`, `half`, `no_atom` | Scalar comparison, event bound and elimination of a zero atom in closure. The spectral assumptions and weak convergence are external. |
@@ -51,7 +55,7 @@ Run from the repository root. With [elan](https://github.com/leanprover/elan) on
 python formal/check.py --std
 ```
 
-Sweep, Allocation, Labels and Pencils need only the standard library. For all 36, use [Mathlib v4.28.0](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365) with its dependencies and compiled modules. A full cache works. To fetch just the required modules in a fresh sibling directory, use the following commands in a POSIX shell.
+Sweep, Allocation, Labels, Pencils and PhaseLogic need only the standard library. For all 40, use [Mathlib v4.28.0](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365) with its dependencies and compiled modules. A full cache works. To fetch just the required modules in a fresh sibling directory, use the following commands in a POSIX shell.
 
 ```sh
 git clone --depth 1 --branch v4.28.0 https://github.com/leanprover-community/mathlib4.git ../mathlib4
@@ -65,6 +69,7 @@ git clone --depth 1 --branch v4.28.0 https://github.com/leanprover-community/mat
     Mathlib.Data.Finset.Max Mathlib.Tactic.Ring Mathlib.Data.Nat.Find \
     Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.Topology.Order.Compact \
     Mathlib.Topology.Order.IntermediateValue Mathlib.Topology.Order.Real \
+    Mathlib.Topology.Algebra.InfiniteSum.Real \
     Mathlib.Data.Nat.Basic Mathlib.Data.Set.Basic Mathlib.Analysis.SpecificLimits.Basic
 )
 python formal/check.py --mathlib ../mathlib4

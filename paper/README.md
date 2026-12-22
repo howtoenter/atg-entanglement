@@ -2,6 +2,7 @@
 
 | Manuscript | Source | Main dependency |
 | --- | --- | --- |
+| [Pure-state conversion at the boundary of LOCC](limits.pdf) | [Typst](limits.typ) | S1–S3 convert the curves of Aumann and Hart into a finite set of terminal records. S4–S7 realize the test with filtered GHZ states and distinguish two kinds of limits. S8–S9 prove a deadline bound. S10 gives the sparse file layout. |
 | [A pure-state conversion with no finite round bound](infinite.pdf) | [Typst](infinite.typ) | Two filtered three-party GHZ vectors. The letter proves a sharp termination law. S1–S2 treat private memory and uniqueness of the separable channel. The logarithmic cost in S3 uses a compact semialgebraic inequality. |
 | [Zero-probability outcomes in the closure of LOCC](closure.pdf) | [Typst](closure.typ) | The letter compares source and reference transcript laws for pure-state conversion. A1 treats the limiting channel. A2–A4 give the finite-orbit obstruction, three-qutrit example and constructive decision procedure under commuting actions. |
 | [How many broadcasts does a pure-state conversion need?](rounds.pdf) | [Typst](rounds.typ) | The adaptive lower bound, reverse protocol and three-party family use the complete symmetry group and character supports. The claim excluding approximation for a stuck family uses closure Theorem 4. |
@@ -25,11 +26,13 @@ Run these commands from the repository root. The checked-in SVG figures have sta
 
 ```sh
 python paper/figures.py
+python paper/limits_figures.py
 python paper/infinite_figures.py
 python paper/closure_figures.py
 python paper/separation_figures.py
 python paper/rounds_figures.py
 python paper/gap_figures.py
+typst compile paper/limits.typ paper/limits.pdf
 typst compile paper/infinite.typ paper/infinite.pdf
 typst compile paper/closure.typ paper/closure.pdf
 typst compile paper/rounds.typ paper/rounds.pdf

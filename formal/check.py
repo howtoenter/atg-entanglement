@@ -10,18 +10,18 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
-STD = ("Sweep", "Allocation", "Labels", "Pencils")
+STD = ("Sweep", "Allocation", "Labels", "Pencils", "PhaseLogic")
 MATH = ("Extraction", "Endpoint", "Probability", "Activation", "Network", "Prices", "Cone", "Spin", "Channel",
         "Interpolation", "Optimized", "Blocks", "SourceLayer", "Adaptive", "PairTest", "BlockDet", "Reference",
         "BridgeMoment", "FiveT", "IntegerRank", "ParityNorm", "StockWeights", "Triangles", "Frontier", "Comparator", "Projection",
-        "Resultant", "LocalSplit", "Likelihood", "FullRank", "Broadcast", "Cycle")
+        "Resultant", "LocalSplit", "Likelihood", "FullRank", "Broadcast", "Cycle", "Stopping", "Deadline", "FlatBlock")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--mathlib", type=Path, help="path to Mathlib 4.28.0 with required modules built")
-    mode.add_argument("--std", action="store_true", help="only the four standard-library proofs")
+    mode.add_argument("--std", action="store_true", help="only the standard-library proofs")
     parser.add_argument("--lean", default="lean", help="Lean 4.28.0 executable")
     args = parser.parse_args()
     version = subprocess.check_output([args.lean, "--version"], text=True, cwd=ROOT)

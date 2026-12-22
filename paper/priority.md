@@ -1,10 +1,24 @@
 # Which claims merit independent review?
 
-This comparison covers [unbounded communication](infinite.pdf), [channel closure](closure.pdf), [round counts](rounds.pdf), [separable fidelity](separation.pdf), [local magic](gap.pdf), [group size](blocks.pdf), [routing](routing.pdf) and [certification](audit.pdf). The search was updated on 22 December 2026. All twelve manuscripts in this repository are AI-generated drafts. No independent human assessment of originality or correctness is represented here. [中文评估](impact.zh-CN.md)
+This comparison covers [the boundary of LOCC](limits.pdf), [unbounded communication](infinite.pdf), [channel closure](closure.pdf), [round counts](rounds.pdf), [separable fidelity](separation.pdf), [local magic](gap.pdf), [group size](blocks.pdf), [routing](routing.pdf) and [certification](audit.pdf). The search was updated on 22 December 2026. All thirteen manuscripts in this repository are AI-generated drafts. No independent human assessment of originality or correctness is represented here. [中文评估](impact.zh-CN.md)
+
+## Arbitrary accuracy for a fixed pair outside linked LOCC
+
+[The boundary manuscript](limits.pdf) proposes a strict separation for pure-state conversion even with three parties, fixed local dimension, one full pure target and no output label. The logical distinction is between choosing a finite tree at each error tolerance and approaching the same target by extending one chain of instruments. The proposed deadline theorem is for protocols with a public stopping rule. The exclusion of one convergent tree also covers limits that do not report completion.
+
+| Reference | What to check first |
+| --- | --- |
+| [Aumann and Hart, 1986, Example 5.1 and Proposition 5.2](https://doi.org/10.1007/BF02764940) | They give the curve example. In particular approaching the origin without reaching it in finite time is known. Audit the reduction in S1–S3 from a finite visit to these curves to convergence to a **finite** integer set. Check both orders of choosing the two selector vectors and the total dyadic cost. |
+| [Chitambar et al., Sec. II](https://arxiv.org/abs/1210.4583) | Use one sequence of linked instruments, including all coarse labels. Verify that a fine refinement really can be kept throughout the sequence. The conclusion does not address a convention permitting independent replacement of the Kraus history at each pair of adjacent cuts. |
+| [Cohen](https://arxiv.org/abs/2310.05362), [Liu, George and Chitambar](https://arxiv.org/abs/2204.00781) and [Gunn et al.](https://arxiv.org/abs/2307.05192) | Look for results on a single fixed pure input and a single pure output. A nonclosed set of channels, random destinations or multipartite ensembles alone cannot decide this conversion. |
+| [Neven et al., Lemma 3](https://arxiv.org/abs/2007.06256) | The GHZ symmetry is known. Check that the common permutation vanishes, all prescribed equations are enforced by rigid entries and every assignment admits phase corrections on the auxiliary indices. Try to change a phase not allowed by S5 while keeping the block mean. |
+| [Basu and Mohammad-Nezhad](https://arxiv.org/abs/2211.10034) | Audit each compact set and vanishing condition in S7–S9. In particular the second application of the maximal inequality concerns already stopped registers. All powers must be uniform over trees. |
+
+The strongest quantitative claim is an optimal limiting fraction of 9/16, with both the mean and worst-case costs logarithmic in inverse infidelity. The constants in the lower bound do not yield a practical stopping deadline. The local dimension 363,588 is the size of an explicit construction. [Integer tests](../verification/limit_net.py) check the generated equations and three phase assignments. [Matrix replays](../verification/limit_physical.py) use smaller predicates. A laboratory implementation of the full construction has not been demonstrated.
 
 ## A fixed pair requiring unbounded communication
 
-[Hebenstreit et al., Fig. 1](https://arxiv.org/pdf/1911.00004#page=3) ask whether an infinite number of rounds can enlarge the set of deterministic transformations between fully entangled pure states. [The proposed example](infinite.pdf) fixes both states, uses three sites of dimension twelve and has a single correct output. An unbounded protocol terminates almost surely. Its tail would be optimal for every fixed deadline among protocols obliged to finish exactly. S3 treats the different question of how many rounds approximate delivery requires. Separating unbounded composable protocols from their topological closure for this class of transformations remains open here.
+[Hebenstreit et al., Fig. 1](https://arxiv.org/pdf/1911.00004#page=3) ask whether an infinite number of rounds can enlarge the set of deterministic transformations between fully entangled pure states. [The proposed example](infinite.pdf) fixes both states, uses three sites of dimension twelve and has a single correct output. An unbounded protocol terminates almost surely. Its tail would be optimal for every fixed deadline among protocols obliged to finish exactly. S3 treats the different question of how many rounds approximate delivery requires. This pair itself admits a convergent tree. The separate boundary construction above uses a different pair.
 
 | Reference | What to distinguish |
 | --- | --- |
