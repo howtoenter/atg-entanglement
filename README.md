@@ -4,11 +4,52 @@
 
 [Literature comparison](paper/priority.md) · [Experiment guide](circuits/README.md) · [Snapshot study](verification/snapshots.json)
 
-Eight AI-generated research manuscripts, updated 22 December 2026. They are open for independent review. The circuit studies combine exact checks, ideal simulation and stated error models. No priority claim has been established.
+Twelve AI-generated research manuscripts, updated 22 December 2026. They are open for independent review. The circuit studies combine exact checks, ideal simulation and stated error models. No priority claim has been established.
+
+## Can a fixed pure-state conversion require unbounded communication?
+
+**Yes, in the [12-level GHZ construction](paper/infinite.pdf).** Three parties have one specified pure input and want one fixed pure output, both with full local ranks. The exact protocol finishes almost surely after **three broadcasts on average**. No fixed number suffices. For an exact protocol with stopping time $R$, the best possible tail is $\Pr(R>r)=2^{1-r}$ for every positive integer $r$. Thus after eight broadcasts at least one run in 128 must still be going, and the protocol meets this bound. This counts public broadcasts of arbitrary finite length, including the last label. It does not optimize postselection with no obligation to finish.
+
+![Six phase blocks, a cycle of fair splits and optimal termination probabilities](paper/figures/infinite-cycle.svg)
+
+The two speakers alternate fair binary outcomes until an exit, then one trit specifies the final correction. Four continuations return the input. The unique exact separable channel has Kraus rank twelve. If infidelity $\epsilon$ is allowed on every-run delivery, the minimum worst-case round count has order $\log(1/\epsilon)$.
+
+```sh
+python infinite.py --rounds 8
+python verification/cycle_exact.py
+python infinite.py --verify
+python infinite.py --export cycle.npz
+```
+
+The last two commands use NumPy. They replay every local branch. The export creates a new file with both state vectors and all instruments needed for a cycle. See [S4](paper/infinite.pdf) for the array layout.
+
+The construction and the next paper address the two questions in [Hebenstreit et al., Fig. 1 and Sec. V](https://arxiv.org/abs/1911.00004). For deterministic transformations of full pure states at matching dimensions, the proposed relations are
+
+$\mathrm{LOCC}_{N} \subsetneq_T \mathrm{LOCC} \subseteq_T \overline{\mathrm{LOCC}} \subsetneq_T \mathrm{SEP}_1 \subsetneq_T \mathrm{SEP}$.
+
+Here $N$ denotes the union over finite round bounds, the bar allows arbitrary approximation, and the subscript 1 requires invertible product Kraus operators. The last strict inclusion was already known. The distinction between composable protocols and arbitrary approximation is left open by these papers.
+
+## What can arbitrarily long local protocols do?
+
+**Zero-probability outcomes.** A separable transformation can need product operators that vanish on the chosen input. [The closure paper](paper/closure.pdf) proposes an answer to the question in [Hebenstreit et al., Sec. V](https://arxiv.org/abs/1911.00004). Suppose a limiting channel of local operations and classical communication (LOCC) maps a pure state to a pure state of full local ranks, with the same input and output dimensions at every site. The entire limiting channel then has a finite Kraus representation by products of invertible local maps. The proof compares the transcript probabilities on the specified input and the maximally mixed input. It allows both the number and size of broadcasts to grow.
+
+**Exact round counts.** [The communication paper](paper/rounds.pdf) constructs transformations between pure states of three parties that require exactly $m$ broadcasts. Each party holds $m$ qutrits. The optimal protocol alternates between A and B, sending one trit each time. Even the best approximation with fewer broadcasts has squared fidelity strictly below one for each fixed $m$.
+
+![Alternating three-party protocol and the labels that force the order](paper/figures/alternating-trits.svg)
+
+```sh
+python rounds.py --chain 4
+python rounds.py --input examples/ternary-rounds.json
+python rounds.py --qutrit
+```
+
+The first two return A, B, A, B and A, B, A. The third detects the obstruction in a three-qutrit example. For other inputs the [calculator](rounds.py) needs the full nontrivial character supports of the normalized target effects. Check the source symmetry and normalization assumptions in the paper first. A successful search gives the fewest broadcasts and a schedule. Failure excludes even arbitrarily accurate deterministic approximation under those hypotheses.
+
+**A strict separation at imperfect fidelity.** The [separable-channel paper](paper/separation.pdf) computes the optimum for the eight-qubit task below over complete separable channels. It is $(1+3\sqrt{(7\sqrt{105}-69)/384})/2$, or approximately **0.626444514**. The LOCC supremum is at least 0.598076 and strictly smaller than the separable value, even allowing unbounded communication. The actual margin is unknown. This case reduces local dimension at D, so a different argument is needed.
 
 ## Can five T gates help if both endpoints are stabilizer states?
 
-[The new letter and proofs](paper/gap.pdf) consider arbitrary distributed pure stabilizer inputs and targets. The baseline permits local Clifford gates, stabilizer ancillas, Pauli measurements and adaptive classical messages. Let $F_0$ be its best deterministic squared fidelity. Even after selecting measurement records, four extra qubits in arbitrary local states cannot beat $F_0$. The qubits may be entangled within a laboratory. Shared magic or additional shared entanglement is excluded.
+[The five-T letter and proofs](paper/gap.pdf) consider arbitrary distributed pure stabilizer inputs and targets. The baseline permits local Clifford gates, stabilizer ancillas, Pauli measurements and adaptive classical messages. Let $F_0$ be its best deterministic squared fidelity. Even after selecting measurement records, four extra qubits in arbitrary local states cannot beat $F_0$. The qubits may be entangled within a laboratory. Shared magic or additional shared entanglement is excluded.
 
 ![Eight input qubits, three requested pairs and the five-T gain as a function of delivery probability](paper/figures/five-gain.svg)
 
@@ -109,6 +150,10 @@ This probability is optimal if classical messages between the two links are rest
 
 | Question | Result in the draft | Where to look |
 | --- | --- | --- |
+| Can a fixed pure conversion require an unbounded number of broadcasts? | Two filtered GHZ states with minimum expected count three, an exact geometric tail and a unique implementing separable channel. | [Unbounded rounds, Theorems 1–3](paper/infinite.pdf) |
+| Can singular records be needed in the limit of local protocols? | They can be eliminated for a deterministic pure conversion to a full target at the same local dimensions. | [Closure, Theorems 1 and 4](paper/closure.pdf) |
+| How much interaction can a pure transformation require? | A shortest schedule rule under commuting symmetry actions and examples requiring any prescribed number of broadcasts. | [Rounds, Theorems 1–2](paper/rounds.pdf) |
+| Can a local protocol approach the best complete separable fidelity? | A strict gap for a fixed eight-qubit input and three Bell pairs, with an exact separable optimum. | [Separation, Theorem 1](paper/separation.pdf) |
 | Can local magic help between pure stabilizer states? | The first advantage needs five local resource qubits and three active laboratories. Five standard T states achieve the sharp gain and optimal probability at that gain. | [Five-T threshold, Theorems 1–2](paper/gap.pdf) |
 | What does limiting group size cost? | Five sources always suffice. At four, the sharp worst-case loss is 10% in general and 6.25% with clusters alone. For a 14-qubit example the decay exponent is exact at every output rate, even for varying groups. | [Group size, Theorems 1–5](paper/blocks.pdf) |
 | Which links are achievable? | Sharp fidelity exponent and finite attaining schedules. Cuts can overstate throughput by a factor of two. With the best total-yield constraint the worst factor is still 3/2. | [Routing, Theorems 1–3 and 8](paper/routing.pdf) |
@@ -187,7 +232,11 @@ python verification/cluster.py
 - [Two exact enumerations](paper/gap.pdf) compare stabilizer codes and rays on five resource qubits. [Pauli enumeration](verification/magic.py) is in the main suite. Run `python verification/five_basis.py` with NumPy to recompute the 31,990,464 cases in the graph eigenbasis. [Inventory and readout checks](verification/gap.py) include 32,768 order vectors and 1,728 basis and word combinations. Also run `python verification/eight_density.py` and `python verification/qiskit_eight.py` for forward noise and state-vector comparisons.
 - The [five-T frontier](verification/five_optimum.py) uses a physical lift census, a recovery recursion and first-sign comparisons. The main suite recomputes the census, checks the support lines using the [stored recovery and comparison results](verification/five_bounds.json), and checks 368 circuit records in [exact arithmetic](verification/five_exact.py). **Run `python verification/five_optimum.py` with NumPy to recompute both large integer bounds.** Run `python verification/qiskit_all.py` for the three new circuits.
 - The optional [numerical audit](verification/five_audit.py) imports no proof routines. Run `python verification/five_audit.py` with NumPy. It reconstructs the 150 recovery bounds from the listed inputs, generates 36,720 affine stabilizer rays on four qubits and checks both coherent Gram tests on all 1,080 directions without orbit reduction. Use one BLAS thread for small matrix products if available.
-- [Thirty Lean files](formal/README.md) cover selected mathematical statements, including polynomial interpolation. See the file-level descriptions for the many parts that remain written proofs.
+- [The 12-level protocol](verification/cycle_exact.py) checks all 64 label assignments in fifth-root arithmetic, all 20,736 joint effect entries, a nonzero twelve-dimensional minor and the first 256 tail terms. Run `python infinite.py --verify` separately for full-vector replay.
+- [Likelihood checks](verification/likelihood.py) use rational weights on 48 successive filters and a variant with null records. [Round tests](verification/rounds_exact.py) compare subgroup enumeration on 20,544 families and propagate the full four-triple circuit over 81 transcripts.
+- The [separable sign proof](verification/sep_bound.py) is a **separate required computation for the noncommuting upper bound**. Run `python verification/sep_bound.py --cc clang` with NumPy and a C11 compiler supporting signed 128-bit integers. This recomputes both determinant expansions and the integer interval check on 36 orders of spectra and 45 noncorner angular terms. The standard-library suite verifies the [primitive expansions](verification/sep_polynomial.py), [minors and qutrit example](verification/sep_split.py).
+- A [numerical check of the separable derivation](verification/sep_audit.py) uses full state vectors and complex rotations of both equality cases. Run `python verification/sep_audit.py` with NumPy. The sign checker separately cross-checks its compiled routines on signed test inputs using Python integers.
+- [36 Lean files](formal/README.md) cover selected mathematical statements, including polynomial interpolation. See the file-level descriptions for the many parts that remain written proofs.
 
 ## Calculators
 
@@ -209,6 +258,8 @@ python atg_bound.py --graph examples/pentagon.json
 **Network overlap.** The [pentagon example](examples/pentagon.json) has five branches. Each repeats its fixed matching twelve times. The target consists of twelve qubit five-cycle states. The squared fidelity bound is about 0.00554545. The planar calculator returns binary64 estimates.
 
 ## Open questions
+
+Does arbitrary approximation imply a composable infinite-round protocol for every full pure-state conversion? What are the smallest local dimensions permitting the [unbounded-round phenomenon](paper/infinite.pdf)? What is the exact deterministic LOCC fidelity for the [eight-qubit task](paper/separation.pdf)?
 
 Can one resolve all single-batch orders without clusters? How large can the deterministic five-T advantage be across all pure stabilizer conversions? The eight-port instance is solved in [S17–S22](paper/gap.pdf). For groups of three or four, what is the sharp bridge overlap for an odd number of batches at nonsquare dimension above the reliable rate? For groups of two, [S15](paper/gap.pdf) gives the exact value at every dimension. Do the other prices give optimal decay exponents for varying groups? Can the six-port test be realized with independently controlled timing and characterized imperfections? See the [scope assessment](paper/priority.md).
 

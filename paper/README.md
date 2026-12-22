@@ -2,6 +2,10 @@
 
 | Manuscript | Source | Main dependency |
 | --- | --- | --- |
+| [A pure-state conversion with no finite round bound](infinite.pdf) | [Typst](infinite.typ) | Two filtered three-party GHZ vectors. The letter proves a sharp termination law. S1–S2 treat private memory and uniqueness of the separable channel. The logarithmic cost in S3 uses a compact semialgebraic inequality. |
+| [Zero-probability outcomes in the closure of LOCC](closure.pdf) | [Typst](closure.typ) | The letter compares source and reference transcript laws for pure-state conversion. A1 treats the limiting channel. A2–A4 give the finite-orbit obstruction, three-qutrit example and constructive decision procedure under commuting actions. |
+| [How many broadcasts does a pure-state conversion need?](rounds.pdf) | [Typst](rounds.typ) | The adaptive lower bound, reverse protocol and three-party family use the complete symmetry group and character supports. The claim excluding approximation for a stuck family uses closure Theorem 4. |
+| [A separable fidelity beyond the closure of LOCC](separation.pdf) | [Typst](separation.typ) | This builds on gap S9–S12. The proof is self-contained with the [integer sign check](../verification/sep_bound.py) in A4–A6. A7–A8 treat equality and unbounded rounds. |
 | [A sharp five-T threshold for distributed stabilizer conversion](gap.pdf) | [Typst](gap.typ) | Four-page letter and technical supplement. S1–S5 give the network-independent bounds. S6–S8 analyze eight input qubits. S9–S12 study unrestricted operations and S13–S15 give the inventory formula and an exact two-source bound for the bridge. S16 specifies the test. S17–S22 give the complete five-T delivery versus fidelity curve for the eight-qubit task. S23 lists checks and related work. |
 | [Five sources suffice for four-party Bell routing](blocks.pdf) | [Typst](blocks.typ) | The four-page letter uses the unrestricted theorem below. Sections S1–S6 classify rates with bounded groups. S7 gives a record-dependent test on one 14-qubit batch. S8–S10 cover secret control, optimal homogeneous verification and two routed circuits. |
 | [Exact Bell routing on four-party networks](routing.pdf) | [Typst](routing.typ) | Sections 4–6 give finite constructions and two integer certificates. Section 7 gives a separable converse with an elementary Fourier alternative to analytic interpolation. Sections 8–10 treat catalysts, group size and sharp throughput comparisons. |
@@ -11,9 +15,9 @@
 | [Full-rate extraction from weighted shared indices by exact local maps](extraction.pdf) | [Typst](extraction.typ) | The finite construction and the three-copy obstruction have direct proofs. The shorter spectral explanation uses arithmetic tensor geometry. |
 | [A fidelity bound for stabilizer states from arithmetic tensor geometry](main.pdf) | [Typst](main.typ) | This uses recent preprint results. Section 3 specifies the imported spectral input and the changes to the argument. |
 
-All eight are AI-generated research drafts, open for independent checking. Each contains its own definitions, version-specific references and a statement of what is machine checked.
+All twelve are AI-generated research drafts, open for independent checking. Each contains its own definitions, version-specific references and a statement of what is machine checked.
 
-See the [claim-by-claim literature comparison](priority.md) and the [Chinese impact assessment](impact.zh-CN.md) for the stabilizer, routing, group-size and verification claims.
+See the [claim-by-claim literature comparison](priority.md) and the [Chinese impact assessment](impact.zh-CN.md) for comparisons and a review plan.
 
 ## Rebuild
 
@@ -21,7 +25,15 @@ Run these commands from the repository root. The checked-in SVG figures have sta
 
 ```sh
 python paper/figures.py
+python paper/infinite_figures.py
+python paper/closure_figures.py
+python paper/separation_figures.py
+python paper/rounds_figures.py
 python paper/gap_figures.py
+typst compile paper/infinite.typ paper/infinite.pdf
+typst compile paper/closure.typ paper/closure.pdf
+typst compile paper/rounds.typ paper/rounds.pdf
+typst compile paper/separation.typ paper/separation.pdf
 typst compile paper/gap.typ paper/gap.pdf
 typst compile paper/blocks.typ paper/blocks.pdf
 typst compile paper/routing.typ paper/routing.pdf

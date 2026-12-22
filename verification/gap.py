@@ -137,6 +137,12 @@ def completion():
     fidelity = 9*t*t/(4*scale)+rem/2
     check(abs(fidelity-.62644451356) < 1e-10 and fidelity < .5+(sqrt(6)-sqrt(2))/8,
           "separable fidelity")
+    core = net.solve(1, 1, 1, 2, 1)
+    check(core["complete_separable_optimum"] == "(1+3*sqrt((7*sqrt(105)-69)/384))/2"
+          and abs((1+3*sqrt((7*sqrt(105)-69)/384))/2-fidelity) < 1e-13
+          and core["LOCC_strictly_below_complete_separable"] and not core["exact"]
+          and "complete_separable_optimum" not in net.solve(3, 3, 3, 6, 3),
+          "scope of exact separable optimum")
     return {"seeds": 2, "mismatch_classes_checked": 16}
 
 

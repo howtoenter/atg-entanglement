@@ -1,4 +1,4 @@
-"""Compile the thirty proof files against a prepared Mathlib checkout.
+"""Compile all proof files against a prepared Mathlib checkout.
 
 No network access, package installation or changes to the checkout are
 performed by this script. See README.md for the pinned versions and cache.
@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parent
 STD = ("Sweep", "Allocation", "Labels", "Pencils")
 MATH = ("Extraction", "Endpoint", "Probability", "Activation", "Network", "Prices", "Cone", "Spin", "Channel",
         "Interpolation", "Optimized", "Blocks", "SourceLayer", "Adaptive", "PairTest", "BlockDet", "Reference",
-        "BridgeMoment", "FiveT", "IntegerRank", "ParityNorm", "StockWeights", "Triangles", "Frontier", "Comparator", "Projection")
+        "BridgeMoment", "FiveT", "IntegerRank", "ParityNorm", "StockWeights", "Triangles", "Frontier", "Comparator", "Projection",
+        "Resultant", "LocalSplit", "Likelihood", "FullRank", "Broadcast", "Cycle")
 
 
 def main():

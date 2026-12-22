@@ -1601,6 +1601,37 @@
       ]
     }
   },
+  "separable_and_local": {
+    "minor_samples": 11,
+    "qutrit_operators": 9,
+    "qutrit_barriers": 81,
+    "primitive_terms": [
+      15272,
+      8569,
+      8569,
+      2077,
+      2077
+    ]
+  },
+  "likelihood": {
+    "cycles": 16,
+    "minimum_all_good": "110680464442257309698/79228162569604569827557507073",
+    "null_reference_mass": "18446744073709551619/41538374868278621028243970633760768",
+    "ghz_separable_parameters": 3
+  },
+  "unbounded_cycle": {
+    "all_label_words": 64,
+    "successful_words": 12,
+    "full_joint_entries": 20736,
+    "tail_terms": 256,
+    "symmetry_minor_mod_11": 1
+  },
+  "broadcasts": {
+    "support_instances": 20544,
+    "distinct_products": 78125,
+    "full_state_triples": 4,
+    "complete_records": 81
+  },
   "five_programs": {
     "five_t": {
       "branches": 128,

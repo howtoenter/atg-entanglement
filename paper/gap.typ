@@ -201,11 +201,11 @@ The verifier must control the readout and enforce laboratory isolation. With an 
 
 #colbreak()
 == More than five T gates
-An unrestricted rotation protocol delivers $F=3sqrt(3)/2-2=0.598076$ on every run, exceeding the five-$T$ optimum of $0.506797$. The protocol is optimal for the order of operations $A B -> C D -> A B$, allowing arbitrary separable instruments within each stage. For general separable operations we obtain
+An unrestricted rotation protocol delivers $F=3sqrt(3)/2-2=0.598076$ on every run, exceeding the five-$T$ optimum of $0.506797$. The protocol is optimal for the order of operations $A B -> C D -> A B$, allowing arbitrary separable instruments within each stage. For complete separable operations the #source("paper/separation.pdf")[companion proof] gives
 $
-   0.6264445 < F_"SEP"^* < 0.6294096 .
+ F^*_(overline("LOCC")) < F^*_("SEP")=0.62644451356 dots .
 $
-Whether classical interaction alone can reach even the lower endpoint is open. With heralding, a continuous family instead approaches the unrestricted conditional bound $3/4$. S9–S12 give the bounds and protocols.
+The first optimum remains unknown. With heralding, a continuous family approaches the conditional bound $3/4$. See S9–S12.
 
 == Beyond a single network
 The same eight-qubit example resolves a rounding obstruction for the entire family $P^n, (A D)^a, (B D)^b$ with requests on $A B,C D$. In prime dimension $d$, the optimal stabilizer fidelity is $d^(-ceil(L))$ for an explicit half-integral loss $L$. For qubits, deterministic improvement is possible exactly when $L$ is half-integral but nonintegral. Each such instance needs and admits five $T$ states, independently of the inventory size (S13–S15, S17).
@@ -851,9 +851,9 @@ Put $L=2t(1+t^2)$, and combine the two scaled instruments with weights $1/L$ and
 $
   F_"seed"=1/2+(3t^2-2)/(8 t(1+t^2))=0.62644451356 dots .
 $
-All diagonal entries are also recomputed as coefficient lists in #source("verification/gap.py")[gap.py]. The seed construction does not give an implementation by classical communication. In particular its improvement over S10 is not evidence that further rounds of classical messages can achieve the same gain.
+All diagonal entries are also recomputed as coefficient lists in #source("verification/gap.py")[gap.py]. The construction uses separable maps without specifying a tree of local operations.
 
-#sub[*Where the gap stands.* In the three-stage class the optimum is $0.598076 dots$. The unrestricted deterministic #locc optimum lies between that value and $0.629410$. The complete separable optimum lies between $0.6264445$ and $0.629410$. S12 proves equality with the lower construction for an additional class of complete instruments.]
+#sub[*Where the gap stands.* S12 proves optimality for commuting stock effects. The #source("paper/separation.pdf")[companion paper] proves that $F_"seed"$ is optimal for all complete separable channels. Even the closure of #locc has a strictly smaller optimum, at least $0.598076 dots$ by S9. The subchannel bound above does not require a separable completion.]
 
 #pagebreak()
 = S12. Exactness with commuting stock effects
@@ -893,7 +893,7 @@ Finally let $C(b)=2b^2+12c(1/b+b)-3$. Then
 $
  b C(b)=(b-1/t)^2 (2b+12c t^2)>=0 .
 $
-Use $3t^4-9t^2-2=0$ for the identity and $24c>=2$. Write $b w^3=z$. If $z>w^2$ then $w<1$ and $b>1$, so $z-w^2<=(b-1)w^3<=b-1$. But $C(b)>=2b^2-1>=6(b-1)$ in this case. Thus always $C(b)>=6(z-w^2)$. This proves the required inequality. See #source("formal/Triangles.lean")[Triangles.lean] for the scalar steps. After summation of the three mismatch terms, the complete commuting optimum is exactly $F_"seed"$. A general change of basis by congruence, as used in S11, need not preserve these added terms. This is why the commuting hypothesis matters.
+Use $3t^4-9t^2-2=0$ for the identity and $24c>=2$. Write $b w^3=z$. If $z>w^2$ then $w<1$ and $b>1$, so $z-w^2<=(b-1)w^3<=b-1$. But $C(b)>=2b^2-1>=6(b-1)$ in this case. Thus always $C(b)>=6(z-w^2)$. This proves the required inequality. See #source("formal/Triangles.lean")[Triangles.lean] for the scalar steps. After summation of the three mismatch terms, the complete commuting optimum is exactly $F_"seed"$. A general change of basis by congruence, as used in S11, need not preserve these added terms. For the noncommuting reduction and integer sign proof see #source("paper/separation.pdf")[the companion paper, A4–A6].
 
 #pagebreak()
 = S13. Finite inventories in every common dimension

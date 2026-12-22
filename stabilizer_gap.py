@@ -103,6 +103,11 @@ def solve(n, a, b, x, y, d=2):
             "construction": technique,
             "two_source_plan": plan(n, a, b, x, y, False),
             "LOCC_plan": plan(n, a, b, x, y, True)}
+    if d == 2 and (n, a, b, x, y) == (1, 1, 1, 2, 1):
+        # The earlier bound applies even when no separable completion is given.
+        out["separable_upper_scope"] = "joint score, product Kraus maps with total effect <= I"
+        out["complete_separable_optimum"] = "(1+3*sqrt((7*sqrt(105)-69)/384))/2"
+        out["LOCC_strictly_below_complete_separable"] = True
     if d == 2:
         out["deterministic_improvement_possible"] = bool(m2 % 2)
         out["minimum_T_count_for_deterministic_improvement"] = 5 if m2 % 2 else None

@@ -4,6 +4,12 @@ The files use Lean 4.28.0. They encode selected finite mathematical statements. 
 
 | File | Main results | Scope |
 | --- | --- | --- |
+| [Cycle](Cycle.lean) | `count`, `unique`, `ratio`, `flat`, `rotate`, `invariant`, `center`, `line`, `split`, `vertical`, `tail` | The four allowed count pairs, one-step potential estimates and survival bound in infinite. The reduction to two coordinates, classification of the channel and approximate error bound are external. |
+| [Likelihood](Likelihood.lean) | `crossing`, `one_step`, `shrink`, `charge`, `estimate` | The bound in closure Lemma 2 on arbitrary finite trees, given the local step and continuation hypotheses. |
+| [FullRank](FullRank.lean) | `jump`, `effect`, `half`, `no_atom` | Scalar comparison, event bound and elimination of a zero atom in closure. The spectral assumptions and weak convergence are external. |
+| [Broadcast](Broadcast.lean) | `reverse`, `lower`, `stuck`, `before`, `chain` | Lower bound for adaptive paths, persistent obstruction and ordered chain in rounds. The character representation, physical protocol and symmetry proof are external. |
+| [Resultant](Resultant.lean) | `factor`, `no_cross`, `parameter`, `radical`, `angular`, `least_zero` | Crossing and scalar estimates in separation A3–A6. The determinant reduction and integer sign certificate are external. |
+| [LocalSplit](LocalSplit.lean) | `seed`, `minors`, `hessian`, `split`, `positive_part`, `barrier`, `others` | Scalar facts for the separately convex bounds in separation and closure. The Gram matrix and quantum-mechanical arguments are external. |
 | [Frontier](Frontier.lean) | `order`, `lines`, `interpolate`, `circuits`, `crossing`, `comparisons`, `mix`, `charge` | Ordering, supporting lines, attainability by mixing, and scalar comparisons for the five-T frontier in gap S17–S22. The physical reductions and finite enumerations are external. |
 | [Projection](Projection.lean) | `force`, `low`, `high` | Existence of a correction for a consistent sign character in S18 and the two crossed scalar bounds of S21. The stabilizer identification of the invisible subgroup is external. |
 | [Comparator](Comparator.lean) | `supersolution`, `symmetric`, `nuclear` | Scalar tests for the eigenvalue and trace norm bounds in gap S21. The operator construction and the input polynomials are external. |
@@ -45,7 +51,7 @@ Run from the repository root. With [elan](https://github.com/leanprover/elan) on
 python formal/check.py --std
 ```
 
-Sweep, Allocation, Labels and Pencils need only the standard library. For all thirty, use [Mathlib v4.28.0](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365) with its dependencies and compiled modules. A full cache works. To fetch just the required modules in a fresh sibling directory, use the following commands in a POSIX shell.
+Sweep, Allocation, Labels and Pencils need only the standard library. For all 36, use [Mathlib v4.28.0](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365) with its dependencies and compiled modules. A full cache works. To fetch just the required modules in a fresh sibling directory, use the following commands in a POSIX shell.
 
 ```sh
 git clone --depth 1 --branch v4.28.0 https://github.com/leanprover-community/mathlib4.git ../mathlib4
@@ -57,7 +63,9 @@ git clone --depth 1 --branch v4.28.0 https://github.com/leanprover-community/mat
     Mathlib.RingTheory.RootsOfUnity.Complex Mathlib.Analysis.SpecificLimits.Normed \
     Mathlib.Data.Real.Sqrt Mathlib.Tactic.LinearCombination \
     Mathlib.Data.Finset.Max Mathlib.Tactic.Ring Mathlib.Data.Nat.Find \
-    Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.Topology.Order.Compact
+    Mathlib.LinearAlgebra.Matrix.Kronecker Mathlib.Topology.Order.Compact \
+    Mathlib.Topology.Order.IntermediateValue Mathlib.Topology.Order.Real \
+    Mathlib.Data.Nat.Basic Mathlib.Data.Set.Basic Mathlib.Analysis.SpecificLimits.Basic
 )
 python formal/check.py --mathlib ../mathlib4
 ```

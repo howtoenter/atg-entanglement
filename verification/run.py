@@ -39,6 +39,10 @@ from bridge_moment import verify_moment
 from pair_measurements import verify_pairs
 from magic import verify_magic
 from gap import verify_gap
+from sep_split import verify_split
+from likelihood import verify as verify_likelihood
+from cycle_exact import verify as verify_cycle
+from rounds_exact import verify as verify_rounds
 from five_exact import verify as verify_five_programs
 from five_optimum import stored as stored_five_bounds
 from extraction import CZ, contract_rows, require
@@ -84,6 +88,10 @@ def main():
               "pair_measurements": verify_pairs(args.full),
               "magic_threshold": verify_magic(args.full),
               "small_network": verify_gap(args.full),
+              "separable_and_local": verify_split(args.full),
+              "likelihood": verify_likelihood(args.full),
+              "unbounded_cycle": verify_cycle(args.full),
+              "broadcasts": verify_rounds(args.full),
               "five_programs": verify_five_programs(),
               "five_upper_assembly": stored_five_bounds() if args.full else None,
               "snapshot_formula": synthetic()}

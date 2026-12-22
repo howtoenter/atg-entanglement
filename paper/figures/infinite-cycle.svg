@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 367" width="1210" height="367" role="img"><title>Six local triples, four splits and optimal survival probability</title>
+<rect width="1210" height="367" fill="#ffffff"/>
+<line x1="398.000" y1="5.000" x2="398.000" y2="359.000" stroke="#e6ecec" stroke-width="2"/>
+<line x1="814.000" y1="5.000" x2="814.000" y2="359.000" stroke="#e6ecec" stroke-width="2"/>
+<text x="14.00" y="27.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="26" font-weight="700" text-anchor="start">a</text>
+<text x="196.00" y="27.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="25" font-weight="700" text-anchor="middle">Twelve basis states</text>
+<text x="414.00" y="27.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="26" font-weight="700" text-anchor="start">b</text>
+<text x="596.00" y="27.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="25" font-weight="700" text-anchor="middle">A cycle with four exits</text>
+<text x="828.00" y="27.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="26" font-weight="700" text-anchor="start">c</text>
+<text x="1010.00" y="27.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="25" font-weight="700" text-anchor="middle">Still running</text>
+<polygon fill="#d9eee9" stroke="#006961" stroke-width="2.2" stroke-linejoin="round" points="292.000,185.000 243.500,269.004 312.779,253.000"/>
+<line x1="292.000" y1="185.000" x2="243.500" y2="269.004" stroke="#006961" stroke-width="4"/>
+<circle cx="312.779" cy="253.000" r="12" stroke="#006961" stroke-width="2" fill="#ffffff"/>
+<text x="312.78" y="259.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="17" font-weight="700" text-anchor="middle">6</text>
+<polygon fill="#fbebe0" stroke="#a44929" stroke-width="2.2" stroke-linejoin="round" points="243.500,269.004 146.500,269.004 195.000,321.000"/>
+<line x1="243.500" y1="269.004" x2="146.500" y2="269.004" stroke="#a44929" stroke-width="4"/>
+<circle cx="195.000" cy="321.000" r="12" stroke="#a44929" stroke-width="2" fill="#ffffff"/>
+<text x="195.00" y="327.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="17" font-weight="700" text-anchor="middle">7</text>
+<polygon fill="#d9eee9" stroke="#006961" stroke-width="2.2" stroke-linejoin="round" points="146.500,269.004 98.000,185.000 77.221,253.000"/>
+<line x1="146.500" y1="269.004" x2="98.000" y2="185.000" stroke="#006961" stroke-width="4"/>
+<circle cx="77.221" cy="253.000" r="12" stroke="#006961" stroke-width="2" fill="#ffffff"/>
+<text x="77.22" y="259.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="17" font-weight="700" text-anchor="middle">8</text>
+<polygon fill="#fbebe0" stroke="#a44929" stroke-width="2.2" stroke-linejoin="round" points="98.000,185.000 146.500,100.996 77.221,117.000"/>
+<line x1="98.000" y1="185.000" x2="146.500" y2="100.996" stroke="#a44929" stroke-width="4"/>
+<circle cx="77.221" cy="117.000" r="12" stroke="#a44929" stroke-width="2" fill="#ffffff"/>
+<text x="77.22" y="123.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="17" font-weight="700" text-anchor="middle">9</text>
+<polygon fill="#d9eee9" stroke="#006961" stroke-width="2.2" stroke-linejoin="round" points="146.500,100.996 243.500,100.996 195.000,49.000"/>
+<line x1="146.500" y1="100.996" x2="243.500" y2="100.996" stroke="#006961" stroke-width="4"/>
+<circle cx="195.000" cy="49.000" r="12" stroke="#006961" stroke-width="2" fill="#ffffff"/>
+<text x="195.00" y="55.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="17" font-weight="700" text-anchor="middle">10</text>
+<polygon fill="#fbebe0" stroke="#a44929" stroke-width="2.2" stroke-linejoin="round" points="243.500,100.996 292.000,185.000 312.779,117.000"/>
+<line x1="243.500" y1="100.996" x2="292.000" y2="185.000" stroke="#a44929" stroke-width="4"/>
+<circle cx="312.779" cy="117.000" r="12" stroke="#a44929" stroke-width="2" fill="#ffffff"/>
+<text x="312.78" y="123.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="17" font-weight="700" text-anchor="middle">11</text>
+<circle cx="292.000" cy="185.000" r="14" stroke="#ffffff" stroke-width="2" fill="#17333d"/>
+<text x="292.00" y="191.00" fill="#ffffff" font-family="Libertinus Serif, Georgia, serif" font-size="18" font-weight="700" text-anchor="middle">0</text>
+<circle cx="243.500" cy="269.004" r="14" stroke="#ffffff" stroke-width="2" fill="#17333d"/>
+<text x="243.50" y="275.00" fill="#ffffff" font-family="Libertinus Serif, Georgia, serif" font-size="18" font-weight="700" text-anchor="middle">1</text>
+<circle cx="146.500" cy="269.004" r="14" stroke="#ffffff" stroke-width="2" fill="#17333d"/>
+<text x="146.50" y="275.00" fill="#ffffff" font-family="Libertinus Serif, Georgia, serif" font-size="18" font-weight="700" text-anchor="middle">2</text>
+<circle cx="98.000" cy="185.000" r="14" stroke="#ffffff" stroke-width="2" fill="#17333d"/>
+<text x="98.00" y="191.00" fill="#ffffff" font-family="Libertinus Serif, Georgia, serif" font-size="18" font-weight="700" text-anchor="middle">3</text>
+<circle cx="146.500" cy="100.996" r="14" stroke="#ffffff" stroke-width="2" fill="#17333d"/>
+<text x="146.50" y="107.00" fill="#ffffff" font-family="Libertinus Serif, Georgia, serif" font-size="18" font-weight="700" text-anchor="middle">4</text>
+<circle cx="243.500" cy="100.996" r="14" stroke="#ffffff" stroke-width="2" fill="#17333d"/>
+<text x="243.50" y="107.00" fill="#ffffff" font-family="Libertinus Serif, Georgia, serif" font-size="18" font-weight="700" text-anchor="middle">5</text>
+<text x="196.00" y="179.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">A blocks</text>
+<text x="196.00" y="207.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="23" font-weight="700" text-anchor="middle">B blocks</text>
+<text x="195.00" y="355.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">One triple per edge</text>
+<line x1="480.000" y1="307.000" x2="480.000" y2="67.000" stroke="#e6ecec" stroke-width="1.6"/>
+<line x1="480.000" y1="307.000" x2="729.000" y2="307.000" stroke="#e6ecec" stroke-width="1.6"/>
+<text x="441.00" y="314.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">0</text>
+<text x="480.00" y="345.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">0</text>
+<line x1="563.000" y1="307.000" x2="563.000" y2="67.000" stroke="#e6ecec" stroke-width="1.6"/>
+<line x1="480.000" y1="227.000" x2="729.000" y2="227.000" stroke="#e6ecec" stroke-width="1.6"/>
+<text x="441.00" y="234.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">1</text>
+<text x="563.00" y="345.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">1</text>
+<line x1="646.000" y1="307.000" x2="646.000" y2="67.000" stroke="#e6ecec" stroke-width="1.6"/>
+<line x1="480.000" y1="147.000" x2="729.000" y2="147.000" stroke="#e6ecec" stroke-width="1.6"/>
+<text x="441.00" y="154.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">2</text>
+<text x="646.00" y="345.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">2</text>
+<line x1="729.000" y1="307.000" x2="729.000" y2="67.000" stroke="#e6ecec" stroke-width="1.6"/>
+<line x1="480.000" y1="67.000" x2="729.000" y2="67.000" stroke="#e6ecec" stroke-width="1.6"/>
+<text x="441.00" y="74.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">3</text>
+<text x="729.00" y="345.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">3</text>
+<text x="441.00" y="49.00" fill="#a44929" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="700" text-anchor="middle">y</text>
+<text x="765.00" y="345.00" fill="#006961" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="700" text-anchor="middle">x</text>
+<polygon fill="#d9eee9" stroke="none" stroke-width="2" stroke-linejoin="round" points="563.000,227.000 646.000,227.000 646.000,147.000 563.000,147.000"/>
+<line x1="573.000" y1="227.000" x2="631.000" y2="227.000" stroke="#006961" stroke-width="3.5"/>
+<polygon fill="#006961" stroke="#006961" stroke-width="1.5" stroke-linejoin="round" points="634.000,227.000 621.000,233.000 621.000,221.000"/>
+<line x1="553.000" y1="227.000" x2="495.000" y2="227.000" stroke="#006961" stroke-width="3.5"/>
+<polygon fill="#006961" stroke="#006961" stroke-width="1.5" stroke-linejoin="round" points="492.000,227.000 505.000,221.000 505.000,233.000"/>
+<circle cx="480.000" cy="227.000" r="11" stroke="#ffffff" stroke-width="2" fill="#17333d"/>
+<circle cx="563.000" cy="227.000" r="10" stroke="#17333d" stroke-width="2" fill="#ffffff"/>
+<line x1="646.000" y1="217.000" x2="646.000" y2="162.000" stroke="#a44929" stroke-width="3.5"/>
+<polygon fill="#a44929" stroke="#a44929" stroke-width="1.5" stroke-linejoin="round" points="646.000,159.000 652.000,172.000 640.000,172.000"/>
+<line x1="646.000" y1="237.000" x2="646.000" y2="292.000" stroke="#a44929" stroke-width="3.5"/>
+<polygon fill="#a44929" stroke="#a44929" stroke-width="1.5" stroke-linejoin="round" points="646.000,295.000 640.000,282.000 652.000,282.000"/>
+<circle cx="646.000" cy="307.000" r="11" stroke="#ffffff" stroke-width="2" fill="#17333d"/>
+<circle cx="646.000" cy="227.000" r="10" stroke="#17333d" stroke-width="2" fill="#ffffff"/>
+<line x1="636.000" y1="147.000" x2="578.000" y2="147.000" stroke="#006961" stroke-width="3.5"/>
+<polygon fill="#006961" stroke="#006961" stroke-width="1.5" stroke-linejoin="round" points="575.000,147.000 588.000,141.000 588.000,153.000"/>
+<line x1="656.000" y1="147.000" x2="714.000" y2="147.000" stroke="#006961" stroke-width="3.5"/>
+<polygon fill="#006961" stroke="#006961" stroke-width="1.5" stroke-linejoin="round" points="717.000,147.000 704.000,153.000 704.000,141.000"/>
+<circle cx="729.000" cy="147.000" r="11" stroke="#ffffff" stroke-width="2" fill="#17333d"/>
+<circle cx="646.000" cy="147.000" r="10" stroke="#17333d" stroke-width="2" fill="#ffffff"/>
+<line x1="563.000" y1="157.000" x2="563.000" y2="212.000" stroke="#a44929" stroke-width="3.5"/>
+<polygon fill="#a44929" stroke="#a44929" stroke-width="1.5" stroke-linejoin="round" points="563.000,215.000 557.000,202.000 569.000,202.000"/>
+<line x1="563.000" y1="137.000" x2="563.000" y2="82.000" stroke="#a44929" stroke-width="3.5"/>
+<polygon fill="#a44929" stroke="#a44929" stroke-width="1.5" stroke-linejoin="round" points="563.000,79.000 569.000,92.000 557.000,92.000"/>
+<circle cx="563.000" cy="67.000" r="11" stroke="#ffffff" stroke-width="2" fill="#17333d"/>
+<circle cx="563.000" cy="147.000" r="10" stroke="#17333d" stroke-width="2" fill="#ffffff"/>
+<text x="535.00" y="261.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="20" font-weight="700" text-anchor="middle">Start</text>
+<text x="875.00" y="85.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">1</text>
+<line x1="917.000" y1="79.000" x2="1132.000" y2="79.000" stroke="#e6ecec" stroke-width="14"/>
+<line x1="917.000" y1="79.000" x2="1132.000" y2="79.000" stroke="#006961" stroke-width="14"/>
+<text x="1170.00" y="85.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="20" font-weight="400" text-anchor="middle">1</text>
+<text x="875.00" y="127.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">2</text>
+<line x1="917.000" y1="121.000" x2="1132.000" y2="121.000" stroke="#e6ecec" stroke-width="14"/>
+<line x1="917.000" y1="121.000" x2="1024.500" y2="121.000" stroke="#006961" stroke-width="14"/>
+<text x="1170.00" y="127.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="20" font-weight="400" text-anchor="middle">1/2</text>
+<text x="875.00" y="169.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">3</text>
+<line x1="917.000" y1="163.000" x2="1132.000" y2="163.000" stroke="#e6ecec" stroke-width="14"/>
+<line x1="917.000" y1="163.000" x2="970.750" y2="163.000" stroke="#006961" stroke-width="14"/>
+<text x="1170.00" y="169.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="20" font-weight="400" text-anchor="middle">1/4</text>
+<text x="875.00" y="211.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">4</text>
+<line x1="917.000" y1="205.000" x2="1132.000" y2="205.000" stroke="#e6ecec" stroke-width="14"/>
+<line x1="917.000" y1="205.000" x2="943.875" y2="205.000" stroke="#006961" stroke-width="14"/>
+<text x="1170.00" y="211.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="20" font-weight="400" text-anchor="middle">1/8</text>
+<text x="875.00" y="253.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">5</text>
+<line x1="917.000" y1="247.000" x2="1132.000" y2="247.000" stroke="#e6ecec" stroke-width="14"/>
+<line x1="917.000" y1="247.000" x2="930.438" y2="247.000" stroke="#006961" stroke-width="14"/>
+<text x="1170.00" y="253.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="20" font-weight="400" text-anchor="middle">1/16</text>
+<text x="875.00" y="295.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="22" font-weight="400" text-anchor="middle">6</text>
+<line x1="917.000" y1="289.000" x2="1132.000" y2="289.000" stroke="#e6ecec" stroke-width="14"/>
+<line x1="917.000" y1="289.000" x2="923.719" y2="289.000" stroke="#006961" stroke-width="14"/>
+<text x="1170.00" y="295.00" fill="#17333d" font-family="Libertinus Serif, Georgia, serif" font-size="20" font-weight="400" text-anchor="middle">1/32</text>
+<text x="1019.00" y="352.00" fill="#51636c" font-family="Libertinus Serif, Georgia, serif" font-size="21" font-weight="400" text-anchor="middle">After r broadcasts</text>
+</svg>
