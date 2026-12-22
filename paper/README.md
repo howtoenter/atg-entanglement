@@ -2,6 +2,7 @@
 
 | Manuscript | Source | Main dependency |
 | --- | --- | --- |
+| [Converting a pure state by a deadline](accuracy.pdf) | [Typst](accuracy.typ) | Uses the same pair as [the exact conversion](infinite.pdf). S1–S2 give a finite protocol. S3–S5 prove mean-square stability for unit-diagonal filtered GHZ pairs. S6–S9 give a matching converse up to a constant factor. |
 | [Pure-state conversion at the boundary of LOCC](limits.pdf) | [Typst](limits.typ) | S1–S3 convert the curves of Aumann and Hart into a finite set of terminal records. S4–S7 realize the test with filtered GHZ states and distinguish two kinds of limits. S8–S9 prove a deadline bound. S10 gives the sparse file layout. |
 | [A pure-state conversion with no finite round bound](infinite.pdf) | [Typst](infinite.typ) | Two filtered three-party GHZ vectors. The letter proves a sharp termination law. S1–S2 treat private memory and uniqueness of the separable channel. The logarithmic cost in S3 uses a compact semialgebraic inequality. |
 | [Zero-probability outcomes in the closure of LOCC](closure.pdf) | [Typst](closure.typ) | The letter compares source and reference transcript laws for pure-state conversion. A1 treats the limiting channel. A2–A4 give the finite-orbit obstruction, three-qutrit example and constructive decision procedure under commuting actions. |
@@ -16,22 +17,24 @@
 | [Full-rate extraction from weighted shared indices by exact local maps](extraction.pdf) | [Typst](extraction.typ) | The finite construction and the three-copy obstruction have direct proofs. The shorter spectral explanation uses arithmetic tensor geometry. |
 | [A fidelity bound for stabilizer states from arithmetic tensor geometry](main.pdf) | [Typst](main.typ) | This uses recent preprint results. Section 3 specifies the imported spectral input and the changes to the argument. |
 
-All twelve are AI-generated research drafts, open for independent checking. Each contains its own definitions, version-specific references and a statement of what is machine checked.
+All fourteen are AI-generated research drafts, open for independent checking. Each contains its own definitions, version-specific references and a statement of what is machine checked.
 
 See the [claim-by-claim literature comparison](priority.md) and the [Chinese impact assessment](impact.zh-CN.md) for comparisons and a review plan.
 
 ## Rebuild
 
-Run these commands from the repository root. The checked-in SVG figures have standard-library generators. One uses the checked-in [offline study](../verification/snapshots.json). The documents use Libertinus Serif and were built with Typst 0.15.1 via the Python package `typst==0.15.2`.
+Run these commands from the repository root. The generator for accuracy uses NumPy to replay the quantum protocol. Other SVG figures use standard-library generators. One uses the checked-in [offline study](../verification/snapshots.json). The documents use Libertinus Serif and were built with Typst 0.15.1 via the Python package `typst==0.15.2`.
 
 ```sh
 python paper/figures.py
+python paper/accuracy_figures.py
 python paper/limits_figures.py
 python paper/infinite_figures.py
 python paper/closure_figures.py
 python paper/separation_figures.py
 python paper/rounds_figures.py
 python paper/gap_figures.py
+typst compile paper/accuracy.typ paper/accuracy.pdf
 typst compile paper/limits.typ paper/limits.pdf
 typst compile paper/infinite.typ paper/infinite.pdf
 typst compile paper/closure.typ paper/closure.pdf

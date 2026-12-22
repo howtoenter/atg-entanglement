@@ -1626,6 +1626,16 @@
     "tail_terms": 256,
     "symmetry_minor_mod_11": 1
   },
+  "deadline": {
+    "pair_counts": 64,
+    "largest_deadline": 129,
+    "records": 19488,
+    "imperfect_exits": 6240,
+    "local_splits": 8512,
+    "distinct_phase_corrections": 36,
+    "phase_entries": 10368,
+    "scaled_deficit_limit": "(1381+215*sqrt(5))/155520"
+  },
   "limits_game": {
     "subroutines": 1056,
     "doubling_steps": 13824,

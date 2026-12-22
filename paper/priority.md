@@ -1,6 +1,14 @@
 # Which claims merit independent review?
 
-This comparison covers [the boundary of LOCC](limits.pdf), [unbounded communication](infinite.pdf), [channel closure](closure.pdf), [round counts](rounds.pdf), [separable fidelity](separation.pdf), [local magic](gap.pdf), [group size](blocks.pdf), [routing](routing.pdf) and [certification](audit.pdf). The search was updated on 22 December 2026. All thirteen manuscripts in this repository are AI-generated drafts. No independent human assessment of originality or correctness is represented here. [中文评估](impact.zh-CN.md)
+This comparison covers [optimal accuracy by a deadline](accuracy.pdf), [the boundary of LOCC](limits.pdf), [unbounded communication](infinite.pdf), [channel closure](closure.pdf), [round counts](rounds.pdf), [separable fidelity](separation.pdf), [local magic](gap.pdf), [group size](blocks.pdf), [routing](routing.pdf) and [certification](audit.pdf). The search was updated on 22 December 2026. All fourteen manuscripts in this repository are AI-generated drafts. No independent human assessment of originality or correctness is represented here. [中文评估](impact.zh-CN.md)
+
+## A sharp correction to the logarithmic deadline
+
+[The deadline manuscript](accuracy.pdf) uses the same pair as [the unbounded example](infinite.pdf). Direct truncation has deficit of order $2^{-r}$. A different instrument improves this to order $2^{-r}/r$, and S3–S9 argue that even adaptive protocols cannot improve the order. The constant for the constructed protocol is given in S2. The optimal prefactor is unknown.
+
+[Chitambar and Hsieh](https://arxiv.org/abs/1610.01998) give hierarchies with mixed inputs. [Liu, George and Chitambar](https://arxiv.org/abs/2204.00781) already give tight communication bounds for random-party distillation. [Gunn et al.](https://arxiv.org/abs/2307.05192) distinguish different forms of approximate transformations. The question to check is the dependence on the maximum number of public messages at a fixed full-rank pure input and a fixed pure target. All outcomes are counted using one common target projector. Rounds do not measure bits.
+
+**Review order.** Check the uniform conditional comparison in S3–S4 for an alternative input chosen after a prefix. In S5 the near-null records need a separate stopping argument before one can transfer the diagonal estimate to the original tree. Try to violate the two compensator inequalities in S8 by switching speakers or splitting an instrument into smaller moves. Check the sum over differences of times and the last-visit argument in S9. The last visit is used for a pointwise inequality and need not be a stopping time. [Exact calculations](../verification/deadline_exact.py) establish neither the quantum reduction nor a finite-precision optimum.
 
 ## Arbitrary accuracy for a fixed pair outside linked LOCC
 

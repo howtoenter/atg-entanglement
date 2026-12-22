@@ -4,6 +4,12 @@ The files use Lean 4.28.0. They encode selected mathematical statements, includi
 
 | File | Main results | Scope |
 | --- | --- | --- |
+| [DiagonalControl](DiagonalControl.lean) | `increment`, `agree`, `variance`, `stopped`, `absorb` | For accuracy S5, the pointwise control of a diagonal change, summation of stopped energies assuming orthogonal increments, and absorption of the exceptional term. The likelihood and near-product estimates are external. |
+| [TiltGeometry](TiltGeometry.lean) | `charge`, `comparison`, `deep` | The pointwise score bounds, cost of violating the geometric constraints and the one-coordinate rule in the arms of the square. |
+| [TiltFlow](TiltFlow.lean) | `speaker`, `spectator`, `active_factor`, `idle_factor`, `arm`, `inflation`, `accumulate` | The conditional sums for the positive part of a local martingale in accuracy S8, the two weight inequalities and iteration of the scaled recursion. |
+| [TiltEnergy](TiltEnergy.lean) | `diagonal`, `cross`, `kernel`, `energy`, `charge` | On a finite path space, the dichotomy in S8 and the density moments give cross estimates. Normalization, summation and Cauchy–Schwarz give a linear second-moment cost. The density construction remains external. |
+| [DeadlineSum](DeadlineSum.lean) | `small`, `fee`, `mass`, `rate` | The geometric costs and rate in S9 given the probability cover and individual estimates. |
+| [Spread](Spread.lean) | `mixture`, `alternate`, `split`, `sizes`, `equal_cost`, `budget`, `best_schedule`, `derivative` | The explicit displacements and sharp quadratic allocation for the protocol of accuracy. The square-root differentiation and physical realization remain external. |
 | [Stopping](Stopping.lean) | `classify`, `zero_pair`, `upper_region`, `zero_transfer`, `at_prefix`, `obstruction` | Classification when all rows hold and impossibility of stopping in the two curves or the origin in limits. The last result assumes the prefix mean identities as sums over stopped histories. |
 | [Deadline](Deadline.lean) | `left_read`, `right_read`, `step`, `steps`, `split_x`, `split_y`, `mass_step`, `lower_fraction` | Positive-coordinate readout comparisons given the mixed-moment and squared Cauchy inequalities, the propagation of error, the two outer splits and a finite mass bound. The semialgebraic estimates and protocol reduction in limits remain external. |
 | [FlatBlock](FlatBlock.lean) | `extract`, `expand`, `single` | A flat vector cannot have two nonzero coefficients at an ordered pair of distinct phases with a unique ratio in the stated frequency list. The support and permutation arguments in limits S4 remain external. |
@@ -55,7 +61,7 @@ Run from the repository root. With [elan](https://github.com/leanprover/elan) on
 python formal/check.py --std
 ```
 
-Sweep, Allocation, Labels, Pencils and PhaseLogic need only the standard library. For all 40, use [Mathlib v4.28.0](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365) with its dependencies and compiled modules. A full cache works. To fetch just the required modules in a fresh sibling directory, use the following commands in a POSIX shell.
+Sweep, Allocation, Labels, Pencils and PhaseLogic need only the standard library. For all 46, use [Mathlib v4.28.0](https://github.com/leanprover-community/mathlib4/tree/8f9d9cff6bd728b17a24e163c9402775d9e6a365) with its dependencies and compiled modules. A full cache works. To fetch just the required modules in a fresh sibling directory, use the following commands in a POSIX shell.
 
 ```sh
 git clone --depth 1 --branch v4.28.0 https://github.com/leanprover-community/mathlib4.git ../mathlib4

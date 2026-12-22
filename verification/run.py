@@ -42,6 +42,7 @@ from gap import verify_gap
 from sep_split import verify_split
 from likelihood import verify as verify_likelihood
 from cycle_exact import verify as verify_cycle
+from deadline_exact import verify as verify_deadline
 from rounds_exact import verify as verify_rounds
 from limit_game import verify as verify_limit_game
 from limit_net import verify as verify_limit_net
@@ -93,6 +94,7 @@ def main():
               "separable_and_local": verify_split(args.full),
               "likelihood": verify_likelihood(args.full),
               "unbounded_cycle": verify_cycle(args.full),
+              "deadline": verify_deadline(args.full),
               "limits_game": verify_limit_game(args.full),
               "limits_network": verify_limit_net(args.full),
               "broadcasts": verify_rounds(args.full),

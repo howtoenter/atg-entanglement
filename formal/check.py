@@ -14,7 +14,8 @@ STD = ("Sweep", "Allocation", "Labels", "Pencils", "PhaseLogic")
 MATH = ("Extraction", "Endpoint", "Probability", "Activation", "Network", "Prices", "Cone", "Spin", "Channel",
         "Interpolation", "Optimized", "Blocks", "SourceLayer", "Adaptive", "PairTest", "BlockDet", "Reference",
         "BridgeMoment", "FiveT", "IntegerRank", "ParityNorm", "StockWeights", "Triangles", "Frontier", "Comparator", "Projection",
-        "Resultant", "LocalSplit", "Likelihood", "FullRank", "Broadcast", "Cycle", "Stopping", "Deadline", "FlatBlock")
+        "Resultant", "LocalSplit", "Likelihood", "FullRank", "Broadcast", "Cycle", "Stopping", "Deadline", "FlatBlock",
+        "DiagonalControl", "TiltGeometry", "TiltEnergy", "TiltFlow", "DeadlineSum", "Spread")
 
 
 def main():

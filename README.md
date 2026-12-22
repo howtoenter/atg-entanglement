@@ -4,7 +4,23 @@
 
 [Literature comparison](paper/priority.md) · [Experiment guide](circuits/README.md) · [Snapshot study](verification/snapshots.json)
 
-Thirteen AI-generated research manuscripts, updated 22 December 2026. They are open for independent review. The circuit studies combine exact checks, ideal simulation and stated error models. No priority claim has been established.
+Fourteen AI-generated research manuscripts, updated 22 December 2026. They are open for independent review. The circuit studies combine exact checks, ideal simulation and stated error models. No priority claim has been established.
+
+## How much accuracy can one more broadcast buy?
+
+[Converting a pure state by a deadline](paper/accuracy.pdf) proposes a sharp order of error for one fixed pair of three-party states of local dimension twelve. If every run must deliver by broadcast $r$, the optimal deficit in squared fidelity is $\Theta(2^{-r}/(r+1))$. Equivalently the minimum deadline for deficit $\epsilon$ is $b-\log_2 b+O(1)$ with $b=\log_2(1/\epsilon)$.
+
+The protocol distributes small errors over early exits and finishes the rarest branch exactly. With 17 broadcasts its simulated deficit is $2.293\times10^{-8}$, about **49 times smaller** than returning the state unchanged after 16 consecutive continuations of the [exact protocol](paper/infinite.pdf). This comparison is between two specified protocols. The optimal multiplicative constant remains open.
+
+![Balanced quadratic costs and error reduction for even and odd numbers of pairs](paper/figures/accuracy.svg)
+
+[Exact checks](verification/deadline_exact.py) use the standard library. [Full-vector replay and archive export](deadline.py) require NumPy. The archive layout is in S10.
+
+```sh
+python verification/deadline_exact.py --full
+python deadline.py --pairs 8 --verify
+python deadline.py --pairs 8 --export deadline-17.npz
+```
 
 ## Can every arbitrarily accurate conversion be approached by one protocol?
 
@@ -255,7 +271,7 @@ python verification/cluster.py
 - [Likelihood checks](verification/likelihood.py) use rational weights on 48 successive filters and a variant with null records. [Round tests](verification/rounds_exact.py) compare subgroup enumeration on 20,544 families and propagate the full four-triple circuit over 81 transcripts.
 - The [separable sign proof](verification/sep_bound.py) is a **separate required computation for the noncommuting upper bound**. Run `python verification/sep_bound.py --cc clang` with NumPy and a C11 compiler supporting signed 128-bit integers. This recomputes both determinant expansions and the integer interval check on 36 orders of spectra and 45 noncorner angular terms. The standard-library suite verifies the [primitive expansions](verification/sep_polynomial.py), [minors and qutrit example](verification/sep_split.py).
 - A [numerical check of the separable derivation](verification/sep_audit.py) uses full state vectors and complex rotations of both equality cases. Run `python verification/sep_audit.py` with NumPy. The sign checker separately cross-checks its compiled routines on signed test inputs using Python integers.
-- [40 Lean files](formal/README.md) cover selected mathematical statements, including polynomial interpolation. See the file-level descriptions for the many parts that remain written proofs.
+- [46 Lean files](formal/README.md) cover selected mathematical statements, including polynomial interpolation. See the file-level descriptions for the many parts that remain written proofs.
 
 ## Calculators
 
